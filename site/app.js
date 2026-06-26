@@ -745,6 +745,7 @@ function exportPenpot() {
     return out;
   };
 
+  // Single shadow layer used for the focus ring: 0 0 0 3px <color>.
   const shadowLayer = (colorHex) => ({
     color: colorHex,
     offsetX: "0px",
