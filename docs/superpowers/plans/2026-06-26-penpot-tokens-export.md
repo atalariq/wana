@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Implementation note:** The scheme's `base14` slot does not match the canonical `tokens/base.css` `--success` color. The `success` token is therefore hardcoded from `base.css` in the generator (and in the playground via Proposal D values) rather than derived from the scheme.
+
 **Goal:** Add a Penpot-compatible DTCG JSON export to the Wana playground and to `tools/gen.py`, producing `themes/penpot/wana-tokens.json`.
 
 **Architecture:** Extend the existing export pipeline in `site/app.js` and the renderer list in `tools/gen.py` with a shared DTCG structure: non-color tokens live in the `Global` set, color tokens are split into `Color/Light` and `Color/Dark` sets, and a `$themes` block lets Penpot switch between light and dark modes.
@@ -77,8 +79,8 @@ function exportPenpot() {
         "step-2": { $type: "fontSize", $description: "", $value: "1.56rem" },
         "step-3": { $type: "fontSize", $description: "", $value: "1.95rem" },
       },
-      lineHeight: {
-        measure: { $type: "dimension", $description: "", $value: "65ch" },
+      measure: {
+        max: { $type: "dimension", $description: "", $value: "65ch" },
       },
       spacing: {
         "2xs": { $type: "spacing", $description: "", $value: "0.25rem" },
@@ -94,12 +96,12 @@ function exportPenpot() {
       },
       shadow: {
         default: shadowStack(lightText),
-        focus: { $type: "shadow", $description: "", $value: shadowLayer(lightAccent + "59") },
+        focus: { $type: "shadow", $description: "", $value: [shadowLayer(lightAccent + "59")] },
       },
       motion: {
         fast: { $type: "duration", $description: "", $value: "0.15s" },
         base: { $type: "duration", $description: "", $value: "0.25s" },
-        ease: { $type: "cubicBezier", $description: "", $value: "ease" },
+        ease: { $type: "cubicBezier", $description: "", $value: [0.25, 0.1, 0.25, 1] },
       },
     },
     "Color/Light": { color: colorGroup(state.tokens.light) },
@@ -223,10 +225,10 @@ Insert before `RENDERERS` (around line 167):
 def render_penpot(s: Scheme) -> tuple[str, str]:
     """Render a Penpot-native DTCG token JSON file.
 
-    Non-color tokens mirror tokens/base.css. Color tokens come from the scheme.
+    Non-color tokens mirror tokens/base.css. Color tokens come from the scheme,
+    except success which is taken from base.css because the scheme's base14
+    does not match the ratified --success token.
     """
-    import json
-
     light = _scheme("light")
     dark = _scheme("dark")
 
@@ -238,7 +240,6 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
             "muted": "base03",
             "text": "base05",
             "accent": "base0B",
-            "success": "base14",
             "warning": "base09",
             "error": "base08",
             "info": "base0D",
@@ -273,6 +274,21 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
     light_text = light.hex("base05")
     light_accent = light.hex("base0B")
 
+    # base.css --success does not live in the base24 scheme slots, so it is
+    # hardcoded from the ratified token file to keep the export canonical.
+    light_colors = color_group(light)
+    light_colors["success"] = {
+        "$value": "#5f7a0a",
+        "$type": "color",
+        "$description": "",
+    }
+    dark_colors = color_group(dark)
+    dark_colors["success"] = {
+        "$value": "#9fbe5c",
+        "$type": "color",
+        "$description": "",
+    }
+
     doc = {
         "Global": {
             "font": {
@@ -299,8 +315,8 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
                 "step-2": {"$type": "fontSize", "$description": "", "$value": "1.56rem"},
                 "step-3": {"$type": "fontSize", "$description": "", "$value": "1.95rem"},
             },
-            "lineHeight": {
-                "measure": {"$type": "dimension", "$description": "", "$value": "65ch"},
+            "measure": {
+                "max": {"$type": "dimension", "$description": "", "$value": "65ch"},
             },
             "spacing": {
                 "2xs": {"$type": "spacing", "$description": "", "$value": "0.25rem"},
@@ -319,23 +335,24 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
                 "focus": {
                     "$type": "shadow",
                     "$description": "",
-                    "$value": {
-                        "color": light_accent + "59",
-                        "offsetX": "0px",
-                        "offsetY": "0px",
-                        "blur": "0px",
-                        "spread": "3px",
-                    },
+                    "$value": [
+                        {
+                            "color": light_accent + "59",
+                            "offsetX": "0px",
+                            "offsetY": "0px",
+                            "blur": "0px",
+                            "spread": "3px",
+                        }
+                    ],
                 },
-            },
             "motion": {
                 "fast": {"$type": "duration", "$description": "", "$value": "0.15s"},
                 "base": {"$type": "duration", "$description": "", "$value": "0.25s"},
-                "ease": {"$type": "cubicBezier", "$description": "", "$value": "ease"},
+                "ease": {"$type": "cubicBezier", "$description": "", "$value": [0.25, 0.1, 0.25, 1]},
             },
         },
-        "Color/Light": {"color": color_group(light)},
-        "Color/Dark": {"color": color_group(dark)},
+        "Color/Light": {"color": light_colors},
+        "Color/Dark": {"color": dark_colors},
         "$themes": [
             {
                 "id": "light",
@@ -365,7 +382,7 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
         },
     }
 
-    return "themes/penpot/wana-tokens.json", json.dumps(doc, indent=2)
+    return "themes/penpot/wana-tokens.json", json.dumps(doc, indent=2) + "\n"
 ```
 
 ### Step 2: Register the renderer
@@ -417,10 +434,32 @@ Expected output:
 OK: N themes up to date
 ```
 
-### Step 5: Commit generator changes
+### Step 5: Exempt Penpot JSON from the generated-header test
+
+In `tools/test_gen.py`, update `test_generated_header_present` to skip `themes/penpot/wana-tokens.json` because pure JSON cannot carry a generated banner without breaking Penpot's importer.
+
+```python
+    def test_generated_header_present(self):
+        for rel, content in gen.build().items():
+            if rel.endswith(".opts"):
+                continue  # single-line opts file has no comment syntax
+            if rel == "themes/penpot/wana-tokens.json":
+                continue  # JSON artifacts imported by Penpot cannot carry banners
+            self.assertIn("GENERATED", content)
+```
+
+Run the test suite to confirm the exemption is correct:
 
 ```bash
-git add tools/gen.py themes/penpot/wana-tokens.json
+python3 -m pytest tools/test_gen.py -v
+```
+
+Expected: all tests pass.
+
+### Step 6: Commit generator changes
+
+```bash
+git add tools/gen.py tools/test_gen.py themes/penpot/wana-tokens.json
 git commit -m "feat(tools): add Penpot DTCG renderer"
 ```
 
@@ -481,10 +520,15 @@ Append to `tools/test_gen.py` before `if __name__ == "__main__":`:
         self.assertIn("borderRadius", data["Global"])
         self.assertIn("shadow", data["Global"])
         self.assertIn("motion", data["Global"])
+        self.assertIn("measure", data["Global"])
 
         # Specific values from base.css
         self.assertEqual(data["Global"]["borderRadius"]["base"]["$value"], "0.25rem")
         self.assertEqual(data["Global"]["spacing"]["m"]["$value"], "1rem")
+
+        # Success is hardcoded from base.css because the scheme slot diverges.
+        self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
+        self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#9fbe5c")
 ```
 
 ### Step 2: Run the new test
@@ -523,37 +567,32 @@ git commit -m "test(tools): validate Penpot DTCG output"
 
 ### Step 1: Extract default Wana Penpot JSON from the playground logic
 
-Run a Node script that evaluates `exportPenpot()` against the default Proposal D values:
+Run a Node script that evaluates `exportPenpot()` against the default Proposal D values. `site/app.js` declares `ROLES`, `PROPOSALS`, and `state` in strict mode, so use `vm.runInNewContext` with DOM stubs rather than `new Function`:
 
 ```bash
 node -e "
 const fs = require('fs');
+const vm = require('vm');
 const js = fs.readFileSync('site/app.js','utf8');
-// Stub the DOM/state and run exportPenpot
-const sandbox = {
-  document: { documentElement: { style: { setProperty(){} }, setAttribute(){} } },
-  window: { matchMedia: () => ({ matches: false }) },
-  ROLES: ['bg','surface','overlay','muted','text','accent','success','warning','error','info'],
-  PROPOSALS: {
-    D: {
-      name: 'Wana',
-      light: {
-        bg:'#fffcf0', surface:'#f2f0e5', overlay:'#e6e4d9', muted:'#6f6e69',
-        text:'#100f0f', accent:'#2d6e3f', success:'#5f7a0a', warning:'#a06300',
-        error:'#bc4039', info:'#1c6aae'
-      },
-      dark: {
-        bg:'#282828', surface:'#32302f', overlay:'#3c3836', muted:'#a89984',
-        text:'#ebdbb2', accent:'#7abb87', success:'#9fbe5c', warning:'#eeb562',
-        error:'#fe8b89', info:'#80b7f0'
-      }
-    }
+const ctx = {
+  document: {
+    documentElement: { style: { setProperty(){} }, setAttribute(){} },
+    addEventListener(){},
+    querySelector(){ return null; },
+    querySelectorAll(){ return []; },
   },
-  state: { proposal:'D', theme:'light', selectedRole:'accent', exportFmt:'penpot', tokens:{} },
+  window: {
+    matchMedia: () => ({ matches: false, addEventListener(){} }),
+    addEventListener(){},
+  },
+  console,
+  setTimeout, clearTimeout,
+  require,
 };
-// Minimally execute the relevant functions
-const fn = new Function('document', 'window', 'ROLES', 'PROPOSALS', 'state', js + '; return exportPenpot();');
-const out = fn(sandbox.document, sandbox.window, sandbox.ROLES, sandbox.PROPOSALS, sandbox.state);
+vm.createContext(ctx);
+vm.runInContext(js, ctx);
+ctx.loadProposal('D');
+const out = ctx.exportPenpot();
 fs.writeFileSync('/tmp/wana-penpot-playground.json', out);
 console.log('wrote /tmp/wana-penpot-playground.json');
 "
@@ -597,6 +636,11 @@ git commit -m "chore(themes): generate Penpot token file"
 ```
 
 ---
+
+## Known limitations
+
+- **`Global.shadow` uses light-mode colors for both themes.** Penpot's DTCG sets are either enabled or disabled per theme; there is no per-theme alias resolution like CSS custom properties. Therefore `shadow.default` and `shadow.focus` use the light `text`/`accent` colors even when the Dark theme is active. This matches the exported values but not the runtime CSS behavior in dark mode.
+- **Downloaded filename includes the proposal slug.** The playground follows the existing export convention and emits `wana-tokens-<proposal>.penpot.json` (e.g., `wana-tokens-wana.penpot.json` for Proposal D). The committed canonical artifact is `themes/penpot/wana-tokens.json`.
 
 ## Self-review checklist
 
