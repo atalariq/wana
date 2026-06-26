@@ -180,9 +180,16 @@ class TestGen(unittest.TestCase):
                 "error",
                 "info",
             ):
-                self.assertIn(role, colors)
-                self.assertEqual(colors[role]["$type"], "color")
-                self.assertTrue(colors[role]["$value"].startswith("#"))
+                self.assertIn(role, colors, f"missing {role} in Color/{mode}")
+                self.assertEqual(
+                    colors[role]["$type"],
+                    "color",
+                    f"wrong type for {role} in Color/{mode}",
+                )
+                self.assertTrue(
+                    colors[role]["$value"].startswith("#"),
+                    f"{role} in Color/{mode} is not a hex color",
+                )
 
         # Non-color tokens in Global
         self.assertIn("font", data["Global"])
@@ -192,9 +199,21 @@ class TestGen(unittest.TestCase):
         self.assertIn("motion", data["Global"])
         self.assertIn("measure", data["Global"])
 
+        # Themes toggle the correct token sets.
+        theme_names = {t["name"] for t in data["$themes"]}
+        self.assertEqual(theme_names, {"Light", "Dark"})
+
         # Specific values from base.css
         self.assertEqual(data["Global"]["borderRadius"]["base"]["$value"], "0.25rem")
         self.assertEqual(data["Global"]["spacing"]["m"]["$value"], "1rem")
+        self.assertEqual(
+            data["Global"]["shadow"]["default"]["$value"][0]["color"],
+            "#100f0f14",
+        )
+        self.assertEqual(
+            data["Global"]["shadow"]["focus"]["$value"][0]["color"],
+            "#2d6e3f59",
+        )
 
         # Success is hardcoded from base.css because the scheme slot diverges.
         self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
