@@ -145,6 +145,61 @@ class TestGen(unittest.TestCase):
                 continue
             self.assertIn("GENERATED", content)
 
+    def test_penpot_is_valid_dtcg(self):
+        import json
+
+        files = gen.build()
+        raw = files["themes/penpot/wana-tokens.json"]
+        data = json.loads(raw)  # raises if malformed
+
+        # Sets present
+        self.assertIn("Global", data)
+        self.assertIn("Color/Light", data)
+        self.assertIn("Color/Dark", data)
+
+        # Themes and metadata
+        self.assertIn("$themes", data)
+        self.assertIn("$metadata", data)
+        self.assertEqual(
+            data["$metadata"]["tokenSetOrder"],
+            ["Global", "Color/Light", "Color/Dark"],
+        )
+
+        # Color roles in both modes
+        for mode in ("Light", "Dark"):
+            colors = data[f"Color/{mode}"]["color"]
+            for role in (
+                "bg",
+                "surface",
+                "overlay",
+                "muted",
+                "text",
+                "accent",
+                "success",
+                "warning",
+                "error",
+                "info",
+            ):
+                self.assertIn(role, colors)
+                self.assertEqual(colors[role]["$type"], "color")
+                self.assertTrue(colors[role]["$value"].startswith("#"))
+
+        # Non-color tokens in Global
+        self.assertIn("font", data["Global"])
+        self.assertIn("spacing", data["Global"])
+        self.assertIn("borderRadius", data["Global"])
+        self.assertIn("shadow", data["Global"])
+        self.assertIn("motion", data["Global"])
+        self.assertIn("measure", data["Global"])
+
+        # Specific values from base.css
+        self.assertEqual(data["Global"]["borderRadius"]["base"]["$value"], "0.25rem")
+        self.assertEqual(data["Global"]["spacing"]["m"]["$value"], "1rem")
+
+        # Success is hardcoded from base.css because the scheme slot diverges.
+        self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
+        self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#9fbe5c")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
