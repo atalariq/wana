@@ -735,9 +735,113 @@ function exportFigma() {
   return JSON.stringify(doc, null, 2);
 }
 
+/* Penpot native DTCG import format. */
+function exportPenpot() {
+  const colorGroup = (pal) => {
+    const out = {};
+    for (const role of ROLES) {
+      out[role] = { $value: pal[role], $type: "color", $description: "" };
+    }
+    return out;
+  };
+
+  const shadowLayer = (colorHex) => ({
+    color: colorHex,
+    offsetX: "0px",
+    offsetY: "0px",
+    blur: "0px",
+    spread: "3px",
+  });
+
+  const shadowStack = (textHex) => ({
+    $type: "shadow",
+    $description: "",
+    $value: [
+      { color: textHex + "14", offsetX: "0px", offsetY: "1px", blur: "2px", spread: "0px" },
+      { color: textHex + "0f", offsetX: "0px", offsetY: "4px", blur: "12px", spread: "0px" },
+    ],
+  });
+
+  const lightText = state.tokens.light.text;
+  const lightAccent = state.tokens.light.accent;
+
+  const doc = {
+    Global: {
+      font: {
+        sans: { $type: "fontFamily", $description: "", $value: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
+        serif: { $type: "fontFamily", $description: "", $value: 'ui-serif, Georgia, Cambria, "Times New Roman", serif' },
+        mono: { $type: "fontFamily", $description: "", $value: 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace' },
+      },
+      fontSize: {
+        "step--1": { $type: "fontSize", $description: "", $value: "0.83rem" },
+        "step-0": { $type: "fontSize", $description: "", $value: "1rem" },
+        "step-1": { $type: "fontSize", $description: "", $value: "1.25rem" },
+        "step-2": { $type: "fontSize", $description: "", $value: "1.56rem" },
+        "step-3": { $type: "fontSize", $description: "", $value: "1.95rem" },
+      },
+      measure: {
+        max: { $type: "dimension", $description: "", $value: "65ch" },
+      },
+      spacing: {
+        "2xs": { $type: "spacing", $description: "", $value: "0.25rem" },
+        xs: { $type: "spacing", $description: "", $value: "0.5rem" },
+        s: { $type: "spacing", $description: "", $value: "0.75rem" },
+        m: { $type: "spacing", $description: "", $value: "1rem" },
+        l: { $type: "spacing", $description: "", $value: "1.5rem" },
+        xl: { $type: "spacing", $description: "", $value: "2.5rem" },
+        "2xl": { $type: "spacing", $description: "", $value: "4rem" },
+      },
+      borderRadius: {
+        base: { $type: "borderRadius", $description: "", $value: "0.25rem" },
+      },
+      shadow: {
+        default: shadowStack(lightText),
+        focus: { $type: "shadow", $description: "", $value: [shadowLayer(lightAccent + "59")] },
+      },
+      motion: {
+        fast: { $type: "duration", $description: "", $value: "0.15s" },
+        base: { $type: "duration", $description: "", $value: "0.25s" },
+        ease: { $type: "cubicBezier", $description: "", $value: [0.25, 0.1, 0.25, 1] },
+      },
+    },
+    "Color/Light": { color: colorGroup(state.tokens.light) },
+    "Color/Dark": { color: colorGroup(state.tokens.dark) },
+    $themes: [
+      {
+        id: "light",
+        name: "Light",
+        group: "Color mode",
+        selectedTokenSets: {
+          Global: "enabled",
+          "Color/Light": "enabled",
+          "Color/Dark": "disabled",
+        },
+      },
+      {
+        id: "dark",
+        name: "Dark",
+        group: "Color mode",
+        selectedTokenSets: {
+          Global: "enabled",
+          "Color/Light": "disabled",
+          "Color/Dark": "enabled",
+        },
+      },
+    ],
+    $metadata: {
+      tokenSetOrder: ["Global", "Color/Light", "Color/Dark"],
+      activeThemes: ["Color mode/Light"],
+      activeSets: ["Global", "Color/Light"],
+    },
+  };
+
+  return JSON.stringify(doc, null, 2);
+}
+
 function currentExport() {
   if (state.exportFmt === "json") return exportJson();
   if (state.exportFmt === "figma") return exportFigma();
+  if (state.exportFmt === "penpot") return exportPenpot();
   return exportCss();
 }
 
@@ -751,6 +855,7 @@ function exportFilename() {
     PROPOSALS[state.proposal].name.toLowerCase().replace(/\s+/g, "-");
   if (state.exportFmt === "css") return base + ".css";
   if (state.exportFmt === "figma") return base + ".figma.json";
+  if (state.exportFmt === "penpot") return base + ".penpot.json";
   return base + ".json";
 }
 
