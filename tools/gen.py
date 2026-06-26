@@ -11,6 +11,7 @@ Templates are str.format strings: any LITERAL brace in a target's config
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 
@@ -164,6 +165,198 @@ def render_tmux(s: Scheme) -> tuple[str, str]:
     return rel, out
 
 
+def render_penpot(s: Scheme) -> tuple[str, str]:
+    """Render a Penpot-native DTCG token JSON file.
+
+    Non-color tokens mirror tokens/base.css. Color tokens come from the scheme,
+    except success which is taken from base.css because the scheme's base14
+    does not match the ratified --success token.
+
+    Note: Global.shadow uses light-mode text/accent colors. Penpot's shared
+    Global set cannot resolve theme-aware aliases, so dark-mode shadows would
+    need to move into Color/Dark.
+    """
+    light = _scheme("light")
+    dark = _scheme("dark")
+
+    def color_group(scheme: Scheme) -> dict:
+        roles = {
+            "bg": "base00",
+            "surface": "base01",
+            "overlay": "base02",
+            "muted": "base03",
+            "text": "base05",
+            "accent": "base0B",
+            "warning": "base09",
+            "error": "base08",
+            "info": "base0D",
+        }
+        return {
+            role: {"$value": scheme.hex(slot), "$type": "color", "$description": ""}
+            for role, slot in roles.items()
+        }
+
+    # 8-bit hex alpha approximations of the color-mix() percentages in base.css.
+    def shadow_stack(text_hex: str) -> dict:
+        return {
+            "$type": "shadow",
+            "$description": "",
+            "$value": [
+                {
+                    "color": text_hex + "14",
+                    "offsetX": "0px",
+                    "offsetY": "1px",
+                    "blur": "2px",
+                    "spread": "0px",
+                },
+                {
+                    "color": text_hex + "0f",
+                    "offsetX": "0px",
+                    "offsetY": "4px",
+                    "blur": "12px",
+                    "spread": "0px",
+                },
+            ],
+        }
+
+    light_text = light.hex("base05")
+    light_accent = light.hex("base0B")
+
+    light_colors = color_group(light)
+    light_colors["success"] = {
+        "$value": "#5f7a0a",
+        "$type": "color",
+        "$description": "",
+    }
+
+    dark_colors = color_group(dark)
+    dark_colors["success"] = {
+        "$value": "#9fbe5c",
+        "$type": "color",
+        "$description": "",
+    }
+
+    doc = {
+        "Global": {
+            "font": {
+                "sans": {
+                    "$type": "fontFamily",
+                    "$description": "",
+                    "$value": 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+                },
+                "serif": {
+                    "$type": "fontFamily",
+                    "$description": "",
+                    "$value": 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
+                },
+                "mono": {
+                    "$type": "fontFamily",
+                    "$description": "",
+                    "$value": 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+                },
+            },
+            "fontSize": {
+                "step--1": {
+                    "$type": "fontSize",
+                    "$description": "",
+                    "$value": "0.83rem",
+                },
+                "step-0": {"$type": "fontSize", "$description": "", "$value": "1rem"},
+                "step-1": {
+                    "$type": "fontSize",
+                    "$description": "",
+                    "$value": "1.25rem",
+                },
+                "step-2": {
+                    "$type": "fontSize",
+                    "$description": "",
+                    "$value": "1.56rem",
+                },
+                "step-3": {
+                    "$type": "fontSize",
+                    "$description": "",
+                    "$value": "1.95rem",
+                },
+            },
+            "measure": {
+                "max": {"$type": "dimension", "$description": "", "$value": "65ch"},
+            },
+            "spacing": {
+                "2xs": {"$type": "spacing", "$description": "", "$value": "0.25rem"},
+                "xs": {"$type": "spacing", "$description": "", "$value": "0.5rem"},
+                "s": {"$type": "spacing", "$description": "", "$value": "0.75rem"},
+                "m": {"$type": "spacing", "$description": "", "$value": "1rem"},
+                "l": {"$type": "spacing", "$description": "", "$value": "1.5rem"},
+                "xl": {"$type": "spacing", "$description": "", "$value": "2.5rem"},
+                "2xl": {"$type": "spacing", "$description": "", "$value": "4rem"},
+            },
+            "borderRadius": {
+                "base": {
+                    "$type": "borderRadius",
+                    "$description": "",
+                    "$value": "0.25rem",
+                },
+            },
+            "shadow": {
+                "default": shadow_stack(light_text),
+                "focus": {
+                    "$type": "shadow",
+                    "$description": "",
+                    "$value": [
+                        {
+                            "color": light_accent + "59",
+                            "offsetX": "0px",
+                            "offsetY": "0px",
+                            "blur": "0px",
+                            "spread": "3px",
+                        }
+                    ],
+                },
+            },
+            "motion": {
+                "fast": {"$type": "duration", "$description": "", "$value": "0.15s"},
+                "base": {"$type": "duration", "$description": "", "$value": "0.25s"},
+                "ease": {
+                    "$type": "cubicBezier",
+                    "$description": "",
+                    "$value": [0.25, 0.1, 0.25, 1],
+                },
+            },
+        },
+        "Color/Light": {"color": light_colors},
+        "Color/Dark": {"color": dark_colors},
+        "$themes": [
+            {
+                "id": "light",
+                "name": "Light",
+                "group": "Color mode",
+                "selectedTokenSets": {
+                    "Global": "enabled",
+                    "Color/Light": "enabled",
+                    "Color/Dark": "disabled",
+                },
+            },
+            {
+                "id": "dark",
+                "name": "Dark",
+                "group": "Color mode",
+                "selectedTokenSets": {
+                    "Global": "enabled",
+                    "Color/Light": "disabled",
+                    "Color/Dark": "enabled",
+                },
+            },
+        ],
+        "$metadata": {
+            "tokenSetOrder": ["Global", "Color/Light", "Color/Dark"],
+            "activeThemes": ["Color mode/Light"],
+            "activeSets": ["Global", "Color/Light"],
+        },
+    }
+
+    return "themes/penpot/wana-tokens.json", json.dumps(doc, indent=2) + "\n"
+
+
 RENDERERS = [
     render_kitty,
     render_alacritty,
@@ -179,6 +372,7 @@ RENDERERS = [
     render_opencode,
     render_tmux,
     render_herdr,
+    render_penpot,
 ]
 
 

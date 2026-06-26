@@ -140,6 +140,9 @@ class TestGen(unittest.TestCase):
         for rel, content in gen.build().items():
             if rel.endswith(".opts"):
                 continue  # single-line opts file has no comment syntax
+            if rel == "themes/penpot/wana-tokens.json":
+                # JSON artifacts imported by Penpot cannot carry generated banners.
+                continue
             self.assertIn("GENERATED", content)
 
 
