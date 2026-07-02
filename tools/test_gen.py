@@ -231,6 +231,12 @@ class TestGen(unittest.TestCase):
         hexes = re.findall(r'"(#[0-9a-fA-F]{6})"', lua)
         self.assertGreaterEqual(len(hexes), 2 * 20)  # ~20 roles x 2 variants
 
+    def test_nvim_palette_is_generated_only_file(self):
+        files = gen.build()
+        nvim = [k for k in files if k.startswith("themes/nvim/")]
+        # only palette.lua is generated; highlights/init/colors are hand-authored
+        self.assertEqual(nvim, ["themes/nvim/lua/wana/palette.lua"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
