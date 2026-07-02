@@ -237,6 +237,19 @@ class TestGen(unittest.TestCase):
         # only palette.lua is generated; highlights/init/colors are hand-authored
         self.assertEqual(nvim, ["themes/nvim/lua/wana/palette.lua"])
 
+    def test_nvim_highlights_use_known_roles(self):
+        # nvim_set_hl silently ignores nil colors, so a typo like p.foreground
+        # would fail invisibly. Guard it statically: every p.<role> referenced
+        # in highlights.lua must be a role emitted by render_nvim_palette.
+        import re
+
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(here, "..", "themes/nvim/lua/wana/highlights.lua")
+        with open(path) as f:
+            used = set(re.findall(r"\bp\.(\w+)", f.read()))
+        unknown = used - set(gen.NVIM_ROLES)
+        self.assertEqual(unknown, set(), f"unknown palette roles: {sorted(unknown)}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
