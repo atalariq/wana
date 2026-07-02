@@ -145,6 +145,7 @@ Some targets ship as their own installable repos, generated from `schemes/`
 and published one-way with `tools/publish.sh`:
 
 - `themes/yazi/` → `atalariq/wana.yazi` (install: `ya pkg add atalariq/wana.yazi:wana-dark`)
+- `themes/nvim/` → `atalariq/wana.nvim` (palette generated; highlights hand-authored)
 
 ---
 

@@ -55,6 +55,9 @@ themes/                    # GENERATED app themes (do not hand-edit)
   yazi/                    # GENERATED yazi flavors -> atalariq/wana.yazi (private)
     wana-dark.yazi/
     wana-light.yazi/
+  nvim/                    # palette GENERATED, highlights hand-authored -> atalariq/wana.nvim (private)
+    lua/wana/palette.lua   # generated
+    lua/wana/highlights.lua
 ```
 
 ## Commit Conventions
