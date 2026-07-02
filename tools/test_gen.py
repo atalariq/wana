@@ -219,6 +219,18 @@ class TestGen(unittest.TestCase):
         self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
         self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#9fbe5c")
 
+    def test_nvim_palette_has_both_variants(self):
+        import re
+
+        files = gen.build()
+        lua = files["themes/nvim/lua/wana/palette.lua"]
+        self.assertIn("dark = {", lua)
+        self.assertIn("light = {", lua)
+        # named roles present, mapped to 6-digit hex
+        self.assertRegex(lua, r'green\s*=\s*"#7abb87"')
+        hexes = re.findall(r'"(#[0-9a-fA-F]{6})"', lua)
+        self.assertGreaterEqual(len(hexes), 2 * 20)  # ~20 roles x 2 variants
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
