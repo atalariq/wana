@@ -98,6 +98,27 @@ class TestGen(unittest.TestCase):
         self.assertIn("surface0", out)
         self.assertEqual(out.count(' = "#'), 30)
 
+    def test_delta_gitconfig(self):
+        files = gen.build()
+        dark = files["themes/delta/wana-dark.gitconfig"]
+        self.assertIn('[delta "wana-dark"]', dark)
+        self.assertIn("syntax-theme = wana-dark", dark)
+        self.assertIn("minus-style = syntax ", dark)
+        self.assertIn("plus-style = syntax ", dark)
+        # diff backgrounds are tinted (not equal to the plain bg)
+        self.assertNotIn('syntax "#282828"', dark)
+
+    def test_fish_theme(self):
+        files = gen.build()
+        dark = files["themes/fish/wana-dark.theme"]
+        self.assertIn("# name: 'Wana Dark'", dark)
+        self.assertIn("fish_color_command 7abb87", dark)
+        # fish theme values are bare hex (no leading '#')
+        line = next(
+            ln for ln in dark.splitlines() if ln.startswith("fish_color_command")
+        )
+        self.assertNotIn("#", line)
+
     def test_btop_has_37_keys(self):
         files = gen.build()
         dark = files["themes/btop/wana-dark.theme"]

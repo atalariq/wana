@@ -16,6 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import color  # noqa: E402
 from scheme import Scheme, load  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -120,6 +121,59 @@ def render_starship(s: Scheme) -> tuple[str, str]:
     fields = {f"base{n:02X}": d.hex(f"base{n:02X}") for n in range(24)}
     out = tpl.format(**fields)
     return "themes/starship/wana.toml", out
+
+
+def _mix(a: str, b: str, t: float) -> str:
+    """Blend fraction t of hex b into hex a (both #rrggbb)."""
+    ra, rb = color.hex_to_rgb(a), color.hex_to_rgb(b)
+    return color.rgb_to_hex(tuple(x * (1 - t) + y * t for x, y in zip(ra, rb)))
+
+
+def render_delta(s: Scheme) -> tuple[str, str]:
+    with open(os.path.join(TPL, "delta.gitconfig.tmpl")) as f:
+        tpl = f.read()
+    bg = s.hex("base00")
+    fields = {
+        "variant": s.variant,
+        "bg": bg,
+        "surface": s.hex("base01"),
+        "overlay": s.hex("base02"),
+        "darker": s.hex("base10"),
+        "fg": s.hex("base05"),
+        "muted": s.hex("base03"),
+        "red": s.hex("base08"),
+        "green": s.hex("base0B"),
+        "yellow": s.hex("base0A"),
+        "minus_bg": _mix(bg, s.hex("base08"), 0.18),
+        "minus_emph_bg": _mix(bg, s.hex("base08"), 0.32),
+        "plus_bg": _mix(bg, s.hex("base0B"), 0.18),
+        "plus_emph_bg": _mix(bg, s.hex("base0B"), 0.32),
+    }
+    out = tpl.format(**fields)
+    return f"themes/delta/wana-{s.variant}.gitconfig", out
+
+
+def render_fish(s: Scheme) -> tuple[str, str]:
+    with open(os.path.join(TPL, "fish.theme.tmpl")) as f:
+        tpl = f.read()
+    # fish theme files use bare hex (no leading '#').
+    slots = {
+        "fg": "base05",
+        "fg_dim": "base04",
+        "muted": "base03",
+        "red": "base08",
+        "orange": "base09",
+        "yellow": "base0A",
+        "green": "base0B",
+        "cyan": "base0C",
+        "blue": "base0D",
+        "magenta": "base0E",
+        "overlay": "base02",
+    }
+    fields = {k: s.hex(v).lstrip("#") for k, v in slots.items()}
+    fields["Variant"] = s.variant.capitalize()
+    out = tpl.format(**fields)
+    return f"themes/fish/wana-{s.variant}.theme", out
 
 
 def render_btop(s: Scheme) -> tuple[str, str]:
@@ -463,6 +517,8 @@ RENDERERS = [
     render_yazi_tmtheme,
     render_yazi_flavor,
     render_starship,
+    render_delta,
+    render_fish,
     render_btop,
     render_lazygit,
     render_opencode,
