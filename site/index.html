@@ -122,7 +122,7 @@
           <pre
             class="codeblock"
           ><code><span class="c-key">def</span> <span class="c-fn">relight</span>(accent, target):
-    <span class="c-str">"""Drop lightness until contrast hits target."""</span>
+    <span class="c-str">"""Darken until contrast ≥ target."""</span>
     <span class="c-key">while</span> contrast(accent, bg) &lt; target:
         accent = darken(accent)  <span class="c-com"># AA or bust</span>
     <span class="c-key">return</span> accent</code></pre>
