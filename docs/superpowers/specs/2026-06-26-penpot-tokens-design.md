@@ -8,7 +8,7 @@
 
 Wana is a personal design system for atalariq, consumed by Journey, Portfolio, Research site, and future projects. The canonical token file is `tokens/base.css` and the playground at `site/index.html` already exports CSS, DTCG JSON, and Figma Tokens JSON.
 
-atalariq wants to use Wana inside Penpot to design branding assets (logo, favicon, profile picture, cover/banners) and future UI components. Penpot natively supports the W3C Design Tokens Community Group (DTCG) JSON format, so the export path is a DTCG-compatible token file organized into sets and themes.
+atalariq wants to use Wana inside Penpot for UI component design. Penpot natively supports the W3C Design Tokens Community Group (DTCG) JSON format, so the export path is a DTCG-compatible token file organized into sets and themes.
 
 ## Goals
 
@@ -16,7 +16,6 @@ atalariq wants to use Wana inside Penpot to design branding assets (logo, favico
 2. Preserve the light/dark color-mode switching that Wana uses on the web.
 3. Export the full token set: color, typography, spacing, radius, shadow, motion.
 4. Keep the Penpot export in sync with `tokens/base.css` through the existing generator pipeline.
-5. Leave the artistic logo/branding work to Penpot; only automate the technical token export now.
 
 ## Scope
 
@@ -25,13 +24,10 @@ atalariq wants to use Wana inside Penpot to design branding assets (logo, favico
 - Add a **Penpot** export tab to the playground (`site/index.html` + `site/app.js`).
 - Add a **Penpot renderer** to `tools/gen.py` that writes `themes/penpot/wana-tokens.json`.
 - Define the DTCG JSON structure: token sets, themes, and metadata.
-- Document the hand-off to manual branding-asset design in Penpot.
 
 ### Out of scope
 
-- Logo design or any generative art.
-- Favicon set, `site.webmanifest`, or OG meta tags (handled in a follow-up phase after the logo is ready).
-- Applying assets to the live sites (follow-up phase).
+- Applying token updates to the live sites (follow-up phase).
 - Penpot Plugin API automation (potential future enhancement; file-based import is sufficient for now).
 
 ## Token Format Specification
@@ -44,11 +40,11 @@ Single JSON file using the DTCG standard, importable directly into Penpot via **
 
 First-level keys are token-set names:
 
-| Set | Contents |
-| --- | --- |
-| `Global` | Non-color tokens: spacing, typography, radius, shadow, motion. |
-| `Color/Light` | All `color.*` tokens for the light palette. |
-| `Color/Dark` | All `color.*` tokens for the dark palette. |
+| Set           | Contents                                                       |
+| ------------- | -------------------------------------------------------------- |
+| `Global`      | Non-color tokens: spacing, typography, radius, shadow, motion. |
+| `Color/Light` | All `color.*` tokens for the light palette.                    |
+| `Color/Dark`  | All `color.*` tokens for the dark palette.                     |
 
 ### Themes
 
@@ -67,18 +63,18 @@ A `$themes` block defines two Penpot themes:
 
 ### Token mapping
 
-| Wana CSS token | DTCG token path | DTCG `$type` | Notes |
-| --- | --- | --- | --- |
-| `--bg`, `--surface`, `--overlay`, `--muted`, `--text`, `--accent`, `--success`, `--warning`, `--error`, `--info` | `Color/{mode}.color.{role}` | `color` | Hex values from `tokens/base.css`. |
-| `--font-sans`, `--font-serif`, `--font-mono` | `Global.font.{sans,serif,mono}` | `fontFamily` | Font stack as a single string. |
-| `--step--1` … `--step-3` | `Global.fontSize.step-{n}` | `fontSize` | Base value of the fluid `clamp()` (e.g. `1rem`, `1.25rem`). |
-| `--measure` | `Global.lineHeight.measure` or `Global.dimension.measure` | `dimension` | `65ch`. |
-| `--space-2xs` … `--space-2xl` | `Global.spacing.{size}` | `spacing` | Rem values. |
-| `--radius` | `Global.borderRadius.base` | `borderRadius` | `0.25rem`. |
-| `--shadow` | `Global.shadow.default` | `shadow` | Static approximation of the CSS `color-mix()` shadow. |
-| `--ring` | `Global.shadow.focus` | `shadow` | Static approximation of the focus ring. |
-| `--duration-fast`, `--duration-base` | `Global.motion.{fast,base}` | `duration` | `0.15s`, `0.25s`. |
-| `--easing` | `Global.motion.ease` | `cubicBezier` or string | `ease`; fallback to plain string if needed. |
+| Wana CSS token                                                                                                   | DTCG token path                                           | DTCG `$type`            | Notes                                                       |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------- | ----------------------------------------------------------- |
+| `--bg`, `--surface`, `--overlay`, `--muted`, `--text`, `--accent`, `--success`, `--warning`, `--error`, `--info` | `Color/{mode}.color.{role}`                               | `color`                 | Hex values from `tokens/base.css`.                          |
+| `--font-sans`, `--font-serif`, `--font-mono`                                                                     | `Global.font.{sans,serif,mono}`                           | `fontFamily`            | Font stack as a single string.                              |
+| `--step--1` … `--step-3`                                                                                         | `Global.fontSize.step-{n}`                                | `fontSize`              | Base value of the fluid `clamp()` (e.g. `1rem`, `1.25rem`). |
+| `--measure`                                                                                                      | `Global.lineHeight.measure` or `Global.dimension.measure` | `dimension`             | `65ch`.                                                     |
+| `--space-2xs` … `--space-2xl`                                                                                    | `Global.spacing.{size}`                                   | `spacing`               | Rem values.                                                 |
+| `--radius`                                                                                                       | `Global.borderRadius.base`                                | `borderRadius`          | `0.25rem`.                                                  |
+| `--shadow`                                                                                                       | `Global.shadow.default`                                   | `shadow`                | Static approximation of the CSS `color-mix()` shadow.       |
+| `--ring`                                                                                                         | `Global.shadow.focus`                                     | `shadow`                | Static approximation of the focus ring.                     |
+| `--duration-fast`, `--duration-base`                                                                             | `Global.motion.{fast,base}`                               | `duration`              | `0.15s`, `0.25s`.                                           |
+| `--easing`                                                                                                       | `Global.motion.ease`                                      | `cubicBezier` or string | `ease`; fallback to plain string if needed.                 |
 
 ### Shadow approximation
 
@@ -120,13 +116,11 @@ Add a `penpot` renderer to `tools/gen.py`:
 - The output must match the playground export for the default Wana proposal to prevent drift.
 - Follow the existing renderer pattern used for kitty, yazi, tmux, etc.
 
-## Branding Assets Workflow
+## Import Workflow
 
 1. Import `themes/penpot/wana-tokens.json` into a Penpot file.
 2. Activate the desired color theme (Light / Dark).
-3. Design logo, icon mark, profile picture, and banners in Penpot using Wana tokens.
-4. Export approved assets as SVG/PNG.
-5. In a follow-up phase, generate the favicon set, `site.webmanifest`, and OG meta tags, then apply them to the relevant sites.
+3. Build UI components in Penpot using the Wana tokens.
 
 ## Acceptance Criteria
 
@@ -140,8 +134,6 @@ Add a `penpot` renderer to `tools/gen.py`:
 
 ## Future Work
 
-- Favicon set generation after the logo is finalized.
-- `site.webmanifest` and OG/Twitter card meta snippets for each site.
 - Penpot Plugin API integration to push tokens directly into an open Penpot file without manual import.
 - Consider a multifile export option if version-control diffing of token sets becomes important.
 
