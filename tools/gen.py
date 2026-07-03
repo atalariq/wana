@@ -357,6 +357,54 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
     return "themes/penpot/wana-tokens.json", json.dumps(doc, indent=2) + "\n"
 
 
+# Wana base24 slot -> Noctalia Material Design 3 role.
+NOCTALIA_ROLES = {
+    "mPrimary": "base0B",  # green accent
+    "mOnPrimary": "base00",
+    "mSecondary": "base0D",  # blue
+    "mOnSecondary": "base00",
+    "mTertiary": "base0E",  # magenta
+    "mOnTertiary": "base00",
+    "mError": "base08",  # red
+    "mOnError": "base00",
+    "mSurface": "base00",  # shell bg
+    "mOnSurface": "base05",  # text
+    "mSurfaceVariant": "base01",  # cards / panels
+    "mOnSurfaceVariant": "base04",  # secondary text
+    "mOutline": "base03",  # borders / separators
+    "mShadow": "base11",  # darkest bg
+    "mHover": "base02",  # hover / selection tone
+    "mOnHover": "base05",
+}
+
+_ANSI_NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
+
+
+def _noctalia_variant(s: Scheme) -> dict:
+    a = s.ansi16()
+    v = {role: s.hex(slot) for role, slot in NOCTALIA_ROLES.items()}
+    v["terminal"] = {
+        "background": s.hex("base00"),
+        "foreground": s.hex("base05"),
+        "cursor": s.hex("base0B"),
+        "cursorText": s.hex("base00"),
+        "selectionBg": s.hex("base02"),
+        "selectionFg": s.hex("base05"),
+        "normal": {name: a[i] for i, name in enumerate(_ANSI_NAMES)},
+        "bright": {name: a[i + 8] for i, name in enumerate(_ANSI_NAMES)},
+    }
+    return v
+
+
+def render_noctalia(s: Scheme) -> tuple[str, str]:
+    """Render a Noctalia v5 palette (single file, both variants)."""
+    doc = {
+        "dark": _noctalia_variant(_scheme("dark")),
+        "light": _noctalia_variant(_scheme("light")),
+    }
+    return "themes/noctalia/Wana.json", json.dumps(doc, indent=2) + "\n"
+
+
 # nvim role -> base24 slot
 NVIM_ROLES = {
     "bg": "base00",
@@ -421,6 +469,7 @@ RENDERERS = [
     render_tmux,
     render_herdr,
     render_penpot,
+    render_noctalia,
     render_nvim_palette,
 ]
 

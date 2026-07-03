@@ -140,8 +140,11 @@ class TestGen(unittest.TestCase):
         for rel, content in gen.build().items():
             if rel.endswith(".opts"):
                 continue  # single-line opts file has no comment syntax
-            if rel == "themes/penpot/wana-tokens.json":
-                # JSON artifacts imported by Penpot cannot carry generated banners.
+            if rel in (
+                "themes/penpot/wana-tokens.json",
+                "themes/noctalia/Wana.json",
+            ):
+                # JSON palette artifacts cannot carry generated banners.
                 continue
             self.assertIn("GENERATED", content)
 
@@ -218,6 +221,23 @@ class TestGen(unittest.TestCase):
         # Success is hardcoded from base.css because the scheme slot diverges.
         self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
         self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#9fbe5c")
+
+    def test_noctalia_palette(self):
+        import json
+
+        files = gen.build()
+        data = json.loads(files["themes/noctalia/Wana.json"])
+        for variant in ("dark", "light"):
+            v = data[variant]
+            for role in gen.NOCTALIA_ROLES:
+                self.assertTrue(v[role].startswith("#"), f"{role} in {variant} not hex")
+            term = v["terminal"]
+            self.assertEqual(len(term["normal"]), 8)
+            self.assertEqual(len(term["bright"]), 8)
+            self.assertTrue(term["background"].startswith("#"))
+        # primary is the green accent (base0B)
+        self.assertEqual(data["dark"]["mPrimary"].lower(), "#7abb87")
+        self.assertEqual(data["light"]["mPrimary"].lower(), "#2d6e3f")
 
     def test_nvim_palette_has_both_variants(self):
         import re
