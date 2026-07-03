@@ -176,6 +176,49 @@ def render_fish(s: Scheme) -> tuple[str, str]:
     return f"themes/fish/wana-{s.variant}.theme", out
 
 
+def render_eza(s: Scheme) -> tuple[str, str]:
+    with open(os.path.join(TPL, "eza.yml.tmpl")) as f:
+        tpl = f.read()
+    slots = {
+        "fg": "base05",
+        "muted": "base03",
+        "red": "base08",
+        "orange": "base09",
+        "yellow": "base0A",
+        "green": "base0B",
+        "cyan": "base0C",
+        "blue": "base0D",
+        "magenta": "base0E",
+    }
+    fields = {k: s.hex(v) for k, v in slots.items()}
+    out = tpl.format(**fields)
+    return f"themes/eza/wana-{s.variant}.yml", out
+
+
+def _rgba(hex_color: str, alpha: float) -> str:
+    r, g, b = (round(c * 255) for c in color.hex_to_rgb(hex_color))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+def render_zathura(s: Scheme) -> tuple[str, str]:
+    with open(os.path.join(TPL, "zathura.tmpl")) as f:
+        tpl = f.read()
+    fields = {
+        "variant": s.variant,
+        "bg": s.hex("base00"),
+        "surface": s.hex("base01"),
+        "fg": s.hex("base05"),
+        "red": s.hex("base08"),
+        "orange": s.hex("base09"),
+        "green": s.hex("base0B"),
+        # search highlights are translucent so text stays legible underneath
+        "highlight": _rgba(s.hex("base0A"), 0.5),
+        "highlight_active": _rgba(s.hex("base09"), 0.5),
+    }
+    out = tpl.format(**fields)
+    return f"themes/zathura/wana-{s.variant}", out
+
+
 def render_btop(s: Scheme) -> tuple[str, str]:
     with open(os.path.join(TPL, "btop.theme.tmpl")) as f:
         tpl = f.read()
@@ -519,6 +562,8 @@ RENDERERS = [
     render_starship,
     render_delta,
     render_fish,
+    render_eza,
+    render_zathura,
     render_btop,
     render_lazygit,
     render_opencode,

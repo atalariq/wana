@@ -119,6 +119,26 @@ class TestGen(unittest.TestCase):
         )
         self.assertNotIn("#", line)
 
+    def test_eza_theme_is_valid_yaml(self):
+        import yaml
+
+        files = gen.build()
+        dark = files["themes/eza/wana-dark.yml"]
+        data = yaml.safe_load(dark)  # raises if malformed
+        # directory is the accent blue (base0D), bold
+        self.assertEqual(data["filekinds"]["directory"]["foreground"], "#80b7f0")
+        self.assertTrue(data["filekinds"]["directory"]["is_bold"])
+        self.assertIn("perms", data)
+        self.assertIn("git", data)
+
+    def test_zathura_theme(self):
+        files = gen.build()
+        dark = files["themes/zathura/wana-dark"]
+        self.assertIn('set default-bg              "#282828"', dark)
+        self.assertIn('set index-active-bg         "#7abb87"', dark)
+        # search highlight is translucent so text stays readable
+        self.assertIn("rgba(", dark)
+
     def test_btop_has_37_keys(self):
         files = gen.build()
         dark = files["themes/btop/wana-dark.theme"]
