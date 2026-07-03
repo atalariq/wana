@@ -5,29 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Wana — a live, interactive token playground with OKLCH editing, contrast checking, and import/export."
+      content="Wana — a warm, bookish design system. Gruvbox-leaning, AA-locked, built in OKLCH. Dark + light."
     />
-    <title>Wana</title>
+    <title>Wana — a warm, bookish design system</title>
     <link rel="stylesheet" href="../tokens/base.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="showcase.css" />
   </head>
-  <body>
-    <!-- ── Header ───────────────────────────────────────────────────── -->
+  <body class="showcase-body">
     <header class="site-header">
-      <button
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-      <h1 class="site-title">Wana <span>design system</span></h1>
+      <h1 class="site-title">
+        <a href="index.html" style="color: inherit; text-decoration: none"
+          >Wana</a
+        >
+        <span>design system</span>
+      </h1>
       <div class="header-controls">
-        <div class="proposal-mini" role="group" aria-label="Proposal">
-          <span class="proposal-mini-label">Proposal</span>
-          <div class="proposal-mini-tabs" id="proposalMiniTabs"></div>
-        </div>
+        <a class="head-link" href="playground.html">Playground&nbsp;→</a>
         <button
           class="theme-toggle"
           id="themeToggle"
@@ -39,568 +33,264 @@
       </div>
     </header>
 
-    <div class="layout">
-      <!-- ── Sidebar ────────────────────────────────────────────────── -->
-      <nav class="sidebar" id="sidebar" aria-label="Sections">
-        <ul class="nav-list">
-          <li>
-            <a href="#colors" class="nav-link" data-section="colors"
-              ><span class="nav-ico">🎨</span> Colors</a
-            >
-          </li>
-          <li>
-            <a href="#typography" class="nav-link" data-section="typography"
-              ><span class="nav-ico">🔤</span> Typography</a
-            >
-          </li>
-          <li>
-            <a href="#spacing" class="nav-link" data-section="spacing"
-              ><span class="nav-ico">📏</span> Spacing</a
-            >
-          </li>
-          <li>
-            <a href="#components" class="nav-link" data-section="components"
-              ><span class="nav-ico">🧩</span> Components</a
-            >
-          </li>
-          <li>
-            <a href="#editor" class="nav-link" data-section="editor"
-              ><span class="nav-ico">🎛️</span> Token Editor</a
-            >
-          </li>
-          <li>
-            <a href="#export" class="nav-link" data-section="export"
-              ><span class="nav-ico">📦</span> Import / Export</a
-            >
-          </li>
-        </ul>
-        <div class="sidebar-foot">
-          <p class="dogfood-note">
-            This site dogfoods its own tokens — switch a proposal and
-            <em>everything</em> changes.
+    <main class="showcase">
+      <!-- 1. HERO -->
+      <section class="hero">
+        <p class="hero-eyebrow">A personal design system</p>
+        <h2 class="hero-title">
+          Warm, bookish colour<br />that stays readable.
+        </h2>
+        <p class="hero-lede">
+          Wana is a small palette with a gruvbox soul and a
+          <a href="https://stephango.com/flexoki">Flexoki</a>-paper light mode.
+          Ten semantic roles, two variants, every foreground/background pair
+          locked to WCAG&nbsp;AA — authored in OKLCH so the accent re-lights by
+          arithmetic, not by eye.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-solid" href="#palette">See the palette</a>
+          <a class="btn-ghost" href="playground.html">Open the playground →</a>
+        </div>
+      </section>
+
+      <!-- 2. PALETTE -->
+      <section id="palette" class="block">
+        <h3 class="block-title">The palette</h3>
+        <p class="block-sub">
+          Ten roles, shown in both variants. Ratios are contrast against that
+          variant's <code>bg</code>; every text role clears AA (4.5:1).
+        </p>
+        <div class="palette-cols">
+          <div>
+            <h4 class="col-head">Light — Flexoki paper</h4>
+            <div class="role-rows" id="paletteLight"></div>
+          </div>
+          <div>
+            <h4 class="col-head">Dark — Gruvbox</h4>
+            <div class="role-rows" id="paletteDark"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THE IDEA -->
+      <section class="block idea">
+        <h3 class="block-title">The idea</h3>
+        <div class="prose">
+          <p>
+            Most palettes pick colours that look good and hope the contrast
+            works out. Wana runs the other way:
+            <strong>lightness first</strong>. Each colour is defined in OKLCH,
+            where lightness is perceptual, so the same accent can be re-lit for
+            dark mode — drop the lightness, keep the hue and chroma — and land
+            on a predictable contrast ratio instead of a guess.
+          </p>
+          <p>
+            The character is deliberately <strong>warm and bookish</strong>. The
+            dark variant leans on Gruvbox's soft, low-glare greys; the light
+            variant borrows Flexoki's paper — a warm off-white that reads like a
+            page, not a screen. Green is the accent in both, because the system
+            grew from a "forest" direction.
+          </p>
+          <p>
+            Structurally it's a <strong>base24 scheme</strong>: sixteen ANSI
+            colours plus extra background and bright ramps, from which every app
+            theme is generated. The web tokens expose ten of those as semantic
+            roles. Nothing here is hand-tuned per surface — one source of truth,
+            regenerated everywhere.
           </p>
         </div>
-      </nav>
+      </section>
 
-      <!-- ── Main content ───────────────────────────────────────────── -->
-      <main class="main" id="main">
-        <!-- 1. COLORS -->
-        <section id="colors" class="section">
-          <div class="section-head">
-            <h2>Colors</h2>
-            <p class="section-sub">
-              Semantic color roles. Each swatch shows hex, OKLCH, and WCAG
-              contrast against the page background.
+      <!-- 4. IN USE -->
+      <section class="block">
+        <h3 class="block-title">In use</h3>
+        <p class="block-sub">The same tokens, rendering real UI.</p>
+        <div class="use-grid">
+          <div class="card">
+            <h4>Reading on screens</h4>
+            <p>
+              Body text sits at <code>--text</code> on <code>--bg</code>, a
+              measure capped at 65 characters. Links use the
+              <a href="#palette">accent</a>; secondary text drops to
+              <span class="muted">--muted</span>, still AA.
             </p>
-          </div>
-
-          <div
-            class="proposal-tabs"
-            id="proposalTabs"
-            role="tablist"
-            aria-label="Color proposals"
-          ></div>
-
-          <div class="palette-split">
-            <div class="palette-col">
-              <h3 class="palette-title">
-                Light <span class="palette-meta" id="lightMeta"></span>
-              </h3>
-              <div class="swatch-grid" id="swatchesLight"></div>
-            </div>
-            <div class="palette-col">
-              <h3 class="palette-title">
-                Dark <span class="palette-meta" id="darkMeta"></span>
-              </h3>
-              <div class="swatch-grid" id="swatchesDark"></div>
+            <div class="btn-row">
+              <button class="btn-solid" type="button">Primary</button>
+              <button class="btn-ghost" type="button">Secondary</button>
             </div>
           </div>
-        </section>
+          <pre
+            class="codeblock"
+          ><code><span class="c-key">def</span> <span class="c-fn">relight</span>(accent, target):
+    <span class="c-str">"""Drop lightness until contrast hits target."""</span>
+    <span class="c-key">while</span> contrast(accent, bg) &lt; target:
+        accent = darken(accent)  <span class="c-com"># AA or bust</span>
+    <span class="c-key">return</span> accent</code></pre>
+        </div>
+      </section>
 
-        <!-- 2. TYPOGRAPHY -->
-        <section id="typography" class="section">
-          <div class="section-head">
-            <h2>Typography</h2>
-            <p class="section-sub">
-              A fluid <code>clamp()</code>-based type scale with a 65ch measure
-              for comfortable reading.
-            </p>
-          </div>
+      <!-- 5. IN THE TERMINAL -->
+      <section class="block">
+        <h3 class="block-title">In the terminal</h3>
+        <p class="block-sub">
+          Wana ships a base24 scheme, so it themes far past the browser — kitty,
+          alacritty, tmux, fzf, delta, bat, btop, yazi, Neovim, and more, all
+          generated from the same palette.
+        </p>
+        <div class="ansi-row" id="ansiRow"></div>
+        <pre
+          class="term-mock"
+        ><span class="t-green">wana</span><span class="t-muted">@</span><span class="t-blue">forest</span> <span class="t-yellow">~/repos/wana</span>
+<span class="t-muted">$</span> git status
+<span class="t-green">On branch</span> main
+  <span class="t-red">modified:</span>   tokens/base.css
+  <span class="t-green">new file:</span>   themes/eza/wana-dark.yml</pre>
+      </section>
 
-          <div class="type-scale" id="typeScale"></div>
+      <!-- 6. GET IT -->
+      <section class="block">
+        <h3 class="block-title">Get it</h3>
+        <div class="get-grid">
+          <a class="get-card" href="https://github.com/atalariq/wana.nvim">
+            <strong>Neovim</strong><span>atalariq/wana.nvim</span>
+          </a>
+          <a class="get-card" href="https://github.com/atalariq/wana.yazi">
+            <strong>yazi</strong><span>atalariq/wana.yazi</span>
+          </a>
+          <a class="get-card" href="https://github.com/atalariq/wana">
+            <strong>Everything else</strong
+            ><span>kitty · alacritty · tmux · delta · …</span>
+          </a>
+          <a class="get-card" href="playground.html">
+            <strong>Tweak it</strong><span>live token playground →</span>
+          </a>
+        </div>
+      </section>
+    </main>
 
-          <div class="font-stacks">
-            <div class="font-card">
-              <span class="font-label">Sans</span>
-              <p class="font-sample" style="font-family: var(--font-sans)">
-                The quick brown fox jumps
-              </p>
-              <code class="font-code">--font-sans</code>
-            </div>
-            <div class="font-card">
-              <span class="font-label">Serif</span>
-              <p class="font-sample" style="font-family: var(--font-serif)">
-                The quick brown fox jumps
-              </p>
-              <code class="font-code">--font-serif</code>
-            </div>
-            <div class="font-card">
-              <span class="font-label">Mono</span>
-              <p class="font-sample" style="font-family: var(--font-mono)">
-                The quick brown fox jumps
-              </p>
-              <code class="font-code">--font-mono</code>
-            </div>
-          </div>
+    <footer class="site-foot">
+      <p>
+        Wana · authored in OKLCH, generated from
+        <a href="https://github.com/atalariq/wana">one source of truth</a>.
+      </p>
+    </footer>
 
-          <div class="measure-demo">
-            <h3>Measure / line length (65ch)</h3>
-            <p class="measure-text">
-              Typography is the craft of arranging type to make written language
-              legible, readable, and appealing. A comfortable measure keeps
-              lines between roughly 45 and 75 characters so the eye can return
-              to the start of the next line without losing its place. This
-              paragraph is capped at <code>--measure</code> (65ch) to
-              demonstrate the ideal reading width.
-            </p>
-          </div>
-        </section>
+    <script>
+      // Semantic roles — values mirror tokens/base.css (ratified palette).
+      const PALETTE = [
+        ["bg", "#fffcf0", "99% 0.016 95", "#282828", "27.7% 0 90", ""],
+        [
+          "surface",
+          "#f2f0e5",
+          "95.4% 0.015 98",
+          "#32302f",
+          "31.1% 0.003 49",
+          "",
+        ],
+        [
+          "overlay",
+          "#e6e4d9",
+          "91.7% 0.015 98",
+          "#3c3836",
+          "34.4% 0.007 49",
+          "",
+        ],
+        ["muted", "#6f6e69", "53.8% 0.008 97", "#a89984", "69% 0.035 76", "AA"],
+        ["text", "#100f0f", "17% 0.002 17", "#ebdbb2", "89.4% 0.057 89", "AAA"],
+        [
+          "accent",
+          "#2d6e3f",
+          "48.3% 0.1 150",
+          "#7abb87",
+          "73.4% 0.1 150",
+          "AA",
+        ],
+        [
+          "success",
+          "#5f7a0a",
+          "53.9% 0.13 124",
+          "#9fbe5c",
+          "75.7% 0.13 124",
+          "AA",
+        ],
+        [
+          "warning",
+          "#a06300",
+          "55.4% 0.121 69",
+          "#eeb562",
+          "80.9% 0.12 75",
+          "AA",
+        ],
+        [
+          "error",
+          "#bc4039",
+          "54.6% 0.161 27",
+          "#fe8b89",
+          "76.2% 0.14 22",
+          "AA",
+        ],
+        [
+          "info",
+          "#1c6aae",
+          "51.4% 0.13 250",
+          "#80b7f0",
+          "76.3% 0.101 250",
+          "AA",
+        ],
+      ];
+      const ANSI = [
+        "#32302f",
+        "#fe8b89",
+        "#7abb87",
+        "#fabd2f",
+        "#80b7f0",
+        "#d3869b",
+        "#8ec07c",
+        "#ebdbb2",
+        "#a89984",
+        "#ffa09d",
+        "#8dd69c",
+        "#ffd636",
+        "#93d1ff",
+        "#f39bb3",
+        "#a3dc8f",
+        "#fbf1c7",
+      ];
 
-        <!-- 3. SPACING -->
-        <section id="spacing" class="section">
-          <div class="section-head">
-            <h2>Spacing</h2>
-            <p class="section-sub">
-              A modular spacing scale, from <code>--space-2xs</code> to
-              <code>--space-2xl</code>, stacked for visual comparison.
-            </p>
-          </div>
-          <div class="space-scale" id="spaceScale"></div>
-        </section>
+      function roleRow(name, hex, oklch, grade) {
+        const g = grade ? `<span class="role-aa">${grade}</span>` : "";
+        return `<div class="role-row">
+          <span class="role-chip" style="background:${hex}"></span>
+          <span class="role-name">${name}</span>
+          <span class="role-hex">${hex}</span>
+          <span class="role-meta"><span class="role-oklch">${oklch}</span>${g}</span>
+        </div>`;
+      }
 
-        <!-- 4. COMPONENTS -->
-        <section id="components" class="section">
-          <div class="section-head">
-            <h2>Components</h2>
-            <p class="section-sub">
-              Live preview — every component uses only CSS custom properties, so
-              they update the instant you edit a token.
-            </p>
-          </div>
+      document.getElementById("paletteLight").innerHTML = PALETTE.map((r) =>
+        roleRow(r[0], r[1], r[2], r[5]),
+      ).join("");
+      document.getElementById("paletteDark").innerHTML = PALETTE.map((r) =>
+        roleRow(r[0], r[3], r[4], r[5]),
+      ).join("");
+      document.getElementById("ansiRow").innerHTML = ANSI.map(
+        (c) =>
+          `<span class="ansi-chip" style="background:${c}" title="${c}"></span>`,
+      ).join("");
 
-          <!-- Buttons -->
-          <div class="comp-group">
-            <h3 class="comp-title">Buttons</h3>
-            <div class="comp-row">
-              <button class="btn btn-primary">Primary</button>
-              <button class="btn btn-secondary">Secondary</button>
-              <button class="btn btn-success">Success</button>
-              <button class="btn btn-warning">Warning</button>
-              <button class="btn btn-error">Error</button>
-              <button class="btn btn-outline">Outline</button>
-              <button class="btn btn-ghost">Ghost</button>
-              <button class="btn btn-primary" disabled>Disabled</button>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="comp-group">
-            <h3 class="comp-title">Cards</h3>
-            <div class="comp-row comp-cards">
-              <div class="card">
-                <p>
-                  A basic card. Surfaces sit just above the page background
-                  using <code>--surface</code>.
-                </p>
-              </div>
-              <div class="card">
-                <div class="card-header">
-                  <h4>Card with header</h4>
-                  <span class="badge badge-accent">New</span>
-                </div>
-                <p>
-                  Header uses the overlay token for separation, with a body
-                  below.
-                </p>
-              </div>
-              <div class="card">
-                <div class="card-image" aria-hidden="true">
-                  <span>16 : 9</span>
-                </div>
-                <div class="card-body">
-                  <h4>Card with image</h4>
-                  <p>The placeholder above scales with the card width.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Forms -->
-          <div class="comp-group">
-            <h3 class="comp-title">Form inputs</h3>
-            <div class="comp-row comp-forms">
-              <label class="field">
-                <span class="field-label">Text input</span>
-                <input
-                  type="text"
-                  class="input"
-                  placeholder="Type something…"
-                />
-              </label>
-              <label class="field">
-                <span class="field-label">Textarea</span>
-                <textarea
-                  class="input"
-                  rows="3"
-                  placeholder="Multiple lines…"
-                ></textarea>
-              </label>
-              <label class="field">
-                <span class="field-label">Select</span>
-                <select class="input">
-                  <option>Choose an option</option>
-                  <option>Warm Ink</option>
-                  <option>Night Scholar</option>
-                  <option>Balanced</option>
-                </select>
-              </label>
-              <div class="field">
-                <span class="field-label">Choices</span>
-                <div class="choice-row">
-                  <label class="choice"
-                    ><input type="checkbox" checked /> Checkbox</label
-                  >
-                  <label class="choice"
-                    ><input type="radio" name="demo-radio" checked /> Radio
-                    A</label
-                  >
-                  <label class="choice"
-                    ><input type="radio" name="demo-radio" /> Radio B</label
-                  >
-                </div>
-                <label class="toggle">
-                  <input type="checkbox" checked />
-                  <span class="toggle-track"
-                    ><span class="toggle-thumb"></span
-                  ></span>
-                  <span>Toggle switch</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Badges -->
-          <div class="comp-group">
-            <h3 class="comp-title">Badges / Tags</h3>
-            <div class="comp-row" id="badgeRow"></div>
-          </div>
-
-          <!-- Alerts -->
-          <div class="comp-group">
-            <h3 class="comp-title">Alerts</h3>
-            <div class="comp-stack">
-              <div class="alert alert-success">
-                <span class="alert-icon" aria-hidden="true">✓</span>
-                <div>
-                  <strong>Success</strong> — your changes have been saved.
-                </div>
-              </div>
-              <div class="alert alert-warning">
-                <span class="alert-icon" aria-hidden="true">!</span>
-                <div>
-                  <strong>Warning</strong> — this action cannot be undone.
-                </div>
-              </div>
-              <div class="alert alert-error">
-                <span class="alert-icon" aria-hidden="true">✕</span>
-                <div><strong>Error</strong> — something went wrong.</div>
-              </div>
-              <div class="alert alert-info">
-                <span class="alert-icon" aria-hidden="true">i</span>
-                <div><strong>Info</strong> — a new proposal is available.</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Navigation -->
-          <div class="comp-group">
-            <h3 class="comp-title">Navigation</h3>
-            <nav class="demo-nav">
-              <span class="demo-nav-brand">◆ brand</span>
-              <a href="#components" class="demo-nav-link active">Home</a>
-              <a href="#components" class="demo-nav-link">Docs</a>
-              <a href="#components" class="demo-nav-link">About</a>
-              <button class="btn btn-primary btn-sm">Sign in</button>
-            </nav>
-          </div>
-
-          <!-- Code block -->
-          <div class="comp-group">
-            <h3 class="comp-title">Code block</h3>
-            <pre class="code-block"><code>:root {
-  --accent: oklch(47.5% 0.199 286.2);
-  --radius: 0.5rem;
-}
-
-.btn-primary {
-  background: var(--accent);
-  border-radius: var(--radius);
-}</code></pre>
-          </div>
-
-          <!-- Typography in context -->
-          <div class="comp-group">
-            <h3 class="comp-title">Typography in context</h3>
-            <article class="article">
-              <h1>The Art of Reading on Screens</h1>
-              <p>
-                Good typography is invisible. When a reader glides through a
-                paragraph without friction, the type is doing its job. This
-                article previews how headings, body text, lists, links, and
-                quotes render with the current tokens.
-              </p>
-              <h2>Why measure matters</h2>
-              <p>
-                Lines that run too long tire the eye; lines too short break
-                rhythm. Aim for a measure of
-                <a href="#typography">45–75 characters</a> per line.
-              </p>
-              <ul>
-                <li>Comfortable line height</li>
-                <li>Generous paragraph spacing</li>
-                <li>Restrained, purposeful color</li>
-              </ul>
-              <blockquote>
-                Typography is what language looks like.<cite
-                  >— Ellen Lupton</cite
-                >
-              </blockquote>
-              <h3>Ordered priorities</h3>
-              <ol>
-                <li>Readability first</li>
-                <li>Hierarchy second</li>
-                <li>Personality third</li>
-              </ol>
-              <p>
-                Inline <code>code</code> uses the mono stack, while emphasis
-                like <em>this</em> and <strong>this</strong> stays in the body
-                font.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <!-- 5. TOKEN EDITOR -->
-        <section id="editor" class="section">
-          <div class="section-head">
-            <h2>Token Editor</h2>
-            <p class="section-sub">
-              Edit the <strong id="editorThemeLabel">light</strong> palette
-              live. Changes apply instantly to the whole page. Toggle the theme
-              to edit the other palette.
-            </p>
-          </div>
-
-          <div class="editor-grid">
-            <div class="editor-roles">
-              <h3>Color roles</h3>
-              <div class="role-list" id="roleList"></div>
-              <button class="btn btn-outline" id="resetBtn">
-                ↺ Reset to proposal defaults
-              </button>
-            </div>
-
-            <div class="editor-detail">
-              <h3>
-                Editing:
-                <span id="editingRole" class="editing-role">accent</span>
-              </h3>
-              <div class="editor-preview" id="editorPreview"></div>
-
-              <div class="oklch-sliders">
-                <label class="slider-row">
-                  <span class="slider-label">L <small>lightness</small></span>
-                  <input
-                    type="range"
-                    id="slL"
-                    min="0"
-                    max="100"
-                    step="0.1"
-                    class="slider"
-                  />
-                  <output id="outL">0</output>
-                </label>
-                <label class="slider-row">
-                  <span class="slider-label">C <small>chroma</small></span>
-                  <input
-                    type="range"
-                    id="slC"
-                    min="0"
-                    max="0.37"
-                    step="0.001"
-                    class="slider"
-                  />
-                  <output id="outC">0</output>
-                </label>
-                <label class="slider-row">
-                  <span class="slider-label">H <small>hue</small></span>
-                  <input
-                    type="range"
-                    id="slH"
-                    min="0"
-                    max="360"
-                    step="0.1"
-                    class="slider"
-                  />
-                  <output id="outH">0</output>
-                </label>
-              </div>
-
-              <div class="editor-inputs">
-                <label class="field">
-                  <span class="field-label">Native picker</span>
-                  <input
-                    type="color"
-                    id="colorPicker"
-                    class="color-picker-native"
-                  />
-                </label>
-                <label class="field">
-                  <span class="field-label">Hex</span>
-                  <input
-                    type="text"
-                    id="inHex"
-                    class="input mono"
-                    spellcheck="false"
-                  />
-                </label>
-                <label class="field">
-                  <span class="field-label">OKLCH</span>
-                  <input
-                    type="text"
-                    id="inOklch"
-                    class="input mono"
-                    spellcheck="false"
-                  />
-                </label>
-                <label class="field">
-                  <span class="field-label">HSL</span>
-                  <input
-                    type="text"
-                    id="inHsl"
-                    class="input mono"
-                    spellcheck="false"
-                  />
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contrast checker -->
-          <div class="contrast-checker">
-            <h3>Contrast checker</h3>
-            <div class="contrast-controls">
-              <label class="field">
-                <span class="field-label">Foreground</span>
-                <select class="input" id="contrastFg"></select>
-              </label>
-              <label class="field">
-                <span class="field-label">Background</span>
-                <select class="input" id="contrastBg"></select>
-              </label>
-            </div>
-            <div class="contrast-result" id="contrastResult">
-              <div class="contrast-sample" id="contrastSample">Aa</div>
-              <div class="contrast-readout">
-                <div class="contrast-ratio" id="contrastRatio">—</div>
-                <div class="contrast-grades" id="contrastGrades"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 6. IMPORT / EXPORT -->
-        <section id="export" class="section">
-          <div class="section-head">
-            <h2>Import / Export</h2>
-            <p class="section-sub">
-              Export the current tokens in multiple formats, or import a saved
-              set.
-            </p>
-          </div>
-
-          <div class="export-tabs" id="exportTabs" role="tablist">
-            <button class="export-tab active" data-fmt="css" role="tab">
-              CSS
-            </button>
-            <button class="export-tab" data-fmt="json" role="tab">
-              JSON (DTCG)
-            </button>
-            <button class="export-tab" data-fmt="figma" role="tab">
-              Figma Tokens
-            </button>
-            <button class="export-tab" data-fmt="penpot" role="tab">
-              Penpot
-            </button>
-          </div>
-
-          <div class="export-pane">
-            <div class="export-actions">
-              <button class="btn btn-secondary btn-sm" id="copyExport">
-                ⧉ Copy
-              </button>
-              <button class="btn btn-secondary btn-sm" id="downloadExport">
-                ⭳ Download
-              </button>
-              <span
-                class="export-status"
-                id="exportStatus"
-                aria-live="polite"
-              ></span>
-            </div>
-            <pre class="export-output"><code id="exportOutput"></code></pre>
-          </div>
-
-          <div class="import-pane">
-            <h3>Import</h3>
-            <div class="import-controls">
-              <label class="import-mode">
-                <span class="field-label">Format</span>
-                <select class="input" id="importFmt">
-                  <option value="json">JSON</option>
-                  <option value="css">CSS</option>
-                </select>
-              </label>
-              <label class="btn btn-outline btn-sm import-file-btn">
-                ⭱ Upload file
-                <input
-                  type="file"
-                  id="importFile"
-                  accept=".json,.css,.txt"
-                  hidden
-                />
-              </label>
-              <button class="btn btn-primary btn-sm" id="importBtn">
-                Load tokens
-              </button>
-              <span
-                class="export-status"
-                id="importStatus"
-                aria-live="polite"
-              ></span>
-            </div>
-            <textarea
-              class="input mono import-area"
-              id="importArea"
-              rows="8"
-              spellcheck="false"
-              placeholder="Paste JSON design tokens or CSS custom properties here…"
-            ></textarea>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <script src="app.js"></script>
+      // Theme toggle — self-contained, remembers choice.
+      const root = document.documentElement;
+      const KEY = "wana-showcase-theme";
+      const saved = localStorage.getItem(KEY);
+      if (saved) root.setAttribute("data-theme", saved);
+      else if (matchMedia("(prefers-color-scheme: dark)").matches)
+        root.setAttribute("data-theme", "dark");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem(KEY, next);
+      });
+    </script>
   </body>
 </html>

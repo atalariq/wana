@@ -150,6 +150,6 @@ and published one-way with `tools/publish.sh`:
 
 ---
 
-## Playground
+## Site
 
-`site/index.html` is a live, no-build token playground with an editor, contrast checker, and import/export. It dogfoods `tokens/base.css` directly as its source of truth.
+`site/index.html` is the showcase — a calm, editorial landing (palette, rationale, terminal preview) built from `tokens/base.css`. `site/playground.html` behind it is the live, no-build token playground with an editor, contrast checker, and import/export. Both dogfood `tokens/base.css` as their source of truth.
