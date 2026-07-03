@@ -144,7 +144,8 @@ with `python3 tools/gen.py`; freshness is checked with `python3 tools/gen.py --c
 Some targets ship as their own installable repos, generated from `schemes/`
 and published one-way with `tools/publish.sh`:
 
-- `themes/yazi/` → `atalariq/wana.yazi` (install: `ya pkg add atalariq/wana.yazi:wana-dark`)
+- `themes/yazi/` → `atalariq/wana.yazi` — two flavors, `wana-dark` + `wana-light`
+  (install: `ya pkg add atalariq/wana.yazi:wana-dark`; see `themes/yazi/README.md`)
 - `themes/nvim/` → `atalariq/wana.nvim` (palette generated; highlights hand-authored)
 
 ---
