@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Wana — a warm, bookish design system. Gruvbox-leaning, AA-locked, built in OKLCH. Dark + light."
+      content="Wana, a warm and bookish design system. Gruvbox-leaning, AA-locked, built in OKLCH. Dark + light."
     />
-    <title>Wana — a warm, bookish design system</title>
+    <title>Wana, a warm and bookish design system</title>
     <link rel="stylesheet" href="../tokens/base.css" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="showcase.css" />
@@ -44,8 +44,8 @@
           Wana is a small palette with a gruvbox soul and a
           <a href="https://stephango.com/flexoki">Flexoki</a>-paper light mode.
           Ten semantic roles, two variants, every foreground/background pair
-          locked to WCAG&nbsp;AA — authored in OKLCH so the accent re-lights by
-          arithmetic, not by eye.
+          locked to WCAG&nbsp;AA. It is authored in OKLCH, so the accent
+          re-lights by arithmetic, not by eye.
         </p>
         <div class="hero-actions">
           <a class="btn-solid" href="#palette">See the palette</a>
@@ -62,11 +62,11 @@
         </p>
         <div class="palette-cols">
           <div>
-            <h4 class="col-head">Light — Flexoki paper</h4>
+            <h4 class="col-head">Light · Flexoki paper</h4>
             <div class="role-rows" id="paletteLight"></div>
           </div>
           <div>
-            <h4 class="col-head">Dark — Gruvbox</h4>
+            <h4 class="col-head">Dark · Gruvbox</h4>
             <div class="role-rows" id="paletteDark"></div>
           </div>
         </div>
@@ -77,26 +77,23 @@
         <h3 class="block-title">The idea</h3>
         <div class="prose">
           <p>
-            Most palettes pick colours that look good and hope the contrast
-            works out. Wana runs the other way:
-            <strong>lightness first</strong>. Each colour is defined in OKLCH,
-            where lightness is perceptual, so the same accent can be re-lit for
-            dark mode — drop the lightness, keep the hue and chroma — and land
-            on a predictable contrast ratio instead of a guess.
+            Colours are defined in OKLCH, not hex.
+            <strong>Lightness in OKLCH is perceptual</strong>, so the accent can
+            be re-lit for dark mode by lowering the lightness and keeping the
+            hue and chroma. The contrast ratio comes out predictable instead of
+            guessed. Every text-on-background pair is checked against WCAG AA.
           </p>
           <p>
-            The character is deliberately <strong>warm and bookish</strong>. The
-            dark variant leans on Gruvbox's soft, low-glare greys; the light
-            variant borrows Flexoki's paper — a warm off-white that reads like a
-            page, not a screen. Green is the accent in both, because the system
-            grew from a "forest" direction.
+            The look is <strong>warm</strong>. Dark mode uses Gruvbox's soft,
+            low-glare greys. Light mode uses Flexoki's paper, a warm off-white
+            that reads like a page instead of a screen. Green is the accent in
+            both variants.
           </p>
           <p>
-            Structurally it's a <strong>base24 scheme</strong>: sixteen ANSI
-            colours plus extra background and bright ramps, from which every app
-            theme is generated. The web tokens expose ten of those as semantic
-            roles. Nothing here is hand-tuned per surface — one source of truth,
-            regenerated everywhere.
+            Under the roles it is a <strong>base24 scheme</strong>: sixteen ANSI
+            colours plus extra background and bright ramps. Every app theme is
+            generated from it, and the web tokens expose ten of those colours as
+            semantic roles. One source of truth; everything else regenerates.
           </p>
         </div>
       </section>
@@ -133,7 +130,7 @@
       <section class="block">
         <h3 class="block-title">In the terminal</h3>
         <p class="block-sub">
-          Wana ships a base24 scheme, so it themes far past the browser — kitty,
+          Wana ships a base24 scheme, so it themes far past the browser: kitty,
           alacritty, tmux, fzf, delta, bat, btop, yazi, Neovim, and more, all
           generated from the same palette.
         </p>
