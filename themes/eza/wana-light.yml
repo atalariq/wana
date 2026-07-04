@@ -11,9 +11,9 @@ filekinds:
   pipe:
     foreground: "#956c00"
   block_device:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
   char_device:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
   socket:
     foreground: "#a02f6f"
   special:
@@ -50,12 +50,12 @@ perms:
   special_other:
     foreground: "#a02f6f"
   attribute:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
 size:
   major:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   minor:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   number_byte:
     foreground: "#100f0f"
   number_kilo:
@@ -67,7 +67,7 @@ size:
   number_huge:
     foreground: "#a02f6f"
   unit_byte:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   unit_kilo:
     foreground: "#2d6e3f"
   unit_mega:
@@ -82,18 +82,18 @@ users:
   user_root:
     foreground: "#bc4039"
   user_other:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   group_yours:
     foreground: "#956c00"
   group_other:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   group_root:
     foreground: "#bc4039"
 links:
   normal:
     foreground: "#218078"
   multi_link_file:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
 git:
   new:
     foreground: "#2d6e3f"
@@ -104,9 +104,9 @@ git:
   renamed:
     foreground: "#1c6aae"
   typechange:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
   ignored:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   conflicted:
     foreground: "#a02f6f"
 git_repo:
@@ -117,7 +117,7 @@ git_repo:
   git_clean:
     foreground: "#2d6e3f"
   git_dirty:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
 file_type:
   image:
     foreground: "#a02f6f"
@@ -133,23 +133,23 @@ file_type:
   document:
     foreground: "#100f0f"
   compressed:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
   temp:
-    foreground: "#6f6e69"
+    foreground: "#6e6d68"
   compiled:
     foreground: "#956c00"
   build:
-    foreground: "#a06300"
+    foreground: "#9b5f00"
   source:
     foreground: "#2d6e3f"
 punctuation:
-  foreground: "#6f6e69"
+  foreground: "#6e6d68"
 date:
   foreground: "#1c6aae"
 inode:
-  foreground: "#6f6e69"
+  foreground: "#6e6d68"
 blocks:
-  foreground: "#6f6e69"
+  foreground: "#6e6d68"
 header:
   foreground: "#100f0f"
   is_bold: true

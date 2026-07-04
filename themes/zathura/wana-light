@@ -17,7 +17,7 @@ set notification-fg         "#100f0f"
 set notification-error-bg   "#f2f0e5"
 set notification-error-fg   "#bc4039"
 set notification-warning-bg "#f2f0e5"
-set notification-warning-fg "#a06300"
+set notification-warning-fg "#9b5f00"
 
 set index-bg                "#fffcf0"
 set index-fg                "#100f0f"
@@ -25,7 +25,7 @@ set index-active-bg         "#2d6e3f"
 set index-active-fg         "#fffcf0"
 
 set highlight-color         "rgba(149,108,0,0.5)"
-set highlight-active-color  "rgba(160,99,0,0.5)"
+set highlight-active-color  "rgba(155,95,0,0.5)"
 set highlight-fg            "#fffcf0"
 
 set completion-bg           "#f2f0e5"

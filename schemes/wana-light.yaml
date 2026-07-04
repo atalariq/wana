@@ -7,13 +7,13 @@ palette:
   base00: "fffcf0"  # bg / paper
   base01: "f2f0e5"  # surface
   base02: "e6e4d9"  # overlay / selection
-  base03: "6f6e69"  # muted / comments
+  base03: "6e6d68"  # muted / comments
   base04: "878580"  # dark fg
   base05: "100f0f"  # text
   base06: "1c1b1a"  # light fg (Flexoki convention: deeper than text)
   base07: "282726"  # lightest fg
   base08: "bc4039"  # red     = error
-  base09: "a06300"  # orange  = warning
+  base09: "9b5f00"  # orange  = warning
   base0A: "956c00"  # yellow  (Flexoki, AA-fitted)
   base0B: "2d6e3f"  # green   = accent
   base0C: "218078"  # cyan    (Flexoki, AA-fitted)

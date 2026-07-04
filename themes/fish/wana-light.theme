@@ -6,16 +6,16 @@ fish_color_command 2d6e3f
 fish_color_keyword a02f6f
 fish_color_quote 956c00
 fish_color_redirection 218078
-fish_color_end a06300
+fish_color_end 9b5f00
 fish_color_error bc4039
 fish_color_param 878580
 fish_color_option 218078
-fish_color_comment 6f6e69
+fish_color_comment 6e6d68
 fish_color_selection --background=e6e4d9
 fish_color_search_match --background=e6e4d9
 fish_color_operator 218078
 fish_color_escape a02f6f
-fish_color_autosuggestion 6f6e69
+fish_color_autosuggestion 6e6d68
 fish_color_cancel bc4039 -r
 fish_color_valid_path --underline
 fish_color_history_current --bold
@@ -25,8 +25,8 @@ fish_color_host 1c6aae
 fish_color_host_remote 218078
 fish_color_user 218078
 fish_color_status bc4039
-fish_pager_color_progress 6f6e69
+fish_pager_color_progress 6e6d68
 fish_pager_color_prefix 2d6e3f --bold
 fish_pager_color_completion 100f0f
-fish_pager_color_description 6f6e69
+fish_pager_color_description 6e6d68
 fish_pager_color_selected_background --background=e6e4d9

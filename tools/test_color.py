@@ -42,8 +42,8 @@ class TestContrast(unittest.TestCase):
         self.assertAlmostEqual(contrast("#2d6e3f", self.BG), 5.99, delta=0.05)
 
     def test_muted_on_bg(self):
-        # --muted: #6f6e69 — 4.97:1 AA
-        self.assertAlmostEqual(contrast("#6f6e69", self.BG), 4.97, delta=0.05)
+        # --muted: #6e6d68 — 5.05:1 AA
+        self.assertAlmostEqual(contrast("#6e6d68", self.BG), 5.05, delta=0.05)
 
     def test_symmetry(self):
         # Contrast ratio is symmetric.

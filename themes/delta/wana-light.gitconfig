@@ -4,15 +4,15 @@
 [delta "wana-light"]
     syntax-theme = wana-light
     file-style = "#100f0f" bold
-    file-decoration-style = "#6f6e69" ul
+    file-decoration-style = "#6e6d68" ul
     hunk-header-style = syntax
-    hunk-header-decoration-style = "#6f6e69" box
+    hunk-header-decoration-style = "#6e6d68" box
     line-numbers = true
     line-numbers-left-style = "#e6e4d9"
     line-numbers-right-style = "#e6e4d9"
     line-numbers-minus-style = "#bc4039"
     line-numbers-plus-style = "#2d6e3f"
-    line-numbers-zero-style = "#6f6e69"
+    line-numbers-zero-style = "#6e6d68"
     minus-style = syntax "#f3dacf"
     minus-emph-style = syntax "#eac0b5"
     plus-style = syntax "#d9e2d0"

@@ -83,10 +83,10 @@
     "surface": "#f2f0e5",
     "overlay": "#e6e4d9",
     "text": "#100f0f",
-    "muted": "#6f6e69",
+    "muted": "#6e6d68",
     "accent": "#2d6e3f",
     "success": "#5f7a0a",
-    "warning": "#a06300",
+    "warning": "#9b5f00",
     "error": "#bc4039",
     "info": "#1c6aae"
   },

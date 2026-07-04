@@ -58,7 +58,7 @@
     "mOnSurface": "#100f0f",
     "mSurfaceVariant": "#f2f0e5",
     "mOnSurfaceVariant": "#878580",
-    "mOutline": "#6f6e69",
+    "mOutline": "#6e6d68",
     "mShadow": "#d4cfb8",
     "mHover": "#e6e4d9",
     "mOnHover": "#100f0f",
@@ -80,7 +80,7 @@
         "white": "#100f0f"
       },
       "bright": {
-        "black": "#6f6e69",
+        "black": "#6e6d68",
         "red": "#a61619",
         "green": "#015826",
         "yellow": "#805300",

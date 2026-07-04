@@ -171,7 +171,7 @@
         "$description": ""
       },
       "muted": {
-        "$value": "#6f6e69",
+        "$value": "#6e6d68",
         "$type": "color",
         "$description": ""
       },
@@ -186,7 +186,7 @@
         "$description": ""
       },
       "warning": {
-        "$value": "#a06300",
+        "$value": "#9b5f00",
         "$type": "color",
         "$description": ""
       },
