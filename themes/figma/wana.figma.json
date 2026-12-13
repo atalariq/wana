@@ -1,0 +1,134 @@
+{
+  "light": {
+    "color": {
+      "bg": {
+        "value": "#fffcf0",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#f2f0e5",
+        "type": "color"
+      },
+      "overlay": {
+        "value": "#e6e4d9",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#6e6d68",
+        "type": "color"
+      },
+      "text": {
+        "value": "#100f0f",
+        "type": "color"
+      },
+      "accent": {
+        "value": "#2d6e3f",
+        "type": "color"
+      },
+      "success": {
+        "value": "#5f7a0a",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#9a5f00",
+        "type": "color"
+      },
+      "error": {
+        "value": "#bc4039",
+        "type": "color"
+      },
+      "info": {
+        "value": "#1c6aae",
+        "type": "color"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": {
+        "value": "#282828",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#32302f",
+        "type": "color"
+      },
+      "overlay": {
+        "value": "#3c3836",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#a89984",
+        "type": "color"
+      },
+      "text": {
+        "value": "#ebdbb2",
+        "type": "color"
+      },
+      "accent": {
+        "value": "#7abb87",
+        "type": "color"
+      },
+      "success": {
+        "value": "#9fbe5c",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#eeb562",
+        "type": "color"
+      },
+      "error": {
+        "value": "#fe8b89",
+        "type": "color"
+      },
+      "info": {
+        "value": "#80b7f0",
+        "type": "color"
+      }
+    }
+  },
+  "global": {
+    "spacing": {
+      "2xs": {
+        "value": "0.25rem",
+        "type": "spacing"
+      },
+      "xs": {
+        "value": "0.5rem",
+        "type": "spacing"
+      },
+      "s": {
+        "value": "0.75rem",
+        "type": "spacing"
+      },
+      "m": {
+        "value": "1rem",
+        "type": "spacing"
+      },
+      "l": {
+        "value": "1.5rem",
+        "type": "spacing"
+      },
+      "xl": {
+        "value": "2.5rem",
+        "type": "spacing"
+      },
+      "2xl": {
+        "value": "4rem",
+        "type": "spacing"
+      }
+    },
+    "radius": {
+      "value": "0.25rem",
+      "type": "borderRadius"
+    }
+  },
+  "$themes": [],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "light",
+      "dark"
+    ]
+  }
+}

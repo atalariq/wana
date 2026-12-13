@@ -126,7 +126,8 @@ def render_starship(s: Scheme) -> tuple[str, str]:
 def _mix(a: str, b: str, t: float) -> str:
     """Blend fraction t of hex b into hex a (both #rrggbb)."""
     ra, rb = color.hex_to_rgb(a), color.hex_to_rgb(b)
-    return color.rgb_to_hex(tuple(x * (1 - t) + y * t for x, y in zip(ra, rb)))
+    blended = tuple(x * (1 - t) + y * t for x, y in zip(ra, rb, strict=True))
+    return color.rgb_to_hex(blended)  # type: ignore[arg-type]
 
 
 def render_delta(s: Scheme) -> tuple[str, str]:
@@ -479,7 +480,7 @@ _ANSI_NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "wh
 
 def _noctalia_variant(s: Scheme) -> dict:
     a = s.ansi16()
-    v = {role: s.hex(slot) for role, slot in NOCTALIA_ROLES.items()}
+    v: dict[str, object] = {role: s.hex(slot) for role, slot in NOCTALIA_ROLES.items()}
     v["terminal"] = {
         "background": s.hex("base00"),
         "foreground": s.hex("base05"),
@@ -550,6 +551,86 @@ def render_nvim_palette(s: Scheme) -> tuple[str, str]:
     return "themes/nvim/lua/wana/palette.lua", out
 
 
+# Wana web roles, in the order the site playground presents them.
+ROLES = [
+    "bg",
+    "surface",
+    "overlay",
+    "muted",
+    "text",
+    "accent",
+    "success",
+    "warning",
+    "error",
+    "info",
+]
+
+# Matches tokens/base.css --space-* (see the spacing table in README.md).
+SPACE = {
+    "2xs": "0.25rem",
+    "xs": "0.5rem",
+    "s": "0.75rem",
+    "m": "1rem",
+    "l": "1.5rem",
+    "xl": "2.5rem",
+    "2xl": "4rem",
+}
+
+
+def _role_colors() -> dict[str, dict[str, str]]:
+    """Return {"light": {...}, "dark": {...}} of the 10 roles in hex.
+
+    tools/proposals.json D-light/D-dark is the ratified role source;
+    test_drift.py keeps it in parity with schemes/*.yaml and tokens/base.css.
+    success comes from there too — it is not a base24 slot.
+    """
+    with open(os.path.join(ROOT, "tools", "proposals.json")) as f:
+        proposals = json.load(f)
+    return {"light": proposals["D-light"], "dark": proposals["D-dark"]}
+
+
+def render_figma() -> tuple[str, str]:
+    """Tokens Studio JSON: a color set per variant plus a shared global set."""
+    roles = _role_colors()
+
+    def color_set(pal: dict) -> dict:
+        return {"color": {r: {"value": pal[r], "type": "color"} for r in ROLES}}
+
+    doc = {
+        "light": color_set(roles["light"]),
+        "dark": color_set(roles["dark"]),
+        "global": {
+            "spacing": {k: {"value": v, "type": "spacing"} for k, v in SPACE.items()},
+            "radius": {"value": "0.25rem", "type": "borderRadius"},
+        },
+        "$themes": [],
+        "$metadata": {"tokenSetOrder": ["global", "light", "dark"]},
+    }
+    return "themes/figma/wana.figma.json", json.dumps(doc, indent=2) + "\n"
+
+
+def render_dtcg() -> tuple[str, str]:
+    """W3C DTCG JSON: a color group per variant plus space/radius dimensions."""
+    roles = _role_colors()
+
+    def color_group(pal: dict) -> dict:
+        return {r: {"$type": "color", "$value": pal[r]} for r in ROLES}
+
+    doc = {
+        "$schema": "https://design-tokens.github.io/community-group/format/",
+        "color": {
+            "$type": "color",
+            "light": color_group(roles["light"]),
+            "dark": color_group(roles["dark"]),
+        },
+        "space": {
+            k: {"$type": "dimension", "$value": v} for k, v in SPACE.items()
+        },
+        "radius": {"$type": "dimension", "$value": "0.25rem"},
+    }
+    return "themes/dtcg/wana.tokens.json", json.dumps(doc, indent=2) + "\n"
+
+
 RENDERERS = [
     render_kitty,
     render_alacritty,
@@ -574,6 +655,12 @@ RENDERERS = [
     render_nvim_palette,
 ]
 
+# Renderers that emit one file covering both variants, so they take no Scheme.
+COMBINED_RENDERERS = [
+    render_figma,
+    render_dtcg,
+]
+
 
 def build() -> dict:
     """Return {relative_path: content} for every target/flavor."""
@@ -583,6 +670,9 @@ def build() -> dict:
         for render in RENDERERS:
             rel, content = render(s)
             files[rel] = content
+    for render in COMBINED_RENDERERS:
+        rel, content = render()
+        files[rel] = content
     return files
 
 

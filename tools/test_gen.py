@@ -184,8 +184,10 @@ class TestGen(unittest.TestCase):
             if rel in (
                 "themes/penpot/wana-tokens.json",
                 "themes/noctalia/Wana.json",
+                "themes/figma/wana.figma.json",
+                "themes/dtcg/wana.tokens.json",
             ):
-                # JSON palette artifacts cannot carry generated banners.
+                # JSON artifacts cannot carry generated banners.
                 continue
             self.assertIn("GENERATED", content)
 

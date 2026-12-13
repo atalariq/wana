@@ -3,6 +3,23 @@ name: "Wana Light"
 author: "atalariq"
 variant: "light"
 # Brights (base12-17) = tools/color.py bright_variant(normal, fg_is_light=False).
+# Wana role -> base24 slot. Read by the studio when re-importing a scheme;
+# tools/gen.py ignores it. `purple` is absent: base0E is owned by magenta.
+slot_map:
+  bg: base00
+  bg_dim: base10
+  surface: base01
+  overlay: base02
+  text: base05
+  muted: base03
+  red: base08
+  orange: base09
+  yellow: base0A
+  green: base0B
+  cyan: base0C
+  blue: base0D
+  magenta: base0E
+  brown: base0F
 palette:
   base00: "fffcf0"  # bg / paper
   base01: "f2f0e5"  # surface

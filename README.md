@@ -141,6 +141,28 @@ Terminal/editor themes are generated from the canonical base24 schemes in
 `schemes/` by `tools/gen.py`, into `themes/` (never hand-edited). Regenerate
 with `python3 tools/gen.py`; freshness is checked with `python3 tools/gen.py --check`.
 
+### Install
+
+**Default variants:** dark for terminals and editors (every generated terminal
+palette is the dark scheme), light for the web — `tokens/base.css` defines the
+light palette in `:root` and dark behind `prefers-color-scheme`.
+
+| Target       | Artifact                       | Install                                                                                       |
+| ------------ | ------------------------------ | --------------------------------------------------------------------------------------------- |
+| **nvim**     | `themes/nvim/`                 | `vim.o.background = "dark"` then `vim.cmd.colorscheme("wana")` — see `themes/nvim/README.md`  |
+| **yazi**     | `themes/yazi/wana-dark.yazi/`  | `ya pkg add atalariq/wana.yazi:wana-dark`, then `[flavor] dark = "wana-dark"` in `theme.toml` |
+| **kitty**    | `themes/kitty/wana-dark.conf`  | `include /path/to/wana-dark.conf` in `kitty.conf`                                             |
+| **starship** | `themes/starship/wana.toml`    | paste into `~/.config/starship.toml`, then set `palette = "wana"` (dark only)                 |
+| **bat**      | `themes/bat/wana-dark.tmTheme` | copy into `$(bat --config-dir)/themes/`, then `bat cache --build`                             |
+| **noctalia** | `themes/noctalia/Wana.json`    | load the `dark` (or `light`) object from the file as your Noctalia palette                    |
+| **Figma**    | `themes/figma/wana.figma.json` | Tokens Studio → Tools → Import → Single JSON file                                             |
+| **DTCG**     | `themes/dtcg/wana.tokens.json` | import into Penpot or any DTCG tool (Style Dictionary and friends)                            |
+
+Targets whose artifact ends in `-dark` also ship a `-light` sibling — swap the
+suffix to switch. `themes/starship/wana.toml` is dark-only. `themes/nvim/`,
+`themes/noctalia/Wana.json`, `themes/figma/wana.figma.json` and
+`themes/dtcg/wana.tokens.json` carry both variants in one artifact.
+
 ### Standalone repos
 
 Some targets ship as their own installable repos, generated from `schemes/`

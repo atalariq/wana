@@ -1,0 +1,124 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "$type": "color",
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "#fffcf0"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#f2f0e5"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "#e6e4d9"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#6e6d68"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#100f0f"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#2d6e3f"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#5f7a0a"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#9a5f00"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#bc4039"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#1c6aae"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "#282828"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#32302f"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "#3c3836"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#a89984"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#ebdbb2"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#7abb87"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#9fbe5c"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#eeb562"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#fe8b89"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#80b7f0"
+      }
+    }
+  },
+  "space": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": "0.25rem"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    },
+    "s": {
+      "$type": "dimension",
+      "$value": "0.75rem"
+    },
+    "m": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "l": {
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "2.5rem"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "4rem"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "0.25rem"
+  }
+}
