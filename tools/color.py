@@ -124,8 +124,8 @@ def _linear_to_srgb(c: float) -> float:
     return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
 
 
-def oklch_to_rgb(L: float, C: float, H: float) -> tuple[float, float, float]:
-    """OKLCH (L in [0,1]) → gamut-clamped sRGB floats in [0,1]."""
+def _oklch_to_linear_srgb(L: float, C: float, H: float) -> tuple[float, float, float]:
+    """OKLCH (L in [0,1]) → *unclamped* linear sRGB (values may leave [0,1])."""
     h = math.radians(H)
     a, b = C * math.cos(h), C * math.sin(h)
     l_ = L + 0.3963377774 * a + 0.2158037573 * b
@@ -135,7 +135,17 @@ def oklch_to_rgb(L: float, C: float, H: float) -> tuple[float, float, float]:
     r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
     g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
     bb = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
-    return tuple(_linear_to_srgb(c) for c in (r, g, bb))  # type: ignore
+    return (r, g, bb)
+
+
+def in_gamut(L: float, C: float, H: float, eps: float = 1e-6) -> bool:
+    """True if OKLCH (L in [0,1]) renders in sRGB without being clipped."""
+    return all(-eps <= c <= 1 + eps for c in _oklch_to_linear_srgb(L, C, H))
+
+
+def oklch_to_rgb(L: float, C: float, H: float) -> tuple[float, float, float]:
+    """OKLCH (L in [0,1]) → gamut-clamped sRGB floats in [0,1]."""
+    return tuple(_linear_to_srgb(c) for c in _oklch_to_linear_srgb(L, C, H))  # type: ignore
 
 
 def bright_variant(

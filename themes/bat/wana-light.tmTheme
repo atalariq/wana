@@ -28,11 +28,11 @@
     </dict>
     <dict>
       <key>scope</key><string>constant.numeric</string>
-      <key>settings</key><dict><key>foreground</key><string>#9b5f00</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#9a5f00</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>constant.language, constant.character, constant.other</string>
-      <key>settings</key><dict><key>foreground</key><string>#9b5f00</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#9a5f00</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>keyword, storage.type, storage.modifier</string>

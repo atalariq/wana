@@ -18,7 +18,7 @@
   --text: oklch(17% 0.002 17.3); /* #100f0f  — 18.62:1 AAA */
   --accent: oklch(48.3% 0.1 150.1); /* #2d6e3f  — 5.99:1 AA  */
   --success: oklch(53.9% 0.13 123.9); /* #5f7a0a  — 4.78:1 AA  */
-  --warning: oklch(54% 0.121 68.5); /* #9b5f00  — 5.07:1 AA (4.56 on surface) */
+  --warning: oklch(54% 0.118 68.5); /* #9a5f00  — 5.09:1 AA (4.58 on surface) */
   --error: oklch(54.6% 0.161 27); /* #bc4039  — 5.20:1 AA  */
   --info: oklch(51.4% 0.13 249.9); /* #1c6aae  — 5.49:1 AA  */
 
@@ -101,7 +101,7 @@
   --text: oklch(17% 0.002 17.3);
   --accent: oklch(48.3% 0.1 150.1);
   --success: oklch(53.9% 0.13 123.9);
-  --warning: oklch(54% 0.121 68.5);
+  --warning: oklch(54% 0.118 68.5);
   --error: oklch(54.6% 0.161 27);
   --info: oklch(51.4% 0.13 249.9);
 }

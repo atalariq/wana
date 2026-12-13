@@ -31,7 +31,7 @@ against the real grounds — regenerate any value with
 | `text`    | `#100f0f` | `hsl(0 3.2% 6.1%)`       | `oklch(17.0% 0.002 17.3)` | 18.62:1 AAA |
 | `accent`  | `#2d6e3f` | `hsl(136.6 41.9% 30.4%)` | `oklch(48.3% 0.10 150.1)` | 5.99:1 AA   |
 | `success` | `#5f7a0a` | `hsl(74.5 84.8% 25.9%)`  | `oklch(53.9% 0.13 123.9)` | 4.78:1 AA   |
-| `warning` | `#a06300` | `hsl(37.1 100% 31.4%)`   | `oklch(55.4% 0.121 68.5)` | 4.78:1 AA   |
+| `warning` | `#9a5f00` | `hsl(37 100% 30.2%)`     | `oklch(54.0% 0.118 68.5)` | 5.09:1 AA   |
 | `error`   | `#bc4039` | `hsl(3.2 53.5% 48.0%)`   | `oklch(54.6% 0.161 27.0)` | 5.20:1 AA   |
 | `info`    | `#1c6aae` | `hsl(207.9 72.3% 39.6%)` | `oklch(51.4% 0.13 249.9)` | 5.49:1 AA   |
 
@@ -116,7 +116,7 @@ deeper `surface`/`overlay` — keep status _text_ on `bg`, and use
   --text: oklch(17% 0.002 17.3); /* #100f0f */
   --accent: oklch(48.3% 0.1 150.1); /* #2d6e3f */
   --success: oklch(53.9% 0.13 123.9); /* #5f7a0a */
-  --warning: oklch(55.4% 0.121 68.5); /* #a06300 */
+  --warning: oklch(54% 0.118 68.5); /* #9a5f00 */
   --error: oklch(54.6% 0.161 27); /* #bc4039 */
   --info: oklch(51.4% 0.13 249.9); /* #1c6aae */
 }

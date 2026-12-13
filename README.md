@@ -47,7 +47,7 @@ A personal CSS custom-property design system used across atalariq's sites — Jo
 | `--text`    | `#100f0f` | `#ebdbb2` | Body text (AAA)                  |
 | `--accent`  | `#2d6e3f` | `#7abb87` | Forest green — links, focus, CTA |
 | `--success` | `#5f7a0a` | `#9fbe5c` | Positive feedback                |
-| `--warning` | `#9b5f00` | `#eeb562` | Caution                          |
+| `--warning` | `#9a5f00` | `#eeb562` | Caution                          |
 | `--error`   | `#bc4039` | `#fe8b89` | Destructive, invalid             |
 | `--info`    | `#1c6aae` | `#80b7f0` | Informational                    |
 

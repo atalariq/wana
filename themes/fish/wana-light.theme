@@ -6,7 +6,7 @@ fish_color_command 2d6e3f
 fish_color_keyword a02f6f
 fish_color_quote 956c00
 fish_color_redirection 218078
-fish_color_end 9b5f00
+fish_color_end 9a5f00
 fish_color_error bc4039
 fish_color_param 878580
 fish_color_option 218078

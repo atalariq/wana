@@ -38,7 +38,7 @@ return {
     fg = "#100f0f",
     fg_bright = "#282726",
     red = "#bc4039",
-    orange = "#9b5f00",
+    orange = "#9a5f00",
     yellow = "#956c00",
     green = "#2d6e3f",
     cyan = "#218078",

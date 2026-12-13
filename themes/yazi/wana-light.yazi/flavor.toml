@@ -30,8 +30,8 @@ normal_alt  = { fg = "#1c6aae", bg = "#f2f0e5" }
 select_main = { fg = "#fffcf0", bg = "#218078", bold = true }
 select_alt  = { fg = "#218078", bg = "#f2f0e5" }
 
-unset_main = { fg = "#fffcf0", bg = "#9b5f00", bold = true }
-unset_alt  = { fg = "#9b5f00", bg = "#f2f0e5" }
+unset_main = { fg = "#fffcf0", bg = "#9a5f00", bold = true }
+unset_alt  = { fg = "#9a5f00", bg = "#f2f0e5" }
 
 [status]
 perm_sep   = { fg = "#6e6d68" }

@@ -8,6 +8,7 @@ Run from the repo root:
 
 import sys
 import os
+import re
 import unittest
 
 # Make `import color` work when running as `python3 tools/test_color.py` from
@@ -20,12 +21,16 @@ from color import (
     contrast,
     fit_lightness,
     hex_to_rgb,
+    in_gamut,
     oklch_to_rgb,
     parse_oklch,
     relative_luminance,
     rgb_to_hex,
     rgb_to_oklch,
 )
+
+CSS_PATH = os.path.join(_here, "..", "tokens", "base.css")
+OKLCH_DECL = re.compile(r"oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)")
 
 
 class TestContrast(unittest.TestCase):
@@ -54,6 +59,30 @@ class TestContrast(unittest.TestCase):
     def test_self_contrast(self):
         # A color against itself has ratio 1.0.
         self.assertAlmostEqual(contrast("#fffcf0", "#fffcf0"), 1.0, places=10)
+
+
+class TestSrgbGamut(unittest.TestCase):
+    """Every oklch() declaration in tokens/base.css must fit inside sRGB.
+
+    An out-of-gamut value is silently clipped by the browser, so the rendered
+    colour no longer matches the hex in the comment beside it.
+    """
+
+    def test_declarations_fit_srgb(self):
+        with open(CSS_PATH) as f:
+            css = f.read()
+        # (L%, C, H) for every declaration in every block — light, @media dark,
+        # [data-theme="dark"], [data-theme="light"].
+        decls = OKLCH_DECL.findall(css)
+        self.assertGreaterEqual(
+            len(decls), 40, f"parsed too few oklch() values out of {CSS_PATH}"
+        )
+        clipped = [
+            f"oklch({L}% {C} {H})"
+            for L, C, H in decls
+            if not in_gamut(float(L) / 100, float(C), float(H))
+        ]
+        self.assertEqual(clipped, [], f"clipped in sRGB: {', '.join(clipped)}")
 
 
 class TestRoundTrip(unittest.TestCase):

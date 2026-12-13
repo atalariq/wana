@@ -186,7 +186,7 @@
         "$description": ""
       },
       "warning": {
-        "$value": "#9b5f00",
+        "$value": "#9a5f00",
         "$type": "color",
         "$description": ""
       },

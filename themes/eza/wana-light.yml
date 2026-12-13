@@ -11,9 +11,9 @@ filekinds:
   pipe:
     foreground: "#956c00"
   block_device:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
   char_device:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
   socket:
     foreground: "#a02f6f"
   special:
@@ -93,7 +93,7 @@ links:
   normal:
     foreground: "#218078"
   multi_link_file:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
 git:
   new:
     foreground: "#2d6e3f"
@@ -104,7 +104,7 @@ git:
   renamed:
     foreground: "#1c6aae"
   typechange:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
   ignored:
     foreground: "#6e6d68"
   conflicted:
@@ -117,7 +117,7 @@ git_repo:
   git_clean:
     foreground: "#2d6e3f"
   git_dirty:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
 file_type:
   image:
     foreground: "#a02f6f"
@@ -133,13 +133,13 @@ file_type:
   document:
     foreground: "#100f0f"
   compressed:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
   temp:
     foreground: "#6e6d68"
   compiled:
     foreground: "#956c00"
   build:
-    foreground: "#9b5f00"
+    foreground: "#9a5f00"
   source:
     foreground: "#2d6e3f"
 punctuation:
