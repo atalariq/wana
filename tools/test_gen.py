@@ -82,7 +82,7 @@ class TestGen(unittest.TestCase):
         # flavor uses its own tmtheme -> must NOT set syntect_theme
         self.assertNotIn("syntect_theme", data["mgr"])
         # cwd is the dark blue (base0D)
-        self.assertEqual(data["mgr"]["cwd"]["fg"].lower(), "#80b7f0")
+        self.assertEqual(data["mgr"]["cwd"]["fg"].lower(), "#80b1da")
 
     def test_yazi_emits_two_flavors(self):
         files = gen.build()
@@ -106,13 +106,13 @@ class TestGen(unittest.TestCase):
         self.assertIn("minus-style = syntax ", dark)
         self.assertIn("plus-style = syntax ", dark)
         # diff backgrounds are tinted (not equal to the plain bg)
-        self.assertNotIn('syntax "#282828"', dark)
+        self.assertNotIn('syntax "#232c2f"', dark)
 
     def test_fish_theme(self):
         files = gen.build()
         dark = files["themes/fish/wana-dark.theme"]
         self.assertIn("# name: 'Wana Dark'", dark)
-        self.assertIn("fish_color_command 7abb87", dark)
+        self.assertIn("fish_color_command 98be84", dark)
         # fish theme values are bare hex (no leading '#')
         line = next(
             ln for ln in dark.splitlines() if ln.startswith("fish_color_command")
@@ -126,7 +126,7 @@ class TestGen(unittest.TestCase):
         dark = files["themes/eza/wana-dark.yml"]
         data = yaml.safe_load(dark)  # raises if malformed
         # directory is the accent blue (base0D), bold
-        self.assertEqual(data["filekinds"]["directory"]["foreground"], "#80b7f0")
+        self.assertEqual(data["filekinds"]["directory"]["foreground"], "#80b1da")
         self.assertTrue(data["filekinds"]["directory"]["is_bold"])
         self.assertIn("perms", data)
         self.assertIn("git", data)
@@ -134,8 +134,8 @@ class TestGen(unittest.TestCase):
     def test_zathura_theme(self):
         files = gen.build()
         dark = files["themes/zathura/wana-dark"]
-        self.assertIn('set default-bg              "#282828"', dark)
-        self.assertIn('set index-active-bg         "#7abb87"', dark)
+        self.assertIn('set default-bg              "#232c2f"', dark)
+        self.assertIn('set index-active-bg         "#f29e5b"', dark)
         # search highlight is translucent so text stays readable
         self.assertIn("rgba(", dark)
 
@@ -254,16 +254,16 @@ class TestGen(unittest.TestCase):
         self.assertEqual(data["Global"]["spacing"]["m"]["$value"], "1rem")
         self.assertEqual(
             data["Global"]["shadow"]["default"]["$value"][0]["color"],
-            "#100f0f14",
+            "#1f191514",
         )
         self.assertEqual(
             data["Global"]["shadow"]["focus"]["$value"][0]["color"],
-            "#2d6e3f59",
+            "#9b540e59",
         )
 
         # Success is hardcoded from base.css because the scheme slot diverges.
-        self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#5f7a0a")
-        self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#9fbe5c")
+        self.assertEqual(data["Color/Light"]["color"]["success"]["$value"], "#506e35")
+        self.assertEqual(data["Color/Dark"]["color"]["success"]["$value"], "#98be84")
 
     def test_noctalia_palette(self):
         import json
@@ -279,8 +279,8 @@ class TestGen(unittest.TestCase):
             self.assertEqual(len(term["bright"]), 8)
             self.assertTrue(term["background"].startswith("#"))
         # primary is the green accent (base0B)
-        self.assertEqual(data["dark"]["mPrimary"].lower(), "#7abb87")
-        self.assertEqual(data["light"]["mPrimary"].lower(), "#2d6e3f")
+        self.assertEqual(data["dark"]["mPrimary"].lower(), "#f29e5b")
+        self.assertEqual(data["light"]["mPrimary"].lower(), "#9b540e")
 
     def test_nvim_palette_has_both_variants(self):
         import re
@@ -290,7 +290,7 @@ class TestGen(unittest.TestCase):
         self.assertIn("dark = {", lua)
         self.assertIn("light = {", lua)
         # named roles present, mapped to 6-digit hex
-        self.assertRegex(lua, r'green\s*=\s*"#7abb87"')
+        self.assertRegex(lua, r'green\s*=\s*"#98be84"')
         hexes = re.findall(r'"(#[0-9a-fA-F]{6})"', lua)
         self.assertGreaterEqual(len(hexes), 2 * 20)  # ~20 roles x 2 variants
 

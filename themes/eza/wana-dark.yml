@@ -2,162 +2,162 @@
 # Install: copy to ~/.config/eza/theme.yml
 filekinds:
   normal:
-    foreground: "#ebdbb2"
+    foreground: "#e5d4b5"
   directory:
-    foreground: "#80b7f0"
+    foreground: "#80b1da"
     is_bold: true
   symlink:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   pipe:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   block_device:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
   char_device:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
   socket:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   special:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   executable:
-    foreground: "#7abb87"
+    foreground: "#98be84"
     is_bold: true
   mount_point:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
 perms:
   user_read:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   user_write:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   user_execute_file:
-    foreground: "#7abb87"
+    foreground: "#98be84"
     is_bold: true
   user_execute_other:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   group_read:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   group_write:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   group_execute:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   other_read:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   other_write:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   other_execute:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   special_user_file:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   special_other:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   attribute:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
 size:
   major:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   minor:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   number_byte:
-    foreground: "#ebdbb2"
+    foreground: "#e5d4b5"
   number_kilo:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   number_mega:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   number_giga:
-    foreground: "#80b7f0"
+    foreground: "#80b1da"
   number_huge:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   unit_byte:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   unit_kilo:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   unit_mega:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   unit_giga:
-    foreground: "#80b7f0"
+    foreground: "#80b1da"
   unit_huge:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
 users:
   user_you:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   user_root:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   user_other:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   group_yours:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   group_other:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   group_root:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
 links:
   normal:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   multi_link_file:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
 git:
   new:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   modified:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   deleted:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   renamed:
-    foreground: "#80b7f0"
+    foreground: "#80b1da"
   typechange:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
   ignored:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   conflicted:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
 git_repo:
   branch_main:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   branch_other:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   git_clean:
-    foreground: "#7abb87"
+    foreground: "#98be84"
   git_dirty:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
 file_type:
   image:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
   video:
-    foreground: "#d3869b"
+    foreground: "#d08dac"
     is_bold: true
   music:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   lossless:
-    foreground: "#8ec07c"
+    foreground: "#75c0c0"
   crypto:
-    foreground: "#fe8b89"
+    foreground: "#e47d6d"
   document:
-    foreground: "#ebdbb2"
+    foreground: "#e5d4b5"
   compressed:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
   temp:
-    foreground: "#a89984"
+    foreground: "#9aacaa"
   compiled:
-    foreground: "#fabd2f"
+    foreground: "#e8c270"
   build:
-    foreground: "#eeb562"
+    foreground: "#f29e5b"
   source:
-    foreground: "#7abb87"
+    foreground: "#98be84"
 punctuation:
-  foreground: "#a89984"
+  foreground: "#9aacaa"
 date:
-  foreground: "#80b7f0"
+  foreground: "#80b1da"
 inode:
-  foreground: "#a89984"
+  foreground: "#9aacaa"
 blocks:
-  foreground: "#a89984"
+  foreground: "#9aacaa"
 header:
-  foreground: "#ebdbb2"
+  foreground: "#e5d4b5"
   is_bold: true
 symlink_path:
-  foreground: "#8ec07c"
+  foreground: "#75c0c0"
 control_char:
-  foreground: "#fe8b89"
+  foreground: "#e47d6d"
 broken_symlink:
-  foreground: "#fe8b89"
+  foreground: "#e47d6d"
 broken_path_overlay:
-  foreground: "#fe8b89"
+  foreground: "#e47d6d"

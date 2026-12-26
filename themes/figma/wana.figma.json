@@ -2,43 +2,43 @@
   "light": {
     "color": {
       "bg": {
-        "value": "#fffcf0",
+        "value": "#f4f0e7",
         "type": "color"
       },
       "surface": {
-        "value": "#f2f0e5",
+        "value": "#e6e1d7",
         "type": "color"
       },
       "overlay": {
-        "value": "#e6e4d9",
+        "value": "#dcd7cd",
         "type": "color"
       },
       "muted": {
-        "value": "#6e6d68",
+        "value": "#625d56",
         "type": "color"
       },
       "text": {
-        "value": "#100f0f",
+        "value": "#1f1915",
         "type": "color"
       },
       "accent": {
-        "value": "#2d6e3f",
+        "value": "#9b540e",
         "type": "color"
       },
       "success": {
-        "value": "#5f7a0a",
+        "value": "#506e35",
         "type": "color"
       },
       "warning": {
-        "value": "#9a5f00",
+        "value": "#856313",
         "type": "color"
       },
       "error": {
-        "value": "#bc4039",
+        "value": "#a43c33",
         "type": "color"
       },
       "info": {
-        "value": "#1c6aae",
+        "value": "#316287",
         "type": "color"
       }
     }
@@ -46,43 +46,43 @@
   "dark": {
     "color": {
       "bg": {
-        "value": "#282828",
+        "value": "#232c2f",
         "type": "color"
       },
       "surface": {
-        "value": "#32302f",
+        "value": "#2c363a",
         "type": "color"
       },
       "overlay": {
-        "value": "#3c3836",
+        "value": "#354144",
         "type": "color"
       },
       "muted": {
-        "value": "#a89984",
+        "value": "#9aacaa",
         "type": "color"
       },
       "text": {
-        "value": "#ebdbb2",
+        "value": "#e5d4b5",
         "type": "color"
       },
       "accent": {
-        "value": "#7abb87",
+        "value": "#f29e5b",
         "type": "color"
       },
       "success": {
-        "value": "#9fbe5c",
+        "value": "#98be84",
         "type": "color"
       },
       "warning": {
-        "value": "#eeb562",
+        "value": "#e8c270",
         "type": "color"
       },
       "error": {
-        "value": "#fe8b89",
+        "value": "#e47d6d",
         "type": "color"
       },
       "info": {
-        "value": "#80b7f0",
+        "value": "#80b1da",
         "type": "color"
       }
     }

@@ -101,14 +101,14 @@
         "$description": "",
         "$value": [
           {
-            "color": "#100f0f14",
+            "color": "#1f191514",
             "offsetX": "0px",
             "offsetY": "1px",
             "blur": "2px",
             "spread": "0px"
           },
           {
-            "color": "#100f0f0f",
+            "color": "#1f19150f",
             "offsetX": "0px",
             "offsetY": "4px",
             "blur": "12px",
@@ -121,7 +121,7 @@
         "$description": "",
         "$value": [
           {
-            "color": "#2d6e3f59",
+            "color": "#9b540e59",
             "offsetX": "0px",
             "offsetY": "0px",
             "blur": "0px",
@@ -156,52 +156,52 @@
   "Color/Light": {
     "color": {
       "bg": {
-        "$value": "#fffcf0",
+        "$value": "#f4f0e7",
         "$type": "color",
         "$description": ""
       },
       "surface": {
-        "$value": "#f2f0e5",
+        "$value": "#e6e1d7",
         "$type": "color",
         "$description": ""
       },
       "overlay": {
-        "$value": "#e6e4d9",
+        "$value": "#dcd7cd",
         "$type": "color",
         "$description": ""
       },
       "muted": {
-        "$value": "#6e6d68",
+        "$value": "#625d56",
         "$type": "color",
         "$description": ""
       },
       "text": {
-        "$value": "#100f0f",
+        "$value": "#1f1915",
         "$type": "color",
         "$description": ""
       },
       "accent": {
-        "$value": "#2d6e3f",
-        "$type": "color",
-        "$description": ""
-      },
-      "warning": {
-        "$value": "#9a5f00",
-        "$type": "color",
-        "$description": ""
-      },
-      "error": {
-        "$value": "#bc4039",
-        "$type": "color",
-        "$description": ""
-      },
-      "info": {
-        "$value": "#1c6aae",
+        "$value": "#9b540e",
         "$type": "color",
         "$description": ""
       },
       "success": {
-        "$value": "#5f7a0a",
+        "$value": "#506e35",
+        "$type": "color",
+        "$description": ""
+      },
+      "warning": {
+        "$value": "#856313",
+        "$type": "color",
+        "$description": ""
+      },
+      "error": {
+        "$value": "#a43c33",
+        "$type": "color",
+        "$description": ""
+      },
+      "info": {
+        "$value": "#316287",
         "$type": "color",
         "$description": ""
       }
@@ -210,52 +210,52 @@
   "Color/Dark": {
     "color": {
       "bg": {
-        "$value": "#282828",
+        "$value": "#232c2f",
         "$type": "color",
         "$description": ""
       },
       "surface": {
-        "$value": "#32302f",
+        "$value": "#2c363a",
         "$type": "color",
         "$description": ""
       },
       "overlay": {
-        "$value": "#3c3836",
+        "$value": "#354144",
         "$type": "color",
         "$description": ""
       },
       "muted": {
-        "$value": "#a89984",
+        "$value": "#9aacaa",
         "$type": "color",
         "$description": ""
       },
       "text": {
-        "$value": "#ebdbb2",
+        "$value": "#e5d4b5",
         "$type": "color",
         "$description": ""
       },
       "accent": {
-        "$value": "#7abb87",
-        "$type": "color",
-        "$description": ""
-      },
-      "warning": {
-        "$value": "#eeb562",
-        "$type": "color",
-        "$description": ""
-      },
-      "error": {
-        "$value": "#fe8b89",
-        "$type": "color",
-        "$description": ""
-      },
-      "info": {
-        "$value": "#80b7f0",
+        "$value": "#f29e5b",
         "$type": "color",
         "$description": ""
       },
       "success": {
-        "$value": "#9fbe5c",
+        "$value": "#98be84",
+        "$type": "color",
+        "$description": ""
+      },
+      "warning": {
+        "$value": "#e8c270",
+        "$type": "color",
+        "$description": ""
+      },
+      "error": {
+        "$value": "#e47d6d",
+        "$type": "color",
+        "$description": ""
+      },
+      "info": {
+        "$value": "#80b1da",
         "$type": "color",
         "$description": ""
       }

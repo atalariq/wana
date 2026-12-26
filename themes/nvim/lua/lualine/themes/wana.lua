@@ -5,7 +5,7 @@ local p = require("wana.palette")[variant]
 
 return {
   normal = {
-    a = { fg = p.bg, bg = p.green, gui = "bold" },
+    a = { fg = p.bg, bg = p.orange, gui = "bold" },
     b = { fg = p.fg, bg = p.surface },
     c = { fg = p.fg_dim, bg = p.bg_alt },
   },

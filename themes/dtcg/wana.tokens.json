@@ -5,85 +5,85 @@
     "light": {
       "bg": {
         "$type": "color",
-        "$value": "#fffcf0"
+        "$value": "#f4f0e7"
       },
       "surface": {
         "$type": "color",
-        "$value": "#f2f0e5"
+        "$value": "#e6e1d7"
       },
       "overlay": {
         "$type": "color",
-        "$value": "#e6e4d9"
+        "$value": "#dcd7cd"
       },
       "muted": {
         "$type": "color",
-        "$value": "#6e6d68"
+        "$value": "#625d56"
       },
       "text": {
         "$type": "color",
-        "$value": "#100f0f"
+        "$value": "#1f1915"
       },
       "accent": {
         "$type": "color",
-        "$value": "#2d6e3f"
+        "$value": "#9b540e"
       },
       "success": {
         "$type": "color",
-        "$value": "#5f7a0a"
+        "$value": "#506e35"
       },
       "warning": {
         "$type": "color",
-        "$value": "#9a5f00"
+        "$value": "#856313"
       },
       "error": {
         "$type": "color",
-        "$value": "#bc4039"
+        "$value": "#a43c33"
       },
       "info": {
         "$type": "color",
-        "$value": "#1c6aae"
+        "$value": "#316287"
       }
     },
     "dark": {
       "bg": {
         "$type": "color",
-        "$value": "#282828"
+        "$value": "#232c2f"
       },
       "surface": {
         "$type": "color",
-        "$value": "#32302f"
+        "$value": "#2c363a"
       },
       "overlay": {
         "$type": "color",
-        "$value": "#3c3836"
+        "$value": "#354144"
       },
       "muted": {
         "$type": "color",
-        "$value": "#a89984"
+        "$value": "#9aacaa"
       },
       "text": {
         "$type": "color",
-        "$value": "#ebdbb2"
+        "$value": "#e5d4b5"
       },
       "accent": {
         "$type": "color",
-        "$value": "#7abb87"
+        "$value": "#f29e5b"
       },
       "success": {
         "$type": "color",
-        "$value": "#9fbe5c"
+        "$value": "#98be84"
       },
       "warning": {
         "$type": "color",
-        "$value": "#eeb562"
+        "$value": "#e8c270"
       },
       "error": {
         "$type": "color",
-        "$value": "#fe8b89"
+        "$value": "#e47d6d"
       },
       "info": {
         "$type": "color",
-        "$value": "#80b7f0"
+        "$value": "#80b1da"
       }
     }
   },

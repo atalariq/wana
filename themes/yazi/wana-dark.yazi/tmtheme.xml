@@ -10,49 +10,49 @@
     <dict>
       <key>settings</key>
       <dict>
-        <key>background</key><string>#282828</string>
-        <key>foreground</key><string>#ebdbb2</string>
-        <key>caret</key><string>#ebdbb2</string>
-        <key>invisibles</key><string>#a89984</string>
-        <key>lineHighlight</key><string>#32302f</string>
-        <key>selection</key><string>#3c3836</string>
+        <key>background</key><string>#232c2f</string>
+        <key>foreground</key><string>#e5d4b5</string>
+        <key>caret</key><string>#e5d4b5</string>
+        <key>invisibles</key><string>#9aacaa</string>
+        <key>lineHighlight</key><string>#2c363a</string>
+        <key>selection</key><string>#354144</string>
       </dict>
     </dict>
     <dict>
       <key>scope</key><string>comment</string>
-      <key>settings</key><dict><key>foreground</key><string>#a89984</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#9aacaa</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>string</string>
-      <key>settings</key><dict><key>foreground</key><string>#7abb87</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#98be84</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>constant.numeric</string>
-      <key>settings</key><dict><key>foreground</key><string>#eeb562</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#f29e5b</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>constant.language, constant.character, constant.other</string>
-      <key>settings</key><dict><key>foreground</key><string>#eeb562</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#f29e5b</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>keyword, storage.type, storage.modifier</string>
-      <key>settings</key><dict><key>foreground</key><string>#d3869b</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#d08dac</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>entity.name.function, support.function</string>
-      <key>settings</key><dict><key>foreground</key><string>#80b7f0</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#80b1da</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>variable, entity.name.tag</string>
-      <key>settings</key><dict><key>foreground</key><string>#fe8b89</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#e47d6d</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>entity.name.class, entity.name.type, support.type, support.class</string>
-      <key>settings</key><dict><key>foreground</key><string>#fabd2f</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#e8c270</string></dict>
     </dict>
     <dict>
       <key>scope</key><string>punctuation, meta.brace</string>
-      <key>settings</key><dict><key>foreground</key><string>#ebdbb2</string></dict>
+      <key>settings</key><dict><key>foreground</key><string>#e5d4b5</string></dict>
     </dict>
   </array>
 </dict>

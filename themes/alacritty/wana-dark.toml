@@ -2,33 +2,33 @@
 # Wana Dark
 
 [colors.primary]
-background = "#282828"
-foreground = "#ebdbb2"
+background = "#232c2f"
+foreground = "#e5d4b5"
 
 [colors.cursor]
-text = "#282828"
-cursor = "#7abb87"
+text = "#232c2f"
+cursor = "#98be84"
 
 [colors.selection]
-text = "#ebdbb2"
-background = "#3c3836"
+text = "#e5d4b5"
+background = "#354144"
 
 [colors.normal]
-black   = "#32302f"
-red     = "#fe8b89"
-green   = "#7abb87"
-yellow  = "#fabd2f"
-blue    = "#80b7f0"
-magenta = "#d3869b"
-cyan    = "#8ec07c"
-white   = "#ebdbb2"
+black   = "#2c363a"
+red     = "#e47d6d"
+green   = "#98be84"
+yellow  = "#e8c270"
+blue    = "#80b1da"
+magenta = "#d08dac"
+cyan    = "#75c0c0"
+white   = "#e5d4b5"
 
 [colors.bright]
-black   = "#a89984"
-red     = "#ffa09d"
-green   = "#8dd69c"
-yellow  = "#ffd636"
-blue    = "#93d1ff"
-magenta = "#f39bb3"
-cyan    = "#a3dc8f"
-white   = "#fbf1c7"
+black   = "#9aacaa"
+red     = "#ff9280"
+green   = "#aed998"
+yellow  = "#ffdb7f"
+blue    = "#94cbf9"
+magenta = "#efa3c6"
+cyan    = "#87dbdb"
+white   = "#ffeecf"

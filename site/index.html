@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Wana, a warm and bookish design system. Gruvbox-leaning, AA-locked, built in OKLCH. Dark + light."
+      content="Wana, a warm design system — Dune Dark (spice orange over teal-gray) and Sietch Light (editorial print paper), AA-locked in OKLCH."
     />
     <title>Wana, a warm and bookish design system</title>
     <link rel="stylesheet" href="../tokens/base.css" />
@@ -41,8 +41,7 @@
           Warm, bookish colour<br />that stays readable.
         </h2>
         <p class="hero-lede">
-          Wana is a small palette with a gruvbox soul and a
-          <a href="https://stephango.com/flexoki">Flexoki</a>-paper light mode.
+          Wana is a hand-authored palette pairing <strong>Dune Dark</strong> (spice orange over teal-gray shadows) with <strong>Sietch Light</strong> (warm editorial print paper).
           Ten semantic roles, two variants, every foreground/background pair
           locked to WCAG&nbsp;AA. It is authored in OKLCH, so the accent
           re-lights by arithmetic, not by eye.
@@ -62,11 +61,11 @@
         </p>
         <div class="palette-cols">
           <div>
-            <h4 class="col-head">Light · Flexoki paper</h4>
+            <h4 class="col-head">Light · Sietch Light</h4>
             <div class="role-rows" id="paletteLight"></div>
           </div>
           <div>
-            <h4 class="col-head">Dark · Gruvbox</h4>
+            <h4 class="col-head">Dark · Dune Dark</h4>
             <div class="role-rows" id="paletteDark"></div>
           </div>
         </div>
@@ -84,10 +83,10 @@
             guessed. Every text-on-background pair is checked against WCAG AA.
           </p>
           <p>
-            The look is <strong>warm</strong>. Dark mode uses Gruvbox's soft,
-            low-glare greys. Light mode uses Flexoki's paper, a warm off-white
-            that reads like a page instead of a screen. Green is the accent in
-            both variants.
+            The look is <strong>warm and high-craft</strong>. <strong>Dune Dark</strong>
+            pairs spice orange over cool teal-gray shadows for long coding sessions.
+            <strong>Sietch Light</strong> uses warm editorial print paper for essays,
+            notes, and slides. Spice orange is the accent in both variants.
           </p>
           <p>
             Under the roles it is a <strong>base24 scheme</strong>: sixteen ANSI
@@ -175,83 +174,34 @@
     <script>
       // Semantic roles — values mirror tokens/base.css (ratified palette).
       const PALETTE = [
-        ["bg", "#fffcf0", "99% 0.016 95", "#282828", "27.7% 0 90", ""],
-        [
-          "surface",
-          "#f2f0e5",
-          "95.4% 0.015 98",
-          "#32302f",
-          "31.1% 0.003 49",
-          "",
-        ],
-        [
-          "overlay",
-          "#e6e4d9",
-          "91.7% 0.015 98",
-          "#3c3836",
-          "34.4% 0.007 49",
-          "",
-        ],
-        ["muted", "#6f6e69", "53.8% 0.008 97", "#a89984", "69% 0.035 76", "AA"],
-        ["text", "#100f0f", "17% 0.002 17", "#ebdbb2", "89.4% 0.057 89", "AAA"],
-        [
-          "accent",
-          "#2d6e3f",
-          "48.3% 0.1 150",
-          "#7abb87",
-          "73.4% 0.1 150",
-          "AA",
-        ],
-        [
-          "success",
-          "#5f7a0a",
-          "53.9% 0.13 124",
-          "#9fbe5c",
-          "75.7% 0.13 124",
-          "AA",
-        ],
-        [
-          "warning",
-          "#a06300",
-          "55.4% 0.121 69",
-          "#eeb562",
-          "80.9% 0.12 75",
-          "AA",
-        ],
-        [
-          "error",
-          "#bc4039",
-          "54.6% 0.161 27",
-          "#fe8b89",
-          "76.2% 0.14 22",
-          "AA",
-        ],
-        [
-          "info",
-          "#1c6aae",
-          "51.4% 0.13 250",
-          "#80b7f0",
-          "76.3% 0.101 250",
-          "AA",
-        ],
+        ["bg", "#f4f0e7", "95.5% 0.012 85", "#232c2f", "28.5% 0.014 225", ""],
+        ["surface", "#e6e1d7", "91.0% 0.014 82", "#2c363a", "32.5% 0.016 220", ""],
+        ["overlay", "#dcd7cd", "88.0% 0.014 82", "#354144", "36.5% 0.016 218", ""],
+        ["muted", "#625d56", "48.0% 0.010 72", "#9aacaa", "72.0% 0.020 190", "AA"],
+        ["text", "#1f1915", "22.0% 0.012 52", "#e5d4b5", "87.0% 0.042 82", "AAA"],
+        ["accent", "#9b540e", "49.0% 0.115 58", "#f29e5b", "76.0% 0.120 58", "AA"],
+        ["success", "#506e35", "50.0% 0.085 132", "#98be84", "75.5% 0.082 135", "AA"],
+        ["warning", "#856313", "51.0% 0.095 86", "#e8c270", "82.0% 0.095 85", "AA"],
+        ["error", "#a43c33", "47.0% 0.135 28", "#e47d6d", "69.5% 0.115 28", "AA"],
+        ["info", "#316287", "48.0% 0.080 240", "#80b1da", "74.0% 0.075 242", "AA"],
       ];
       const ANSI = [
-        "#32302f",
-        "#fe8b89",
-        "#7abb87",
-        "#fabd2f",
-        "#80b7f0",
-        "#d3869b",
-        "#8ec07c",
-        "#ebdbb2",
-        "#a89984",
-        "#ffa09d",
-        "#8dd69c",
-        "#ffd636",
-        "#93d1ff",
-        "#f39bb3",
-        "#a3dc8f",
-        "#fbf1c7",
+        "#2c363a",
+        "#e47d6d",
+        "#98be84",
+        "#e8c270",
+        "#80b1da",
+        "#d08dac",
+        "#75c0c0",
+        "#e5d4b5",
+        "#9aacaa",
+        "#ff9280",
+        "#aed998",
+        "#ffdb7f",
+        "#94cbf9",
+        "#efa3c6",
+        "#87dbdb",
+        "#ffeecf",
       ];
 
       function roleRow(name, hex, oklch, grade) {

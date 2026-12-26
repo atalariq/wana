@@ -211,6 +211,7 @@ def render_zathura(s: Scheme) -> tuple[str, str]:
         "fg": s.hex("base05"),
         "red": s.hex("base08"),
         "orange": s.hex("base09"),
+        "yellow": s.hex("base0A"),
         "green": s.hex("base0B"),
         # search highlights are translucent so text stays legible underneath
         "highlight": _rgba(s.hex("base0A"), 0.5),
@@ -284,8 +285,9 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
             "overlay": "base02",
             "muted": "base03",
             "text": "base05",
-            "accent": "base0B",
-            "warning": "base09",
+            "accent": "base09",
+            "success": "base0B",
+            "warning": "base0A",
             "error": "base08",
             "info": "base0D",
         }
@@ -318,21 +320,10 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
         }
 
     light_text = light.hex("base05")
-    light_accent = light.hex("base0B")
+    light_accent = light.hex("base09")
 
     light_colors = color_group(light)
-    light_colors["success"] = {
-        "$value": "#5f7a0a",
-        "$type": "color",
-        "$description": "",
-    }
-
     dark_colors = color_group(dark)
-    dark_colors["success"] = {
-        "$value": "#9fbe5c",
-        "$type": "color",
-        "$description": "",
-    }
 
     doc = {
         "Global": {
@@ -457,7 +448,7 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
 
 # Wana base24 slot -> Noctalia Material Design 3 role.
 NOCTALIA_ROLES = {
-    "mPrimary": "base0B",  # green accent
+    "mPrimary": "base09",  # spice orange accent
     "mOnPrimary": "base00",
     "mSecondary": "base0D",  # blue
     "mOnSecondary": "base00",
@@ -484,7 +475,7 @@ def _noctalia_variant(s: Scheme) -> dict:
     v["terminal"] = {
         "background": s.hex("base00"),
         "foreground": s.hex("base05"),
-        "cursor": s.hex("base0B"),
+        "cursor": s.hex("base09"),
         "cursorText": s.hex("base00"),
         "selectionBg": s.hex("base02"),
         "selectionFg": s.hex("base05"),

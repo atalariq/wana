@@ -1,6 +1,6 @@
 # Wana
 
-A personal CSS custom-property design system used across atalariq's sites — Journey, Portfolio, and Research. No build step, no framework, no preprocessor. Drop in one CSS file and use `var(--token)`. The ratified palette is **Wana** (Proposal D), with two flavors: **Wana Light** (warm Flexoki paper) and **Wana Dark** (Gruvbox warm-dark), tied together by a forest-green accent (OKLCH hue 150).
+A personal CSS custom-property design system used across atalariq's sites — Journey, Portfolio, and Research. No build step, no framework, no preprocessor. Drop in one CSS file and use `var(--token)`. The ratified palette is **Wana**, with two flavors: **Sietch Light** (`#f4f0e7` warm editorial print paper) and **Dune Dark** (`#232c2f` cool teal-gray shadows), tied together by a **Spice Orange** accent (`#9b540e` / `#f29e5b`, OKLCH hue 58).
 
 ![Wana showcase — light and dark](site/preview.png)
 
@@ -40,16 +40,16 @@ A personal CSS custom-property design system used across atalariq's sites — Jo
 
 | Token       | Light hex | Dark hex  | Role                             |
 | ----------- | --------- | --------- | -------------------------------- |
-| `--bg`      | `#fffcf0` | `#282828` | Page background                  |
-| `--surface` | `#f2f0e5` | `#32302f` | Cards, panels                    |
-| `--overlay` | `#e6e4d9` | `#3c3836` | Dropdowns, tooltips              |
-| `--muted`   | `#6e6d68` | `#a89984` | Placeholder, secondary text (AA) |
-| `--text`    | `#100f0f` | `#ebdbb2` | Body text (AAA)                  |
-| `--accent`  | `#2d6e3f` | `#7abb87` | Forest green — links, focus, CTA |
-| `--success` | `#5f7a0a` | `#9fbe5c` | Positive feedback                |
-| `--warning` | `#9a5f00` | `#eeb562` | Caution                          |
-| `--error`   | `#bc4039` | `#fe8b89` | Destructive, invalid             |
-| `--info`    | `#1c6aae` | `#80b7f0` | Informational                    |
+| `--bg`      | `#f4f0e7` | `#232c2f` | Page background                  |
+| `--surface` | `#e6e1d7` | `#2c363a` | Cards, panels                    |
+| `--overlay` | `#dcd7cd` | `#354144` | Dropdowns, tooltips              |
+| `--muted`   | `#625d56` | `#9aacaa` | Placeholder, secondary text (AA) |
+| `--text`    | `#1f1915` | `#e5d4b5` | Body text (AAA)                  |
+| `--accent`  | `#9b540e` | `#f29e5b` | Spice orange — links, focus, CTA |
+| `--success` | `#506e35` | `#98be84` | Positive feedback                |
+| `--warning` | `#856313` | `#e8c270` | Caution                          |
+| `--error`   | `#a43c33` | `#e47d6d` | Destructive, invalid             |
+| `--info`    | `#316287` | `#80b1da` | Informational                    |
 
 All fg/bg pairs are WCAG AA at minimum. See `proposals/proposal-D.md` for full contrast ratios.
 

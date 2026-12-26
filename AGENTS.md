@@ -27,7 +27,7 @@ The ratified token file is `tokens/base.css` — **Wana (Light / Dark)**, the pa
 | Shadow     | `--shadow`, `--ring`                                                                                             |
 | Motion     | `--duration-fast`, `--duration-base`, `--easing`                                                                 |
 
-Colors: Flexoki warm paper light (`#fffcf0`) + Gruvbox dark (`#282828`), forest-green accent hue 150.
+Colors: Sietch Light (`#f4f0e7`) + Dune Dark (`#232c2f`), spice-orange accent hue 58 (`#9b540e` / `#f29e5b`), yellow warning (`#856313` / `#e8c270`).
 All fg/bg pairs WCAG AA+. Verify with: `python3 tools/color.py contrast <fg> <bg>`
 
 The playground (`site/index.html`) imports `tokens/base.css` as its source of truth.

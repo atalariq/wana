@@ -143,8 +143,8 @@ class TestLightWarningValue(unittest.TestCase):
         files = gen.build()
         figma = json.loads(files[FIGMA])
         dtcg = json.loads(files[DTCG])
-        self.assertEqual(figma["light"]["color"]["warning"]["value"], "#9a5f00")
-        self.assertEqual(dtcg["color"]["light"]["warning"]["$value"], "#9a5f00")
+        self.assertEqual(figma["light"]["color"]["warning"]["value"], "#856313")
+        self.assertEqual(dtcg["color"]["light"]["warning"]["$value"], "#856313")
 
 
 if __name__ == "__main__":

@@ -15,8 +15,9 @@ SHARED = {  # web role -> base24 slot
     "muted": "base03",
     "text": "base05",
     "error": "base08",
-    "warning": "base09",
-    "accent": "base0B",
+    "accent": "base09",
+    "warning": "base0A",
+    "success": "base0B",
     "info": "base0D",
 }
 
