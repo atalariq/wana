@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kok link lama masih hidup? · contoh Wana</title>
+    <link rel="stylesheet" href="../tokens/base.css" />
+    <link rel="stylesheet" href="../components/wana.css" />
+    <link rel="stylesheet" href="example.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="bar">
+          <p>Contoh layar Wana. Browser di halaman ini simulasi.</p>
+          <button class="wana-button" data-variant="secondary" type="button" id="theme"></button>
+        </div>
+        <h1>Kok link lama masih hidup?</h1>
+        <p class="lede">
+          Kamu nemu link tugas kuliah lama di grup kelas. Yang bikin sudah
+          pindah akun. Masih bisa dibuka?
+        </p>
+      </header>
+
+      <main class="columns">
+        <section class="stack" aria-label="Kejadian">
+          <div class="window">
+            <div class="window-bar">Grup kelas</div>
+            <div class="window-body chat">
+              <p><b>Sinta:</b> yang punya contoh tugas web, minta dong</p>
+              <p>
+                <b>Raka:</b> ini punya Atalariq
+                <a class="wana-link" href="#browser" id="open">atalariq.github.io/personal-picks</a>
+              </p>
+            </div>
+          </div>
+          <div class="window" id="browser">
+            <div class="window-bar" id="address">Browser simulasi</div>
+            <div class="window-body browser" id="screen" role="status">
+              <p>Buka tautan di chat.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="stack">
+          <form class="stack" id="form">
+            <fieldset>
+              <legend>Kamu mau memperbaiki yang mana?</legend>
+              <label class="wana-choice">
+                <input type="radio" name="fix" value="profile" />
+                <span class="wana-choice-title">Ganti link di profil</span>
+                <span class="wana-choice-hint">Bio langsung menunjuk ke alamat baru.</span>
+              </label>
+              <label class="wana-choice">
+                <input type="radio" name="fix" value="message" />
+                <span class="wana-choice-title">Kirim pesan baru ke grup</span>
+                <span class="wana-choice-hint">Link yang benar muncul di chat paling bawah.</span>
+              </label>
+              <label class="wana-choice">
+                <input type="radio" name="fix" value="signpost" />
+                <span class="wana-choice-title">Pasang petunjuk pindah di alamat lama</span>
+                <span class="wana-choice-hint">Halaman lama mengantar orang ke alamat baru.</span>
+              </label>
+            </fieldset>
+            <div class="row">
+              <button class="wana-button" type="submit" id="try" disabled>Coba perbaikan ini</button>
+              <button class="wana-button" data-variant="secondary" type="reset" id="again" hidden>Ulangi</button>
+            </div>
+          </form>
+
+          <section class="stack" id="result" hidden>
+            <h2 tabindex="-1" id="result-title">Siapa yang sampai?</h2>
+            <table>
+              <thead>
+                <tr><th scope="col">Datang dari</th><th scope="col">Hasil</th></tr>
+              </thead>
+              <tbody id="paths"></tbody>
+            </table>
+            <div class="wana-callout" id="verdict">
+              <span class="wana-icon" aria-hidden="true"></span>
+              <p class="wana-callout-title"></p>
+              <p class="wana-callout-body"></p>
+            </div>
+            <div class="stack" id="real" hidden>
+              <figure class="wana-code">
+                <figcaption>personal-picks/index.html, commit b71cf1b</figcaption>
+                <pre tabindex="0"><code>&lt;<span data-tok="keyword">meta</span> http-equiv=<span data-tok="string">"refresh"</span>
+  content=<span data-tok="string">"0; url=https://atalariq-labs.github.io/ppw-personal-picks/"</span> /&gt;</code></pre>
+              </figure>
+              <p style="margin: 0">
+                Ini yang dipasang waktu Personal Picks pindah.
+                <a class="wana-link" href="https://atalariq-labs.github.io/ppw-personal-picks/">Buka alamat barunya</a>.
+              </p>
+              <div>
+                <button class="wana-button" data-variant="secondary" type="button" id="more">Apa bedanya dengan HTTP 3xx?</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="wana-dialog" id="dialog" aria-labelledby="dialog-title">
+      <h2 class="wana-dialog-title" id="dialog-title">Dua cara memberi tahu “sudah pindah”</h2>
+      <p>
+        Dengan HTTP 3xx, server menjawab bahwa halamannya pindah dan
+        menyebutkan alamat barunya. Browser berangkat tanpa menampilkan apa pun.
+      </p>
+      <p>
+        Dengan meta refresh, server tetap mengirim satu halaman utuh. Browser
+        baru tahu harus pindah setelah membaca isi halaman itu, jadi tautan
+        manualnya tetap perlu ada.
+      </p>
+      <p>
+        <a class="wana-link" href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4">RFC 9110 bagian 15.4</a>
+      </p>
+      <form method="dialog" class="wana-dialog-actions">
+        <button class="wana-button">Tutup</button>
+      </form>
+    </dialog>
+
+    <script src="example.js"></script>
+    <script>
+      const OLD = "atalariq.github.io/personal-picks";
+      const NEW = "atalariq-labs.github.io/ppw-personal-picks";
+      // Which entry path each fix rescues: [profile, new message, old bookmark].
+      const PATHS = ["Profil", "Pesan baru di grup", "Bookmark atau chat lama"];
+      const FIXES = {
+        profile: {
+          reach: [true, false, false],
+          tone: "warning",
+          title: "Baru satu jalur yang tertolong",
+          body: "Orang yang mampir ke profil sampai. Chat dan bookmark lama masih menunjuk ke alamat yang kosong.",
+        },
+        message: {
+          reach: [false, true, false],
+          tone: "warning",
+          title: "Baru pembaca pesan itu yang tertolong",
+          body: "Yang membaca chat terbaru sampai. Link di profil dan bookmark lama belum berubah.",
+        },
+        signpost: {
+          reach: [true, true, true],
+          tone: "success",
+          title: "Semua jalur sampai",
+          body: "Semua link lama melewati alamat yang sama, jadi satu petunjuk di sana menolong semuanya. Syaratnya, kamu masih menguasai alamat lama itu.",
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const form = $("form");
+      let applied = null;
+
+      function browse() {
+        const moved = applied === "signpost";
+        $("address").textContent = moved ? NEW : OLD;
+        $("screen").innerHTML = moved
+          ? "<p><strong>Personal Picks</strong><br />Kamu diantar dari alamat lama.</p>"
+          : "<p><strong>404</strong><br />Tidak ada halaman di alamat ini.</p>";
+      }
+
+      $("open").addEventListener("click", (event) => {
+        event.preventDefault();
+        browse();
+        $("browser").scrollIntoView({ block: "nearest" });
+      });
+
+      form.addEventListener("change", () => ($("try").disabled = false));
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        applied = new FormData(form).get("fix");
+        const fix = FIXES[applied];
+        $("paths").innerHTML = PATHS.map((path, i) => {
+          const ok = fix.reach[i];
+          return `<tr><th scope="row">${path}</th><td><span class="verdict" data-ok="${ok}">
+            <span class="wana-icon" data-icon="${ok ? "success" : "error"}" aria-hidden="true"></span>
+            ${ok ? "Sampai" : "404"}</span></td></tr>`;
+        }).join("");
+        const verdict = $("verdict");
+        verdict.dataset.tone = fix.tone;
+        verdict.querySelector(".wana-icon").dataset.icon = fix.tone;
+        verdict.querySelector(".wana-callout-title").textContent = fix.title;
+        verdict.querySelector(".wana-callout-body").textContent = fix.body;
+        $("real").hidden = applied !== "signpost";
+        $("result").hidden = false;
+        $("again").hidden = false;
+        browse();
+        $("result-title").focus();
+      });
+
+      form.addEventListener("reset", () => {
+        applied = null;
+        $("result").hidden = true;
+        $("again").hidden = true;
+        $("try").disabled = true;
+        $("address").textContent = "Browser simulasi";
+        $("screen").innerHTML = "<p>Buka tautan di chat.</p>";
+        form.elements.fix[0].focus();
+      });
+
+      $("more").addEventListener("click", () => $("dialog").showModal());
+    </script>
+  </body>
+</html>

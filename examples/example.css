@@ -1,0 +1,208 @@
+/* Page layout for the examples only. Components live in ../components/wana.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--step-0) / var(--leading-body) var(--font-sans);
+}
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-m) var(--space-m) var(--space-2xl);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.bar p {
+  margin: 0;
+}
+h1 {
+  max-width: 22ch;
+  margin: var(--space-l) 0 var(--space-s);
+  font: 700 var(--step-3) / var(--leading-heading) var(--font-serif);
+  text-wrap: balance;
+}
+h2 {
+  margin: 0 0 var(--space-s);
+  font: 700 var(--step-1) / var(--leading-heading) var(--font-sans);
+}
+h2:focus {
+  outline: none; /* focused by script so screen readers announce the result */
+}
+.lede {
+  max-width: 55ch;
+  margin: 0 0 var(--space-xl);
+}
+.columns {
+  display: grid;
+  gap: var(--space-xl);
+}
+.columns > *,
+.stack > *,
+.spec > * {
+  min-width: 0;
+}
+.stack {
+  display: grid;
+  align-content: start;
+  gap: var(--space-m);
+}
+.stack > h2 {
+  margin-bottom: 0;
+}
+.stack > * + :is(fieldset, section) {
+  margin-top: var(--space-m);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+fieldset {
+  display: grid;
+  gap: var(--space-s);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: var(--space-s);
+  padding: 0;
+  font: 700 var(--step-1) / var(--leading-heading) var(--font-sans);
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Two small windows: the old chat and a simulated browser. */
+.window {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.window-bar {
+  padding: var(--space-xs) var(--space-m);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+.window-body {
+  padding: var(--space-m);
+}
+.window-body p {
+  margin: 0;
+}
+.chat p + p {
+  margin-top: var(--space-s);
+}
+.chat b,
+.log b {
+  font-weight: 500;
+}
+.browser {
+  display: grid;
+  place-content: center;
+  min-height: 9rem;
+  text-align: center;
+}
+.browser strong {
+  font: 700 var(--step-2) / var(--leading-heading) var(--font-serif);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  padding-right: var(--space-m);
+  font-weight: 400;
+}
+thead th {
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.verdict {
+  display: flex;
+  gap: var(--space-xs);
+}
+.verdict .wana-icon {
+  margin-top: 0.175em;
+}
+.verdict[data-ok="true"] .wana-icon {
+  color: var(--success);
+}
+.verdict[data-ok="false"] .wana-icon {
+  color: var(--error);
+}
+
+.document {
+  max-width: var(--measure);
+}
+.document p {
+  margin: 0 0 var(--space-m);
+}
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.log li {
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--border);
+}
+.log time {
+  display: block;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+/* components.html */
+.spec {
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-l) 0;
+  border-top: 1px solid var(--border);
+}
+.spec > p {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+@media (min-width: 60rem) {
+  .page {
+    padding: var(--space-l) var(--space-xl) var(--space-2xl);
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .columns[data-split="document"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
