@@ -1,0 +1,1 @@
+--color=@variant@,fg:@text@,bg:@bg@,hl:@accent@,fg+:@text-strong@,bg+:@surface@,hl+:@accent@,info:@blue@,prompt:@accent@,pointer:@accent@,marker:@green@,spinner:@cyan@,header:@muted@,border:@border@

@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "base": "Wana",
+  "dark": {
+    "primary": "@dark.accent@",
+    "on_primary": "@dark.bg@",
+    "secondary": "@dark.cyan@",
+    "on_secondary": "@dark.bg@",
+    "tertiary": "@dark.magenta@",
+    "on_tertiary": "@dark.bg@",
+    "error": "@dark.red@",
+    "on_error": "@dark.bg@",
+    "surface": "@dark.bg@",
+    "on_surface": "@dark.text@",
+    "surface_container": "@dark.surface@",
+    "on_surface_variant": "@dark.muted@",
+    "outline_variant": "@dark.border@",
+    "hover": "@dark.overlay@",
+    "on_hover": "@dark.text@",
+    "terminal": {
+      "background": "@dark.bg@",
+      "foreground": "@dark.text@",
+      "cursor": "@dark.accent@",
+      "cursor_text": "@dark.bg@",
+      "selection_bg": "@dark.overlay@",
+      "selection_fg": "@dark.text@",
+      "normal": {
+        "black": "@dark.ansi0@",
+        "red": "@dark.ansi1@",
+        "green": "@dark.ansi2@",
+        "yellow": "@dark.ansi3@",
+        "blue": "@dark.ansi4@",
+        "magenta": "@dark.ansi5@",
+        "cyan": "@dark.ansi6@",
+        "white": "@dark.ansi7@"
+      },
+      "bright": {
+        "black": "@dark.ansi8@",
+        "red": "@dark.ansi9@",
+        "green": "@dark.ansi10@",
+        "yellow": "@dark.ansi11@",
+        "blue": "@dark.ansi12@",
+        "magenta": "@dark.ansi13@",
+        "cyan": "@dark.ansi14@",
+        "white": "@dark.ansi15@"
+      }
+    }
+  },
+  "light": {
+    "primary": "@light.accent@",
+    "on_primary": "@light.bg@",
+    "secondary": "@light.cyan@",
+    "on_secondary": "@light.bg@",
+    "tertiary": "@light.magenta@",
+    "on_tertiary": "@light.bg@",
+    "error": "@light.red@",
+    "on_error": "@light.bg@",
+    "surface": "@light.bg@",
+    "on_surface": "@light.text@",
+    "surface_container": "@light.surface@",
+    "on_surface_variant": "@light.muted@",
+    "outline_variant": "@light.border@",
+    "hover": "@light.overlay@",
+    "on_hover": "@light.text@",
+    "terminal": {
+      "background": "@light.bg@",
+      "foreground": "@light.text@",
+      "cursor": "@light.accent@",
+      "cursor_text": "@light.bg@",
+      "selection_bg": "@light.overlay@",
+      "selection_fg": "@light.text@",
+      "normal": {
+        "black": "@light.ansi0@",
+        "red": "@light.ansi1@",
+        "green": "@light.ansi2@",
+        "yellow": "@light.ansi3@",
+        "blue": "@light.ansi4@",
+        "magenta": "@light.ansi5@",
+        "cyan": "@light.ansi6@",
+        "white": "@light.ansi7@"
+      },
+      "bright": {
+        "black": "@light.ansi8@",
+        "red": "@light.ansi9@",
+        "green": "@light.ansi10@",
+        "yellow": "@light.ansi11@",
+        "blue": "@light.ansi12@",
+        "magenta": "@light.ansi13@",
+        "cyan": "@light.ansi14@",
+        "white": "@light.ansi15@"
+      }
+    }
+  }
+}

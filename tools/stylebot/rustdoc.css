@@ -1,0 +1,33 @@
+/* @site docs.rs doc.rust-lang.org
+ * name: docs.rs and rustdoc
+ * light: html[data-theme="light"], html[data-docs-rs-theme="light"]
+ * dark: html:is([data-theme="dark"], [data-theme="ayu"]), html:is([data-docs-rs-theme="dark"], [data-docs-rs-theme="ayu"])
+ */
+@vars {
+  bg: --main-background-color --color-background --search-tab-button-selected-background --src-sidebar-background-selected;
+  bg-dim: --sidebar-background-color --code-block-background-color --color-background-code --search-error-code-background-color --table-alt-row-background-color --codeblock-link-background;
+  surface: --button-background-color --color-background-input --kbd-background --search-tab-button-not-selected-background --color-table-header-background --color-menu-header-background --sidebar-current-link-background-color;
+  overlay: --sidebar-background-color-hover --src-sidebar-background-hover;
+  text: --main-color --color-standard --color-brand --input-color --search-color --settings-button-color --kbd-color --color-table-header --chart-title-color --code-example-button-hover-color --scrape-example-help-{color,hover-color} --stab-code-color;
+  muted: --color-navbar-standard --search-tab-title-count-color --copy-path-button-color --toggles-color --code-example-button-color --code-attribute-color --code-highlight-{comment,doc-comment}-color --src-line-numbers-span-color --color-doc-link-background;
+  border: --border-color --color-border --color-border-light --color-menu-border --sidebar-border-color --headings-border-bottom-color --search-tab-button-not-selected-border-top-color --chart-grid --kbd-box-shadow-color;
+  faint: --settings-input-border-color --scrape-example-help-border-color;
+  accent: --link-color --color-url --sidebar-link-color --search-tab-button-selected-border-top-color --search-input-focused-border-color --color-search-focus --settings-input-color --settings-button-border-focus --crate-search-hover-border --sidebar-resizer-{hover,active} --target-border-color --color-doc-link-hover;
+  accent/14: --target-background-color --src-line-number-highlighted-background-color --scrape-example-code-line-highlight --scrape-example-code-line-highlight-focus;
+  info-tint: --stab-background-color;
+  warning-tint: --color-warn-background;
+  warning: --warning-border-color --color-warn --color-warn-hover --color-warn-msg --codeblock-ignore-color --codeblock-ignore-hover-color;
+  error: --color-error --color-error-hover --codeblock-error-color --codeblock-error-hover-color;
+  yellow: --function-link-color --code-highlight-question-mark-color;
+  cyan: --type-link-color --code-highlight-{prelude,prelude-val,self}-color --color-type --color-struct;
+  purple: --trait-link-color --mod-link-color --code-highlight-lifetime-color;
+  red: --macro-link-color --code-highlight-macro-color --color-macro;
+  blue: --assoc-item-link-color --code-highlight-attribute-color --attribute-link-color;
+  green: --code-highlight-string-color;
+  magenta: --code-highlight-{number,literal}-color;
+  orange: --code-highlight-{kw,kw-2}-color --keyword-link-color;
+}
+
+:is(code, pre, .code-header) {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+}

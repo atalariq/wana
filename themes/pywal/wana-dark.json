@@ -3,19 +3,19 @@
   "special": {
     "background": "#232c2f",
     "foreground": "#e5d4b5",
-    "cursor": "#98be84"
+    "cursor": "#f29e5b"
   },
   "colors": {
     "color0": "#2c363a",
-    "color1": "#e47d6d",
+    "color1": "#e78070",
     "color2": "#98be84",
     "color3": "#e8c270",
     "color4": "#80b1da",
     "color5": "#d08dac",
     "color6": "#75c0c0",
     "color7": "#e5d4b5",
-    "color8": "#9aacaa",
-    "color9": "#ff9280",
+    "color8": "#9caeac",
+    "color9": "#ff9583",
     "color10": "#aed998",
     "color11": "#ffdb7f",
     "color12": "#94cbf9",

@@ -3,24 +3,24 @@
   "special": {
     "background": "#f4f0e7",
     "foreground": "#1f1915",
-    "cursor": "#506e35"
+    "cursor": "#985108"
   },
   "colors": {
     "color0": "#e6e1d7",
-    "color1": "#a43c33",
-    "color2": "#506e35",
-    "color3": "#856313",
+    "color1": "#972f27",
+    "color2": "#4e6c34",
+    "color3": "#805e0b",
     "color4": "#316287",
     "color5": "#874465",
-    "color6": "#287070",
+    "color6": "#266e6e",
     "color7": "#1f1915",
     "color8": "#625d56",
-    "color9": "#8e1915",
-    "color10": "#385816",
-    "color11": "#704b00",
+    "color9": "#810306",
+    "color10": "#365615",
+    "color11": "#6b4600",
     "color12": "#104c73",
     "color13": "#722a4f",
-    "color14": "#005a5a",
+    "color14": "#005858",
     "color15": "#0d0805"
   }
 }

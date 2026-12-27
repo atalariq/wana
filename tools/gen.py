@@ -4,9 +4,9 @@
     python3 tools/gen.py          # regenerate all themes
     python3 tools/gen.py --check  # exit 1 if any committed theme is stale
 
-Add a new target by writing tools/templates/<x> and a render_<x>() below.
-Templates are str.format strings: any LITERAL brace in a target's config
-(e.g. JSON for noctalia) must be escaped as {{ }} or it will break rendering.
+Most apps are plain templates: add tools/ports/<app>/<file> and it is picked up,
+see tools/ports.py. Websites are tools/stylebot/<site>.css, see tools/stylebot.py.
+Write a render_<x>() here only when a target needs logic.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import color  # noqa: E402
+import ports  # noqa: E402
+import stylebot  # noqa: E402
 from scheme import Scheme, load  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-TPL = os.path.join(os.path.dirname(__file__), "templates")
 SCHEMES = {"dark": "wana-dark.yaml", "light": "wana-light.yaml"}
 
 
@@ -28,248 +28,10 @@ def _scheme(variant: str) -> Scheme:
     return load(os.path.join(ROOT, "schemes", SCHEMES[variant]))
 
 
-def _term_fields(s: Scheme) -> dict:
-    a = s.ansi16()
-    fields = {f"c{i}": a[i] for i in range(16)}
-    fields.update(
-        name=s.name,
-        bg=s.hex("base00"),
-        fg=s.hex("base05"),
-        cursor=s.hex("base0B"),  # accent green caret
-        sel_bg=s.hex("base02"),
-        sel_fg=s.hex("base05"),
-    )
-    return fields
-
-
-def render_kitty(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "kitty.conf.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/kitty/wana-{s.variant}.conf"
-    return rel, out
-
-
-def render_alacritty(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "alacritty.toml.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/alacritty/wana-{s.variant}.toml"
-    return rel, out
-
-
-def render_tty(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "tty.sh.tmpl")) as f:
-        tpl = f.read()
-    a = s.ansi16()
-    fields = {"name": s.name}
-    fields.update({f"c{i}s": a[i].lstrip("#") for i in range(16)})
-    out = tpl.format(**fields)
-    rel = f"themes/tty/wana-{s.variant}.sh"
-    return rel, out
-
-
-def render_pywal(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "pywal.json.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/pywal/wana-{s.variant}.json"
-    return rel, out
-
-
-def render_fzf(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "fzf.opts.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/fzf/wana-{s.variant}.opts"
-    return rel, out
-
-
-def render_bat(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "bat.tmTheme.tmpl")) as f:
-        tpl = f.read()
-    fields = {"name": f"wana-{s.variant}"}
-    fields.update({f"base{n:02X}": s.hex(f"base{n:02X}") for n in range(16)})
-    out = tpl.format(**fields)
-    rel = f"themes/bat/wana-{s.variant}.tmTheme"
-    return rel, out
-
-
-def render_yazi_tmtheme(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "bat.tmTheme.tmpl")) as f:
-        tpl = f.read()
-    fields = {"name": f"wana-{s.variant}"}
-    fields.update({f"base{n:02X}": s.hex(f"base{n:02X}") for n in range(16)})
-    out = tpl.format(**fields)
-    rel = f"themes/yazi/wana-{s.variant}.yazi/tmtheme.xml"
-    return rel, out
-
-
-def render_yazi_flavor(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "yazi.flavor.toml.tmpl")) as f:
-        tpl = f.read()
-    fields = {f"base{n:02X}": s.hex(f"base{n:02X}") for n in range(16)}
-    out = tpl.format(**fields)
-    rel = f"themes/yazi/wana-{s.variant}.yazi/flavor.toml"
-    return rel, out
-
-
-def render_starship(s: Scheme) -> tuple[str, str]:
-    d = _scheme("dark")
-    with open(os.path.join(TPL, "starship.toml.tmpl")) as f:
-        tpl = f.read()
-    fields = {f"base{n:02X}": d.hex(f"base{n:02X}") for n in range(24)}
-    out = tpl.format(**fields)
-    return "themes/starship/wana.toml", out
-
-
-def _mix(a: str, b: str, t: float) -> str:
-    """Blend fraction t of hex b into hex a (both #rrggbb)."""
-    ra, rb = color.hex_to_rgb(a), color.hex_to_rgb(b)
-    blended = tuple(x * (1 - t) + y * t for x, y in zip(ra, rb, strict=True))
-    return color.rgb_to_hex(blended)  # type: ignore[arg-type]
-
-
-def render_delta(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "delta.gitconfig.tmpl")) as f:
-        tpl = f.read()
-    bg = s.hex("base00")
-    fields = {
-        "variant": s.variant,
-        "bg": bg,
-        "surface": s.hex("base01"),
-        "overlay": s.hex("base02"),
-        "darker": s.hex("base10"),
-        "fg": s.hex("base05"),
-        "muted": s.hex("base03"),
-        "red": s.hex("base08"),
-        "green": s.hex("base0B"),
-        "yellow": s.hex("base0A"),
-        "minus_bg": _mix(bg, s.hex("base08"), 0.18),
-        "minus_emph_bg": _mix(bg, s.hex("base08"), 0.32),
-        "plus_bg": _mix(bg, s.hex("base0B"), 0.18),
-        "plus_emph_bg": _mix(bg, s.hex("base0B"), 0.32),
-    }
-    out = tpl.format(**fields)
-    return f"themes/delta/wana-{s.variant}.gitconfig", out
-
-
-def render_fish(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "fish.theme.tmpl")) as f:
-        tpl = f.read()
-    # fish theme files use bare hex (no leading '#').
-    slots = {
-        "fg": "base05",
-        "fg_dim": "base04",
-        "muted": "base03",
-        "red": "base08",
-        "orange": "base09",
-        "yellow": "base0A",
-        "green": "base0B",
-        "cyan": "base0C",
-        "blue": "base0D",
-        "magenta": "base0E",
-        "overlay": "base02",
-    }
-    fields = {k: s.hex(v).lstrip("#") for k, v in slots.items()}
-    fields["Variant"] = s.variant.capitalize()
-    out = tpl.format(**fields)
-    return f"themes/fish/wana-{s.variant}.theme", out
-
-
-def render_eza(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "eza.yml.tmpl")) as f:
-        tpl = f.read()
-    slots = {
-        "fg": "base05",
-        "muted": "base03",
-        "red": "base08",
-        "orange": "base09",
-        "yellow": "base0A",
-        "green": "base0B",
-        "cyan": "base0C",
-        "blue": "base0D",
-        "magenta": "base0E",
-    }
-    fields = {k: s.hex(v) for k, v in slots.items()}
-    out = tpl.format(**fields)
-    return f"themes/eza/wana-{s.variant}.yml", out
-
-
-def _rgba(hex_color: str, alpha: float) -> str:
-    r, g, b = (round(c * 255) for c in color.hex_to_rgb(hex_color))
-    return f"rgba({r},{g},{b},{alpha})"
-
-
-def render_zathura(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "zathura.tmpl")) as f:
-        tpl = f.read()
-    fields = {
-        "variant": s.variant,
-        "bg": s.hex("base00"),
-        "surface": s.hex("base01"),
-        "fg": s.hex("base05"),
-        "red": s.hex("base08"),
-        "orange": s.hex("base09"),
-        "yellow": s.hex("base0A"),
-        "green": s.hex("base0B"),
-        # search highlights are translucent so text stays legible underneath
-        "highlight": _rgba(s.hex("base0A"), 0.5),
-        "highlight_active": _rgba(s.hex("base09"), 0.5),
-    }
-    out = tpl.format(**fields)
-    return f"themes/zathura/wana-{s.variant}", out
-
-
-def render_btop(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "btop.theme.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/btop/wana-{s.variant}.theme"
-    return rel, out
-
-
-def render_lazygit(s: Scheme) -> tuple[str, str]:
-    d = _scheme("dark")
-    with open(os.path.join(TPL, "lazygit.yml.tmpl")) as f:
-        tpl = f.read()
-    fields = {f"base{n:02X}": d.hex(f"base{n:02X}") for n in range(16)}
-    out = tpl.format(**fields)
-    return "themes/lazygit/wana.yml", out
-
-
-def render_opencode(s: Scheme) -> tuple[str, str]:
-    d = _scheme("dark")
-    with open(os.path.join(TPL, "opencode.json.tmpl")) as f:
-        tpl = f.read()
-    fields = {f"base{n:02X}": d.hex(f"base{n:02X}") for n in range(16)}
-    out = tpl.format(**fields)
-    return "themes/opencode/wana.json", out
-
-
-def render_herdr(s: Scheme) -> tuple[str, str]:
-    d = _scheme("dark")
-    with open(os.path.join(TPL, "herdr.toml.tmpl")) as f:
-        tpl = f.read()
-    fields = {f"base{n:02X}": d.hex(f"base{n:02X}") for n in range(16)}
-    out = tpl.format(**fields)
-    return "themes/herdr/wana.toml", out
-
-
-def render_tmux(s: Scheme) -> tuple[str, str]:
-    with open(os.path.join(TPL, "tmux.conf.tmpl")) as f:
-        tpl = f.read()
-    out = tpl.format(**_term_fields(s))
-    rel = f"themes/tmux/wana-{s.variant}.conf"
-    return rel, out
-
-
-def render_penpot(s: Scheme) -> tuple[str, str]:
+def render_penpot() -> tuple[str, str]:
     """Render a Penpot-native DTCG token JSON file.
 
-    Non-color tokens mirror tokens/base.css. Color tokens come from the scheme,
-    except success which is taken from base.css because the scheme's base14
-    does not match the ratified --success token.
+    Non-color tokens mirror tokens/base.css. Color tokens come from the scheme.
 
     Note: Global.shadow uses light-mode text/accent colors. Penpot's shared
     Global set cannot resolve theme-aware aliases, so dark-mode shadows would
@@ -281,8 +43,10 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
     def color_group(scheme: Scheme) -> dict:
         roles = {
             "bg": "base00",
+            "bg-dim": "base10",
             "surface": "base01",
             "overlay": "base02",
+            "faint": "base04",
             "muted": "base03",
             "text": "base05",
             "accent": "base09",
@@ -291,9 +55,12 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
             "error": "base08",
             "info": "base0D",
         }
+        group = {role: scheme.hex(slot) for role, slot in roles.items()}
+        # base24 has no slot for border, so it comes from the role source.
+        group["border"] = scheme.extras["border"]
         return {
-            role: {"$value": scheme.hex(slot), "$type": "color", "$description": ""}
-            for role, slot in roles.items()
+            role: {"$value": group[role], "$type": "color", "$description": ""}
+            for role in ROLES
         }
 
     # 8-bit hex alpha approximations of the color-mix() percentages in base.css.
@@ -321,6 +88,7 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
 
     light_text = light.hex("base05")
     light_accent = light.hex("base09")
+    light_bg = light.hex("base00")
 
     light_colors = color_group(light)
     dark_colors = color_group(dark)
@@ -331,24 +99,24 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
                 "sans": {
                     "$type": "fontFamily",
                     "$description": "",
-                    "$value": 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+                    "$value": 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
                 },
                 "serif": {
                     "$type": "fontFamily",
                     "$description": "",
-                    "$value": 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
+                    "$value": 'Georgia, "Iowan Old Style", "Palatino Linotype", serif',
                 },
                 "mono": {
                     "$type": "fontFamily",
                     "$description": "",
-                    "$value": 'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+                    "$value": '"Fira Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
                 },
             },
             "fontSize": {
                 "step--1": {
                     "$type": "fontSize",
                     "$description": "",
-                    "$value": "0.83rem",
+                    "$value": "0.8rem",
                 },
                 "step-0": {"$type": "fontSize", "$description": "", "$value": "1rem"},
                 "step-1": {
@@ -359,12 +127,12 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
                 "step-2": {
                     "$type": "fontSize",
                     "$description": "",
-                    "$value": "1.56rem",
+                    "$value": "1.563rem",
                 },
                 "step-3": {
                     "$type": "fontSize",
                     "$description": "",
-                    "$value": "1.95rem",
+                    "$value": "1.953rem",
                 },
             },
             "measure": {
@@ -393,12 +161,16 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
                     "$description": "",
                     "$value": [
                         {
-                            "color": light_accent + "59",
+                            "color": ring_color,
                             "offsetX": "0px",
                             "offsetY": "0px",
                             "blur": "0px",
-                            "spread": "3px",
+                            "spread": spread,
                         }
+                        for ring_color, spread in (
+                            (light_bg, "2px"),
+                            (light_accent, "4px"),
+                        )
                     ],
                 },
             },
@@ -446,54 +218,6 @@ def render_penpot(s: Scheme) -> tuple[str, str]:
     return "themes/penpot/wana-tokens.json", json.dumps(doc, indent=2) + "\n"
 
 
-# Wana base24 slot -> Noctalia Material Design 3 role.
-NOCTALIA_ROLES = {
-    "mPrimary": "base09",  # spice orange accent
-    "mOnPrimary": "base00",
-    "mSecondary": "base0D",  # blue
-    "mOnSecondary": "base00",
-    "mTertiary": "base0E",  # magenta
-    "mOnTertiary": "base00",
-    "mError": "base08",  # red
-    "mOnError": "base00",
-    "mSurface": "base00",  # shell bg
-    "mOnSurface": "base05",  # text
-    "mSurfaceVariant": "base01",  # cards / panels
-    "mOnSurfaceVariant": "base04",  # secondary text
-    "mOutline": "base03",  # borders / separators
-    "mShadow": "base11",  # darkest bg
-    "mHover": "base02",  # hover / selection tone
-    "mOnHover": "base05",
-}
-
-_ANSI_NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
-
-
-def _noctalia_variant(s: Scheme) -> dict:
-    a = s.ansi16()
-    v: dict[str, object] = {role: s.hex(slot) for role, slot in NOCTALIA_ROLES.items()}
-    v["terminal"] = {
-        "background": s.hex("base00"),
-        "foreground": s.hex("base05"),
-        "cursor": s.hex("base09"),
-        "cursorText": s.hex("base00"),
-        "selectionBg": s.hex("base02"),
-        "selectionFg": s.hex("base05"),
-        "normal": {name: a[i] for i, name in enumerate(_ANSI_NAMES)},
-        "bright": {name: a[i + 8] for i, name in enumerate(_ANSI_NAMES)},
-    }
-    return v
-
-
-def render_noctalia(s: Scheme) -> tuple[str, str]:
-    """Render a Noctalia v5 palette (single file, both variants)."""
-    doc = {
-        "dark": _noctalia_variant(_scheme("dark")),
-        "light": _noctalia_variant(_scheme("light")),
-    }
-    return "themes/noctalia/Wana.json", json.dumps(doc, indent=2) + "\n"
-
-
 # nvim role -> base24 slot
 NVIM_ROLES = {
     "bg": "base00",
@@ -503,7 +227,7 @@ NVIM_ROLES = {
     "sel": "base02",
     "overlay": "base02",
     "muted": "base03",
-    "fg_dim": "base04",
+    "faint": "base04",
     "fg": "base05",
     "fg_bright": "base07",
     "red": "base08",
@@ -530,7 +254,7 @@ def _lua_palette(s: Scheme) -> str:
     return "\n".join(lines)
 
 
-def render_nvim_palette(s: Scheme) -> tuple[str, str]:
+def render_nvim_palette() -> tuple[str, str]:
     dark, light = _scheme("dark"), _scheme("light")
     out = (
         "-- GENERATED by tools/gen.py from schemes/ — do not edit.\n"
@@ -542,11 +266,14 @@ def render_nvim_palette(s: Scheme) -> tuple[str, str]:
     return "themes/nvim/lua/wana/palette.lua", out
 
 
-# Wana web roles, in the order the site playground presents them.
+# Wana web roles, in the order tokens/base.css declares them.
 ROLES = [
     "bg",
+    "bg-dim",
     "surface",
     "overlay",
+    "border",
+    "faint",
     "muted",
     "text",
     "accent",
@@ -569,11 +296,11 @@ SPACE = {
 
 
 def _role_colors() -> dict[str, dict[str, str]]:
-    """Return {"light": {...}, "dark": {...}} of the 10 roles in hex.
+    """Return {"light": {...}, "dark": {...}} of the web roles in hex.
 
     tools/proposals.json D-light/D-dark is the ratified role source;
-    test_drift.py keeps it in parity with schemes/*.yaml and tokens/base.css.
-    success comes from there too — it is not a base24 slot.
+    tools/sync_palette.py writes it and test_drift.py keeps it in parity with
+    schemes/*.yaml and tokens/base.css.
     """
     with open(os.path.join(ROOT, "tools", "proposals.json")) as f:
         proposals = json.load(f)
@@ -622,55 +349,45 @@ def render_dtcg() -> tuple[str, str]:
     return "themes/dtcg/wana.tokens.json", json.dumps(doc, indent=2) + "\n"
 
 
+# Targets built in code: token exports with their own schema, and the nvim
+# palette. Every other app is a template under tools/ports/.
 RENDERERS = [
-    render_kitty,
-    render_alacritty,
-    render_tty,
-    render_pywal,
-    render_fzf,
-    render_bat,
-    render_yazi_tmtheme,
-    render_yazi_flavor,
-    render_starship,
-    render_delta,
-    render_fish,
-    render_eza,
-    render_zathura,
-    render_btop,
-    render_lazygit,
-    render_opencode,
-    render_tmux,
-    render_herdr,
     render_penpot,
-    render_noctalia,
     render_nvim_palette,
-]
-
-# Renderers that emit one file covering both variants, so they take no Scheme.
-COMBINED_RENDERERS = [
     render_figma,
     render_dtcg,
 ]
 
 
 def build() -> dict:
-    """Return {relative_path: content} for every target/flavor."""
-    files = {}
-    for variant, fname in SCHEMES.items():
-        s = load(os.path.join(ROOT, "schemes", fname))
-        for render in RENDERERS:
-            rel, content = render(s)
-            files[rel] = content
-    for render in COMBINED_RENDERERS:
+    """Return {relative_path: content} for every target."""
+    schemes = {variant: _scheme(variant) for variant in SCHEMES}
+    files = ports.build(schemes) | stylebot.build(schemes)
+    for render in RENDERERS:
         rel, content = render()
         files[rel] = content
     return files
 
 
+def orphans(files: dict) -> list[str]:
+    """Generated files left behind by a renamed or removed target."""
+    out = []
+    for folder, _, names in os.walk(os.path.join(ROOT, "themes")):
+        for name in names:
+            path = os.path.join(folder, name)
+            rel = os.path.relpath(path, ROOT)
+            if rel in files or name.endswith((".png", ".md")):
+                continue
+            with open(path, encoding="utf-8") as f:
+                if "GENERATED" in f.read(2000):
+                    out.append(rel)
+    return sorted(out)
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     files = build()
-    stale = []
+    stale = [f"{rel}  (no source any more: delete it)" for rel in orphans(files)]
     for rel, content in files.items():
         path = os.path.join(ROOT, rel)
         if os.path.exists(path):

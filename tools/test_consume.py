@@ -3,7 +3,7 @@
 
 `themes/figma/wana.figma.json` (Tokens Studio) and `themes/dtcg/wana.tokens.json`
 (W3C DTCG) are the two artifacts external design tools consume. Both are built
-from tools/proposals.json D-light/D-dark, the ratified 10-role source that
+from tools/proposals.json D-light/D-dark, the ratified role source that
 test_drift.py keeps in parity with schemes/*.yaml and tokens/base.css.
 
 `slot_map` in schemes/*.yaml lets the studio re-import the canonical schemes
@@ -25,8 +25,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 ROLES = [
     "bg",
+    "bg-dim",
     "surface",
     "overlay",
+    "border",
+    "faint",
     "muted",
     "text",
     "accent",
@@ -93,7 +96,7 @@ class TestFigmaArtifact(unittest.TestCase):
     def setUp(self):
         self.doc = json.loads(gen.build()[FIGMA])
 
-    def test_light_and_dark_sets_carry_ten_roles(self):
+    def test_light_and_dark_sets_carry_every_role(self):
         for mode in ("light", "dark"):
             colors = self.doc[mode]["color"]
             self.assertEqual(sorted(colors), sorted(ROLES), mode)
@@ -143,8 +146,8 @@ class TestLightWarningValue(unittest.TestCase):
         files = gen.build()
         figma = json.loads(files[FIGMA])
         dtcg = json.loads(files[DTCG])
-        self.assertEqual(figma["light"]["color"]["warning"]["value"], "#856313")
-        self.assertEqual(dtcg["color"]["light"]["warning"]["$value"], "#856313")
+        self.assertEqual(figma["light"]["color"]["warning"]["value"], "#805e0b")
+        self.assertEqual(dtcg["color"]["light"]["warning"]["$value"], "#805e0b")
 
 
 if __name__ == "__main__":

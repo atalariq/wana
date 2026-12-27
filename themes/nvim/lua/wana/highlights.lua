@@ -52,9 +52,9 @@ return function(p)
     WinBarNC      = { fg = p.muted, bg = p.bg },
     WinSeparator  = { fg = p.surface },
     VertSplit     = { fg = p.surface },
-    NonText       = { fg = p.surface },
+    NonText       = { fg = p.faint },
     EndOfBuffer   = { fg = p.bg },
-    Whitespace    = { fg = p.surface },
+    Whitespace    = { fg = p.faint },
     SpecialKey    = { fg = p.muted },
     Conceal       = { fg = p.muted },
     Directory     = { fg = p.blue },
@@ -105,7 +105,7 @@ return function(p)
     Special       = { fg = p.cyan },
     SpecialChar   = { fg = p.brown },
     Tag           = { fg = p.red },
-    Delimiter     = { fg = p.fg_dim },
+    Delimiter     = { fg = p.muted },
     Debug         = { fg = p.orange },
     Underlined    = { fg = p.blue, underline = true },
     Bold          = { bold = true },
@@ -180,8 +180,8 @@ return function(p)
     ["@keyword.directive"]           = { fg = p.cyan },
     ["@keyword.directive.define"]    = { fg = p.cyan },
 
-    ["@punctuation.delimiter"] = { fg = p.fg_dim },
-    ["@punctuation.bracket"]   = { fg = p.fg_dim },
+    ["@punctuation.delimiter"] = { fg = p.muted },
+    ["@punctuation.bracket"]   = { fg = p.muted },
     ["@punctuation.special"]   = { fg = p.cyan },
 
     ["@comment"]               = { fg = p.muted, italic = true },
@@ -221,7 +221,7 @@ return function(p)
     ["@tag"]                   = { fg = p.red },
     ["@tag.builtin"]           = { fg = p.red },
     ["@tag.attribute"]         = { fg = p.yellow },
-    ["@tag.delimiter"]         = { fg = p.fg_dim },
+    ["@tag.delimiter"]         = { fg = p.muted },
 
     -- LSP semantic tokens ----------------------------------------------------
     ["@lsp.type.class"]         = { link = "@type" },
@@ -547,7 +547,7 @@ return function(p)
     LazyH2            = { fg = p.green, bold = true },
     LazySpecial       = { fg = p.cyan },
     LazyComment       = { fg = p.muted, italic = true },
-    LazyProp          = { fg = p.fg_dim },
+    LazyProp          = { fg = p.muted },
     LazyReasonPlugin  = { fg = p.magenta },
     LazyReasonEvent   = { fg = p.yellow },
     LazyReasonCmd     = { fg = p.blue },
@@ -633,7 +633,7 @@ return function(p)
     RenderMarkdownDash   = { fg = p.surface },
     RenderMarkdownLink   = { fg = p.blue, underline = true },
     RenderMarkdownTableHead = { fg = p.muted },
-    RenderMarkdownTableRow  = { fg = p.fg_dim },
+    RenderMarkdownTableRow  = { fg = p.muted },
 
     -- headlines.nvim ---------------------------------------------------------
     Headline  = { bg = p.bg_alt },

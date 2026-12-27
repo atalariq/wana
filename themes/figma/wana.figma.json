@@ -5,12 +5,24 @@
         "value": "#f4f0e7",
         "type": "color"
       },
+      "bg-dim": {
+        "value": "#ece7de",
+        "type": "color"
+      },
       "surface": {
         "value": "#e6e1d7",
         "type": "color"
       },
       "overlay": {
         "value": "#dcd7cd",
+        "type": "color"
+      },
+      "border": {
+        "value": "#ccc6bd",
+        "type": "color"
+      },
+      "faint": {
+        "value": "#847f78",
         "type": "color"
       },
       "muted": {
@@ -22,19 +34,19 @@
         "type": "color"
       },
       "accent": {
-        "value": "#9b540e",
+        "value": "#985108",
         "type": "color"
       },
       "success": {
-        "value": "#506e35",
+        "value": "#4e6c34",
         "type": "color"
       },
       "warning": {
-        "value": "#856313",
+        "value": "#805e0b",
         "type": "color"
       },
       "error": {
-        "value": "#a43c33",
+        "value": "#972f27",
         "type": "color"
       },
       "info": {
@@ -49,6 +61,10 @@
         "value": "#232c2f",
         "type": "color"
       },
+      "bg-dim": {
+        "value": "#1c2326",
+        "type": "color"
+      },
       "surface": {
         "value": "#2c363a",
         "type": "color"
@@ -57,8 +73,16 @@
         "value": "#354144",
         "type": "color"
       },
+      "border": {
+        "value": "#465256",
+        "type": "color"
+      },
+      "faint": {
+        "value": "#798a8a",
+        "type": "color"
+      },
       "muted": {
-        "value": "#9aacaa",
+        "value": "#9caeac",
         "type": "color"
       },
       "text": {
@@ -78,7 +102,7 @@
         "type": "color"
       },
       "error": {
-        "value": "#e47d6d",
+        "value": "#e78070",
         "type": "color"
       },
       "info": {

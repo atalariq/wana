@@ -1,0 +1,37 @@
+/* @site search.nixos.org
+ * name: NixOS Search
+ * auto: :root
+ */
+@vars {
+  bg: --background-color --result-item-show-more-background;
+  bg-dim: --headerbar-background-color --terminal-background;
+  surface: --button-background --hovered-item-background --button-hover-background;
+  overlay: --button-active-background --button-active-hover-background;
+  accent-tint: --selected-item-background;
+  accent: --link-color --search-result-title-color --light-blue --dark-blue --orange-75;
+  text: --selected-item-color --text-color --button-active-color --terminal-color --search-sidebar-link-color --loader-color;
+  muted: --search-result-short-details-color --result-item-show-more-color --badge-background;
+  border: --line-color --button-border-color --search-result-{expanded-tab-border,divider-line-color} --search-sidebar-container-border-color;
+  error: --problem-severe-background;
+  warning: --problem-warning-background;
+}
+
+.badge {
+  color: var(--wana-bg) !important;
+  text-shadow: none !important;
+}
+
+input {
+  background-color: var(--wana-surface) !important;
+  color: var(--wana-text) !important;
+}
+
+:is(code, pre) {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  background-color: var(--wana-bg-dim) !important;
+  border-color: var(--wana-border) !important;
+}
+
+code {
+  color: var(--wana-text) !important;
+}

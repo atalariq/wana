@@ -1,0 +1,31 @@
+/* @site codeberg.org
+ * name: Codeberg (Forgejo)
+ * light: [data-theme$="light"]
+ * dark: [data-theme$="dark"]
+ * auto: [data-theme$="auto"]
+ */
+@vars {
+  accent: --color-primary --color-input-border-hover --color-orange;
+  accent-hover: --color-primary-{dark,light}-{1,2} --color-primary-hover --color-primary-active;
+  bg: --color-primary-contrast --color-body;
+  accent/20: --color-primary-alpha-{10,20};
+  accent/30: --color-primary-alpha-30;
+  border: --color-secondary --color-input-border;
+  overlay: --color-secondary-dark-1 --color-box-body-highlight --color-hover --color-active;
+  faint: --color-secondary-dark-{3,4};
+  surface: --color-secondary-bg --color-nav-hover-bg --color-box-body --color-menu --color-card --color-markup-table-row --color-button;
+  bg-dim: --color-nav-bg --color-footer --color-box-header --color-markup-code-block --color-code-bg --color-input-background --color-code-sidebar-bg;
+  text: --color-nav-text --color-input-text --color-text --color-text-dark;
+  muted: --color-text-light --color-text-light-{1,2,3} --color-placeholder-text;
+  green: --color-green;
+  red: --color-red;
+  yellow: --color-yellow;
+  blue: --color-blue;
+  purple: --color-purple;
+  cyan: --color-teal;
+}
+
+:root {
+  --fonts-regular: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  --fonts-monospace: "Fira Code", ui-monospace, monospace !important;
+}

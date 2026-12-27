@@ -7,7 +7,7 @@ foreground = "#1f1915"
 
 [colors.cursor]
 text = "#f4f0e7"
-cursor = "#506e35"
+cursor = "#985108"
 
 [colors.selection]
 text = "#1f1915"
@@ -15,20 +15,20 @@ background = "#dcd7cd"
 
 [colors.normal]
 black   = "#e6e1d7"
-red     = "#a43c33"
-green   = "#506e35"
-yellow  = "#856313"
+red     = "#972f27"
+green   = "#4e6c34"
+yellow  = "#805e0b"
 blue    = "#316287"
 magenta = "#874465"
-cyan    = "#287070"
+cyan    = "#266e6e"
 white   = "#1f1915"
 
 [colors.bright]
 black   = "#625d56"
-red     = "#8e1915"
-green   = "#385816"
-yellow  = "#704b00"
+red     = "#810306"
+green   = "#365615"
+yellow  = "#6b4600"
 blue    = "#104c73"
 magenta = "#722a4f"
-cyan    = "#005a5a"
+cyan    = "#005858"
 white   = "#0d0805"

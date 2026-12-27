@@ -20,15 +20,17 @@ The ratified token file is `tokens/base.css` — **Wana (Light / Dark)**, the pa
 
 | Category   | Key tokens                                                                                                       |
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
-| Color      | `--bg`, `--surface`, `--overlay`, `--muted`, `--text`, `--accent`, `--success`, `--warning`, `--error`, `--info` |
+| Color      | `--bg`, `--bg-dim`, `--surface`, `--overlay`, `--border`, `--faint`, `--muted`, `--text`, `--accent`, `--success`, `--warning`, `--error`, `--info` |
 | Typography | `--font-sans`, `--font-serif`, `--font-mono`, `--step--1` → `--step-3`, `--measure`                              |
 | Spacing    | `--space-2xs` → `--space-2xl`                                                                                    |
 | Radius     | `--radius: 0.25rem`                                                                                              |
 | Shadow     | `--shadow`, `--ring`                                                                                             |
 | Motion     | `--duration-fast`, `--duration-base`, `--easing`                                                                 |
 
-Colors: Sietch Light (`#f4f0e7`) + Dune Dark (`#232c2f`), spice-orange accent hue 58 (`#9b540e` / `#f29e5b`), yellow warning (`#856313` / `#e8c270`).
-All fg/bg pairs WCAG AA+. Verify with: `python3 tools/color.py contrast <fg> <bg>`
+Colors: Sietch Light (`#f4f0e7`) + Dune Dark (`#232c2f`), spice-orange accent hue 57–58 (`#985108` / `#f29e5b`), yellow warning (`#805e0b` / `#e8c270`).
+Text and status colours are WCAG AA on `--bg`, `--bg-dim` and `--surface`; `--faint` is for lines and icons, never text (`tools/test_contrast.py`). Verify with: `python3 tools/color.py contrast <fg> <bg>`
+
+Never edit a colour value in this repo by hand. The canon is `~/Repos/fn/wana/wana-{light,dark}.json`; after changing it run `python3 tools/sync_palette.py && python3 tools/gen.py`.
 
 The playground (`site/index.html`) imports `tokens/base.css` as its source of truth.
 
@@ -44,23 +46,26 @@ proposals/
   proposal-D.md            # "Forest" — the chosen direction
 tokens/
   base.css                 # The chosen baseline token file
+components/
+  wana.css                 # six components, tokens only (no raw colours)
+  icons/                   # SVG sources of the icons inlined in wana.css
+examples/                  # openable from file://; the visual check for components
 schemes/
   wana-light.yaml          # canonical base24 palette (light)
   wana-dark.yaml           # canonical base24 palette (dark)
 tools/
-  gen.py                   # schemes -> themes/
+  sync_palette.py          # canonical JSON -> tokens, schemes, proposals, site
+  gen.py                   # schemes -> themes/ (--check fails on stale or leftover files)
+  ports.py, ports/<app>/   # app templates with @role@ placeholders
+  stylebot.py, stylebot/   # website styles, one source per site
+  test_*.py                # run each with: nix develop -c python3 tools/<file>
   scheme.py                # base24 loader + ANSI-16 mapping
-themes/                    # GENERATED app themes (do not hand-edit)
-  kitty/
-  yazi/                    # GENERATED yazi flavors -> atalariq/wana.yazi (private)
-    wana-dark.yazi/
-    wana-light.yazi/
-  nvim/                    # palette GENERATED, highlights hand-authored -> atalariq/wana.nvim (private)
-    lua/wana/palette.lua   # generated
-    lua/wana/highlights.lua
+themes/                    # GENERATED: edit tools/ports, tools/stylebot or gen.py instead
+  yazi/                    # -> atalariq/wana.yazi (private)
+  nvim/                    # -> atalariq/wana.nvim (private); only palette.lua is generated
 ```
 
 ## Commit Conventions
 
 Conventional Commits: `<type>(<scope>): <description>`
-Scope: `research`, `tokens`, `proposals`, `docs`
+Scope: `research`, `tokens`, `themes`, `stylebot`, `proposals`, `docs`

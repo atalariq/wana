@@ -1,0 +1,66 @@
+/* @site arxiv.org
+ * name: arXiv
+ * auto: :root
+ */
+:is(body, #content, #abs, .leftcolumn, .extra-services, .subheader, blockquote.abstract, .extra-services :is(div, ul), .labstabs label, .labstabs .tab, .toggle, input, select) {
+  background-color: var(--wana-bg) !important;
+  color: var(--wana-text) !important;
+  border-color: var(--wana-border) !important;
+}
+
+:is(.ds-site-header, .ds-site-footer, .ds-announcement, .ds-skip-link, .ds-funder-link, .extra-services, .labstabs label) {
+  background-color: var(--wana-bg-dim) !important;
+  color: var(--wana-text) !important;
+  border-color: var(--wana-border) !important;
+}
+
+:is(.ds-site-header-divider, .ds-site-footer-sep) {
+  background-color: var(--wana-border) !important;
+}
+
+:is(h1, h2, h3, h4, dt, dd, p, li, td, th, .descriptor, .dateline, .list-title, .list-authors, .list-subjects, .list-comments, em, strong, .labstabs :is(span, label, div)) {
+  color: var(--wana-text) !important;
+}
+
+:is(.dateline, .list-comments, .descriptor, figcaption, .ds-site-footer :is(p, div), .ds-announcement .is-sr-only) {
+  color: var(--wana-muted) !important;
+}
+
+:is(a, a:link, a :is(span, strong, em), .abs-button, #bib-cite-trigger) {
+  color: var(--wana-accent) !important;
+}
+
+a:visited {
+  color: var(--wana-purple) !important;
+}
+
+a:hover {
+  color: var(--wana-accent-hover) !important;
+}
+
+.labstabs input:checked + label {
+  background-color: var(--wana-surface) !important;
+}
+
+.slider {
+  background-color: var(--wana-faint) !important;
+}
+
+input:checked + .slider {
+  background-color: var(--wana-accent) !important;
+}
+
+/* The logo is drawn for a dark header, so the header stays dark. */
+:is(.ds-site-header, .ds-skip-link) {
+  background-color: @dark.bg-dim@ !important;
+}
+
+.ds-site-header :is(a, a span),
+.ds-skip-link {
+  color: @dark.accent@ !important;
+}
+
+/* Funder marks are drawn for white. */
+.ds-funder-link {
+  background-color: @light.bg@ !important;
+}

@@ -1,0 +1,33 @@
+/* @site www.reddit.com
+ * name: Reddit
+ * light: html:not(.theme-dark), .theme-light
+ * dark: html.theme-dark, .theme-dark
+ */
+@vars {
+  bg: --color-neutral-background --color-primary-onBackground;
+  bg-dim: --color-neutral-background-weak;
+  surface: --color-neutral-background-{medium,container};
+  overlay: --color-neutral-background-{strong,container-hover,hover} --color-secondary-background-hover;
+  surface: --color-secondary-background;
+  accent/18: --color-neutral-background-selected;
+  text: --color-neutral-content --color-secondary-onBackground --color-secondary-plain;
+  text-strong: --color-neutral-content-strong;
+  muted: --color-neutral-content-{weak,disabled} --color-secondary-weak;
+  border: --color-neutral-border --color-neutral-border-{weak,medium};
+  faint: --color-neutral-border-strong;
+  accent: --color-primary --color-primary-{background,plain} --color-upvote-content --color-tone-1;
+  accent-hover: --color-primary-hover --color-primary-{background,plain}-hover;
+  blue: --color-downvote-content --color-link --color-a-default;
+  purple: --color-a-visited;
+}
+
+body {
+  background-color: var(--wana-bg) !important;
+  color: var(--wana-text) !important;
+}
+
+code,
+pre {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  background-color: var(--wana-bg-dim) !important;
+}

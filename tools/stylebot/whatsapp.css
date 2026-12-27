@@ -1,0 +1,26 @@
+/* @site web.whatsapp.com
+ * name: WhatsApp Web (media, stickers and avatars untouched)
+ * light: body:not(.dark)
+ * dark: body.dark, body .dark
+ */
+@vars {
+  bg: --background-default --intro-background --conversation-panel-background --button-primary --unread-marker-text;
+  surface: --background-default-hover --panel-background-lighter --compose-input-background --search-input-background --dropdown-background --modal-background --incoming-background --system-message-background;
+  overlay: --background-default-active --dropdown-background-hover;
+  bg-dim: --app-background --app-background-stripe --panel-background --panel-background-deep --panel-header-background --rich-text-panel-background --search-input-container-background --incoming-background-deeper;
+  border: --compose-input-border --conversation-panel-border --border-{list,stronger};
+  success-tint: --outgoing-background;
+  bg-dim: --outgoing-background-deeper;
+  text: --primary --primary-title --secondary-stronger --message-primary;
+  text-strong: --primary-strong --primary-stronger;
+  muted: --secondary --secondary-lighter;
+  accent: --teal --accent --button-primary-background --unread-marker-background;
+  accent-hover: --teal-lighter;
+  info: --link;
+  cyan: --icon-ack;
+}
+
+code,
+pre {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+}

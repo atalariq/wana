@@ -1,0 +1,39 @@
+/* @site search.brave.com
+ * name: Brave Search
+ * light: html:not(.dark, [data-theme="dark"])
+ * dark: html:is(.dark, [data-theme="dark"])
+ */
+@vars {
+  bg: --color-page-bg --color-serp-bg --bg-01;
+  bg-dim: --color-serp-header-bg --color-container-subtle --bg-03;
+  surface: --color-container-default --bg-02 --color-container-background;
+  overlay: --color-container-highlight;
+  border: --color-divider-{subtle,default};
+  faint: --color-divider-strong;
+  text: --color-text-primary --text-01;
+  muted: --color-text-{secondary,tertiary} --text-{02,03};
+  accent: --color-link-default --color-interactive-primary --interactive-01;
+  purple: --color-link-visited;
+}
+
+body {
+  background-color: var(--wana-bg) !important;
+  color: var(--wana-text) !important;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+a .title,
+.snippet-title {
+  color: var(--wana-accent) !important;
+}
+
+a:visited .title,
+a:visited .snippet-title {
+  color: var(--wana-purple) !important;
+}
+
+code,
+pre {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  background-color: var(--wana-bg-dim) !important;
+}

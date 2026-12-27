@@ -1,6 +1,6 @@
 # Wana
 
-A personal CSS custom-property design system used across atalariq's sites — Journey, Portfolio, and Research. No build step, no framework, no preprocessor. Drop in one CSS file and use `var(--token)`. The ratified palette is **Wana**, with two flavors: **Sietch Light** (`#f4f0e7` warm editorial print paper) and **Dune Dark** (`#232c2f` cool teal-gray shadows), tied together by a **Spice Orange** accent (`#9b540e` / `#f29e5b`, OKLCH hue 58).
+A personal CSS custom-property design system used across atalariq's sites — Journey, Portfolio, and Research. No build step, no framework, no preprocessor. Drop in one CSS file and use `var(--token)`. The ratified palette is **Wana**, with two flavors: **Sietch Light** (`#f4f0e7` warm editorial print paper) and **Dune Dark** (`#232c2f` cool teal-gray shadows), tied together by a **Spice Orange** accent (`#985108` / `#f29e5b`, OKLCH hue 57–58).
 
 ![Wana showcase — light and dark](site/preview.png)
 
@@ -41,33 +41,36 @@ A personal CSS custom-property design system used across atalariq's sites — Jo
 | Token       | Light hex | Dark hex  | Role                             |
 | ----------- | --------- | --------- | -------------------------------- |
 | `--bg`      | `#f4f0e7` | `#232c2f` | Page background                  |
+| `--bg-dim`  | `#ece7de` | `#1c2326` | Recessed areas, code blocks      |
 | `--surface` | `#e6e1d7` | `#2c363a` | Cards, panels                    |
-| `--overlay` | `#dcd7cd` | `#354144` | Dropdowns, tooltips              |
-| `--muted`   | `#625d56` | `#9aacaa` | Placeholder, secondary text (AA) |
+| `--overlay` | `#dcd7cd` | `#354144` | Dropdowns, tooltips, hover       |
+| `--border`  | `#ccc6bd` | `#465256` | Dividers; decorative, under 3:1  |
+| `--faint`   | `#847f78` | `#798a8a` | Non-essential marks only (3:1)   |
+| `--muted`   | `#625d56` | `#9caeac` | Placeholder, secondary text (AA) |
 | `--text`    | `#1f1915` | `#e5d4b5` | Body text (AAA)                  |
-| `--accent`  | `#9b540e` | `#f29e5b` | Spice orange — links, focus, CTA |
-| `--success` | `#506e35` | `#98be84` | Positive feedback                |
-| `--warning` | `#856313` | `#e8c270` | Caution                          |
-| `--error`   | `#a43c33` | `#e47d6d` | Destructive, invalid             |
+| `--accent`  | `#985108` | `#f29e5b` | Spice orange — links, focus, CTA |
+| `--success` | `#4e6c34` | `#98be84` | Positive feedback                |
+| `--warning` | `#805e0b` | `#e8c270` | Caution                          |
+| `--error`   | `#972f27` | `#e78070` | Destructive, invalid             |
 | `--info`    | `#316287` | `#80b1da` | Informational                    |
 
-All fg/bg pairs are WCAG AA at minimum. See `proposals/proposal-D.md` for full contrast ratios.
+Text, muted text and status colours reach WCAG AA (4.5:1) on `--bg`, `--bg-dim` and `--surface`; text and muted text also reach it on `--overlay`. Success and error stay apart for people with red-green colour blindness. `tools/test_contrast.py` checks this on the palette and on every generated theme.
 
 ### Typography
 
-| Token          | Value                                                                     |
-| -------------- | ------------------------------------------------------------------------- |
-| `--font-sans`  | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` |
-| `--font-serif` | `ui-serif, Georgia, Cambria, "Times New Roman", serif`                    |
-| `--font-mono`  | `ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`              |
-| `--step--1`    | `clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem)`                                 |
-| `--step-0`     | `clamp(1rem, 0.95rem + 0.25vw, 1.125rem)`                                 |
-| `--step-1`     | `clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)`                                 |
-| `--step-2`     | `clamp(1.56rem, 1.4rem + 0.8vw, 2rem)`                                    |
-| `--step-3`     | `clamp(1.95rem, 1.7rem + 1.25vw, 2.75rem)`                                |
-| `--measure`    | `65ch`                                                                    |
+| Token          | Value                                                                        |
+| -------------- | ---------------------------------------------------------------------------- |
+| `--font-sans`  | `Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`     |
+| `--font-serif` | `Georgia, "Iowan Old Style", "Palatino Linotype", serif`                     |
+| `--font-mono`  | `"Fira Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`    |
+| `--step--1`    | `0.8rem`                                                                     |
+| `--step-0`     | `1rem`                                                                       |
+| `--step-1`     | `1.25rem`                                                                    |
+| `--step-2`     | `1.563rem`                                                                   |
+| `--step-3`     | `1.953rem`                                                                   |
+| `--measure`    | `65ch`                                                                       |
 
-Minor-third scale (×1.25), fluid via `clamp()`.
+Major third (×1.25) from 16px. The fonts are named, not bundled: load them yourself or accept the fallbacks.
 
 ### Spacing
 
@@ -87,10 +90,33 @@ Minor-third scale (×1.25), fluid via `clamp()`.
 | ----------------- | -------------------- | ----------------------------------------------------- |
 | `--radius`        | `0.25rem`            | Applied uniformly                                     |
 | `--shadow`        | two-layer box-shadow | Via `color-mix(in oklch, var(--text) …)`              |
-| `--ring`          | focus ring           | `color-mix(in oklch, var(--accent) 35%, transparent)` |
+| `--ring`          | focus ring           | 2px `--bg` gap, then 2px solid `--accent`             |
 | `--duration-fast` | `0.15s`              | Hover, micro-interactions                             |
 | `--duration-base` | `0.25s`              | Theme switch, larger transitions                      |
 | `--easing`        | `ease`               |                                                       |
+
+---
+
+## Components
+
+`components/wana.css` holds six components, built only from the tokens above. Load it after `tokens/base.css`.
+
+| Component   | Markup                                        | States                             |
+| ----------- | --------------------------------------------- | ---------------------------------- |
+| Button      | `.wana-button`, `data-variant="secondary"`    | hover, focus, disabled             |
+| Link        | `.wana-link`                                  | hover, focus                       |
+| Choice Card | `label.wana-choice` around a real radio       | hover, focus, selected, disabled   |
+| Callout     | `.wana-callout`, `data-tone="info \| success \| warning \| error"` | —          |
+| Code Block  | `figure.wana-code`; `<ins>`/`<del>` for diffs | focus (keyboard scrolling)         |
+| Dialog      | `dialog.wana-dialog`, opened by `showModal()` | —                                  |
+
+Open these files directly in a browser; they need no server or network:
+
+- `examples/components.html` — every component and state
+- `examples/link-lama.html` — portfolio story: choose, see the result, repeat
+- `examples/kolab-review.html` — Kolab review: diff, accept or reject, resolve a conflict
+
+Add `?theme=light` or `?theme=dark` to pin a theme.
 
 ---
 
@@ -113,7 +139,17 @@ Without `data-theme`, OS preference is honored automatically via `@media (prefer
 
 ## Authoring colors
 
-OKLCH is the canonical format. Hex values are kept as comments for eyeballing only. To verify contrast for any new pair:
+OKLCH is the canonical format, and `wana-light.json` / `wana-dark.json` in the maintainer's private `fn` repo are the only place to edit it. Every copy in this repo is written by a script:
+
+```bash
+python3 ~/Repos/fn/wana/sync.py --strict  # audit, exports, logos
+python3 tools/sync_palette.py             # tokens, schemes, site, README
+python3 tools/gen.py                      # app themes
+```
+
+`tools/sync_palette.py --check` fails if any copy is stale. Palette changes are logged in `docs/palette-changes.md`.
+
+To verify contrast for any new pair:
 
 ```bash
 python3 tools/color.py contrast <fg> <bg>
@@ -125,7 +161,7 @@ To generate a new semantic color fitted to a contrast target:
 python3 tools/color.py fit <C> <H> <bg> <target> <light|dark>
 ```
 
-Every shipped fg/bg pair is WCAG AA or better. See `research/accessibility.md` and `research/color-theory.md` for methodology.
+See `research/accessibility.md` and `research/color-theory.md` for methodology.
 
 ---
 
@@ -137,31 +173,78 @@ This system uses `oklch()` and `color-mix()`. Modern evergreen browsers only (Ch
 
 ## App themes
 
-Terminal/editor themes are generated from the canonical base24 schemes in
-`schemes/` by `tools/gen.py`, into `themes/` (never hand-edited). Regenerate
-with `python3 tools/gen.py`; freshness is checked with `python3 tools/gen.py --check`.
+One palette, in the apps I use. Everything in `themes/` is generated by
+`tools/gen.py`; every port has Sietch Light and Dune Dark.
 
-### Install
+| Port | File | Install |
+| ---- | ---- | ------- |
+| **Terminal** | | |
+| Alacritty | `alacritty/wana-dark.toml` | `import` it in `alacritty.toml` |
+| Ghostty | `ghostty/wana-dark` | copy both to `~/.config/ghostty/themes/`, then `theme = light:wana-light,dark:wana-dark` |
+| kitty | `kitty/wana-dark.conf` | `include` it in `kitty.conf` |
+| Linux console | `tty/wana-dark.sh` | run it from a login shell |
+| tmux | `tmux/wana-dark.conf` | `source-file` it in `tmux.conf` |
+| **Command line** | | |
+| bat | `bat/wana-dark.tmTheme` | copy both to `$(bat --config-dir)/themes/`, run `bat cache --build`, then `--theme-light wana-light --theme-dark wana-dark` |
+| btop | `btop/wana-dark.theme` | copy to `~/.config/btop/themes/` |
+| delta | `delta/wana-dark.gitconfig` | `include` it, then `features = wana-dark` under `[delta]` |
+| eza | `eza/wana-dark.yml` | copy to `~/.config/eza/theme.yml` |
+| fish | `fish/wana-dark.theme` | copy to `~/.config/fish/themes/`, then `fish_config theme choose wana-dark` |
+| fzf | `fzf/wana-dark.opts` | add the line to `FZF_DEFAULT_OPTS` |
+| lazygit | `lazygit/wana-dark.yml` | merge into `config.yml` |
+| Starship | `starship/wana-dark.toml` | paste into `starship.toml`, then `palette = "wana"` |
+| yazi | `yazi/wana-dark.yazi/` | see `themes/yazi/README.md` |
+| **Editors and agents** | | |
+| Neovim | `nvim/` | see `themes/nvim/README.md` |
+| Vim | `vim/wana.vim` | copy to `~/.vim/colors/`, then `colorscheme wana` |
+| Claude Code | `claude-code/wana-dark.json` | copy to `~/.claude/themes/` |
+| Herdr | `herdr/wana-dark.toml` | merge into `config.toml` |
+| OpenCode | `opencode/wana.json` | copy to `~/.config/opencode/themes/` |
+| Pi | `pi/wana-dark.json` | copy to the Pi themes folder |
+| Rex Rune | `rex-rune/wana-dark.json` | copy to the Rune themes folder |
+| **Desktop** | | |
+| Anki | `anki/wana_theme/` | copy to Anki's `addons21/` |
+| Discord (Vencord) | `vencord/wana-dark.theme.css` | copy both to the Vencord themes folder and enable both |
+| GTK 3 and 4 | `gtk/wana-dark.css` | copy to `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` |
+| Kvantum (Qt) | `kvantum/wana-dark/` | copy to `~/.config/Kvantum/` |
+| Noctalia | `noctalia/Wana.json` | copy to `~/.config/noctalia/palettes/` |
+| Obsidian | `obsidian/wana.css` | copy to `.obsidian/snippets/` and enable the snippet |
+| pywal | `pywal/wana-dark.json` | `wal --theme` with the file |
+| Slack | `slack/wana.txt` | paste a string into Preferences → Themes |
+| Umbriel | `umbriel/wana-dark.toml` | merge into `config.toml` |
+| zathura | `zathura/wana-dark` | `include` it in `zathurarc` |
+| Zotero | `zotero/` | copy to `chrome/` in the profile |
+| **Design tools** | | |
+| Figma | `figma/wana.figma.json` | Tokens Studio → Tools → Import → Single JSON file |
+| Penpot | `penpot/wana-tokens.json` | import as tokens |
+| Any DTCG tool | `dtcg/wana.tokens.json` | import it |
 
-**Default variants:** dark for terminals and editors (every generated terminal
-palette is the dark scheme), light for the web — `tokens/base.css` defines the
-light palette in `:root` and dark behind `prefers-color-scheme`.
+Where the file is named `wana-dark`, a `wana-light` sits beside it. The others
+hold both modes.
 
-| Target       | Artifact                       | Install                                                                                       |
-| ------------ | ------------------------------ | --------------------------------------------------------------------------------------------- |
-| **nvim**     | `themes/nvim/`                 | `vim.o.background = "dark"` then `vim.cmd.colorscheme("wana")` — see `themes/nvim/README.md`  |
-| **yazi**     | `themes/yazi/wana-dark.yazi/`  | `ya pkg add atalariq/wana.yazi:wana-dark`, then `[flavor] dark = "wana-dark"` in `theme.toml` |
-| **kitty**    | `themes/kitty/wana-dark.conf`  | `include /path/to/wana-dark.conf` in `kitty.conf`                                             |
-| **starship** | `themes/starship/wana.toml`    | paste into `~/.config/starship.toml`, then set `palette = "wana"` (dark only)                 |
-| **bat**      | `themes/bat/wana-dark.tmTheme` | copy into `$(bat --config-dir)/themes/`, then `bat cache --build`                             |
-| **noctalia** | `themes/noctalia/Wana.json`    | load the `dark` (or `light`) object from the file as your Noctalia palette                    |
-| **Figma**    | `themes/figma/wana.figma.json` | Tokens Studio → Tools → Import → Single JSON file                                             |
-| **DTCG**     | `themes/dtcg/wana.tokens.json` | import into Penpot or any DTCG tool (Style Dictionary and friends)                            |
+To add a port, put its config in `tools/ports/<app>/` with `@bg@`, `@accent@`
+and so on in place of colours, and `@variant@` in the file name if the app needs
+one file per mode. `tools/ports.py` lists every form.
 
-Targets whose artifact ends in `-dark` also ship a `-light` sibling — swap the
-suffix to switch. `themes/starship/wana.toml` is dark-only. `themes/nvim/`,
-`themes/noctalia/Wana.json`, `themes/figma/wana.figma.json` and
-`themes/dtcg/wana.tokens.json` carry both variants in one artifact.
+The Kvantum artwork is recoloured from Base16Kvantum by Bluskript, which is based
+on [Catppuccin for Kvantum](https://github.com/catppuccin/kvantum).
+
+### Websites
+
+`themes/stylebot/<domain>.css` styles a site with
+[Stylebot](https://stylebot.dev). Each file holds both modes and follows the
+site's own light or dark setting, or the system's where the site has none.
+
+| Checked in a browser, both modes | Compiled, not yet seen on the live site |
+| --- | --- |
+| arXiv, crates.io, docs.rs, GitHub, Hacker News, MDN, NixOS Search, NixOS Wiki, PyPI, Wikipedia | ArchWiki, Brave Search, ChatGPT, Claude, Codeberg, Discord, Freedium, GitLab, Google, Reddit (new and old), Slack, WhatsApp, YouTube |
+
+"Checked" means every visible text on one or two public pages reached 4.5:1
+(3:1 for large text). Sites change; the test does not notice.
+
+To add a site, write `tools/stylebot/<name>.css`. The header names the domains
+and the selectors for each mode, and `@vars` maps Wana colours to the site's own
+variables. `tools/stylebot.py` documents the format.
 
 ### Standalone repos
 

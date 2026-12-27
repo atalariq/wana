@@ -1,0 +1,79 @@
+/* @site en.wikipedia.org id.wikipedia.org wiki.nixos.org
+ * name: Wikipedia and other MediaWiki sites (Vector 2022)
+ * light: html
+ * dark: html.skin-theme-clientpref-night
+ * auto: html.skin-theme-clientpref-os
+ */
+@vars {
+  bg: --background-color-base --color-inverted --border-color-inverted;
+  bg-dim: --background-color-neutral --background-color-interactive-subtle --background-color-disabled-subtle;
+  surface: --background-color-neutral-subtle --background-color-interactive --background-color-notice-subtle --background-color-disabled;
+  overlay: --background-color-interactive--{hover,active} --background-color-interactive-subtle--{hover,active};
+  text: --color-base --color-base-fixed --color-neutral --color-notice --background-color-inverted --border-color-emphasized --color-base--hover;
+  text-strong: --color-emphasized;
+  muted: --color-subtle --color-base--subtle --color-placeholder --color-disabled --color-disabled-emphasized --color-icon-notice;
+  accent: --color-progressive --color-link --color-link--{focus,active} --color-icon-progressive --background-color-progressive --border-color-progressive --accent-color-base --border-color-progressive--focus --box-shadow-color-progressive--focus --outline-color-progressive--focus --background-color-input-binary--checked --border-color-input-binary--checked;
+  accent-hover: --color-progressive--{hover,active} --color-link--hover --background-color-progressive--{hover,active};
+  accent/14: --background-color-progressive-subtle --background-color-progressive-subtle--{hover,active};
+  accent/20: --background-color-target-text;
+  purple: --color-visited --color-link--visited --color-visited--{hover,active} --color-link--visited--{hover,active};
+  error: --color-destructive --color-error --color-link-red --color-link-red--{visited,hover,active} --color-destructive--{hover,active,visited} --color-icon-error --background-color-destructive --background-color-error --border-color-{error,destructive};
+  success: --color-success --color-icon-success --border-color-success;
+  warning: --color-warning --color-icon-warning --border-color-warning;
+  error/8: --background-color-error-subtle --background-color-destructive-subtle;
+  success/8: --background-color-success-subtle;
+  warning/8: --background-color-warning-subtle;
+  success/20: --background-color-content-added;
+  error/20: --background-color-content-removed;
+  text: --color-content-{added,removed};
+  border: --border-color-{base,subtle,muted,divider,disabled};
+  faint: --border-color-{interactive,input-binary,notice} --border-color-input--hover;
+}
+
+body,
+.mw-page-container {
+  background-color: var(--wana-bg) !important;
+  color: var(--wana-text);
+}
+
+.mw-body-content {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+/* Tables and notices carry their own light colours inline. */
+.mw-parser-output table.wikitable,
+.mw-parser-output .infobox,
+.mw-parser-output .sidebar,
+.mw-parser-output .navbox,
+.mw-parser-output .ambox,
+.mw-parser-output .mw-message-box {
+  background-color: var(--wana-bg-dim) !important;
+  color: var(--wana-text) !important;
+  border-color: var(--wana-border) !important;
+}
+
+.mw-parser-output table.wikitable > * > tr > th,
+.mw-parser-output :is(.infobox, .sidebar, .navbox) th {
+  background-color: var(--wana-surface) !important;
+  color: var(--wana-text) !important;
+  border-color: var(--wana-border) !important;
+}
+
+code,
+pre,
+.mw-code {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  background-color: var(--wana-bg-dim) !important;
+  color: var(--wana-text) !important;
+  border-color: var(--wana-border) !important;
+}
+
+.mw-highlight :is(.c, .c1, .cm, .ch, .cp, .cs, .go, .lineno, .linenos) { color: var(--wana-muted) !important; }
+.mw-highlight :is(.k, .kd, .kn, .kr, .kc, .ow, .nt) { color: var(--wana-accent) !important; }
+.mw-highlight :is(.s, .s1, .s2, .sb, .sd, .se, .si, .l) { color: var(--wana-green) !important; }
+.mw-highlight :is(.m, .mi, .mf, .mh, .no) { color: var(--wana-magenta) !important; }
+.mw-highlight :is(.nf, .nb, .fm) { color: var(--wana-yellow) !important; }
+.mw-highlight :is(.na, .nv, .vi) { color: var(--wana-blue) !important; }
+.mw-highlight :is(.nc, .kt, .nn) { color: var(--wana-cyan) !important; }
+.mw-highlight :is(.o, .p, .w, .n, .gp) { color: var(--wana-text) !important; }

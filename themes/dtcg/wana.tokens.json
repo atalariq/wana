@@ -7,6 +7,10 @@
         "$type": "color",
         "$value": "#f4f0e7"
       },
+      "bg-dim": {
+        "$type": "color",
+        "$value": "#ece7de"
+      },
       "surface": {
         "$type": "color",
         "$value": "#e6e1d7"
@@ -14,6 +18,14 @@
       "overlay": {
         "$type": "color",
         "$value": "#dcd7cd"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#ccc6bd"
+      },
+      "faint": {
+        "$type": "color",
+        "$value": "#847f78"
       },
       "muted": {
         "$type": "color",
@@ -25,19 +37,19 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "#9b540e"
+        "$value": "#985108"
       },
       "success": {
         "$type": "color",
-        "$value": "#506e35"
+        "$value": "#4e6c34"
       },
       "warning": {
         "$type": "color",
-        "$value": "#856313"
+        "$value": "#805e0b"
       },
       "error": {
         "$type": "color",
-        "$value": "#a43c33"
+        "$value": "#972f27"
       },
       "info": {
         "$type": "color",
@@ -49,6 +61,10 @@
         "$type": "color",
         "$value": "#232c2f"
       },
+      "bg-dim": {
+        "$type": "color",
+        "$value": "#1c2326"
+      },
       "surface": {
         "$type": "color",
         "$value": "#2c363a"
@@ -57,9 +73,17 @@
         "$type": "color",
         "$value": "#354144"
       },
+      "border": {
+        "$type": "color",
+        "$value": "#465256"
+      },
+      "faint": {
+        "$type": "color",
+        "$value": "#798a8a"
+      },
       "muted": {
         "$type": "color",
-        "$value": "#9aacaa"
+        "$value": "#9caeac"
       },
       "text": {
         "$type": "color",
@@ -79,7 +103,7 @@
       },
       "error": {
         "$type": "color",
-        "$value": "#e47d6d"
+        "$value": "#e78070"
       },
       "info": {
         "$type": "color",

@@ -4,24 +4,24 @@
       "sans": {
         "$type": "fontFamily",
         "$description": "",
-        "$value": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+        "$value": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
       },
       "serif": {
         "$type": "fontFamily",
         "$description": "",
-        "$value": "ui-serif, Georgia, Cambria, \"Times New Roman\", serif"
+        "$value": "Georgia, \"Iowan Old Style\", \"Palatino Linotype\", serif"
       },
       "mono": {
         "$type": "fontFamily",
         "$description": "",
-        "$value": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
+        "$value": "\"Fira Code\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
       }
     },
     "fontSize": {
       "step--1": {
         "$type": "fontSize",
         "$description": "",
-        "$value": "0.83rem"
+        "$value": "0.8rem"
       },
       "step-0": {
         "$type": "fontSize",
@@ -36,12 +36,12 @@
       "step-2": {
         "$type": "fontSize",
         "$description": "",
-        "$value": "1.56rem"
+        "$value": "1.563rem"
       },
       "step-3": {
         "$type": "fontSize",
         "$description": "",
-        "$value": "1.95rem"
+        "$value": "1.953rem"
       }
     },
     "measure": {
@@ -121,11 +121,18 @@
         "$description": "",
         "$value": [
           {
-            "color": "#9b540e59",
+            "color": "#f4f0e7",
             "offsetX": "0px",
             "offsetY": "0px",
             "blur": "0px",
-            "spread": "3px"
+            "spread": "2px"
+          },
+          {
+            "color": "#985108",
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "0px",
+            "spread": "4px"
           }
         ]
       }
@@ -160,6 +167,11 @@
         "$type": "color",
         "$description": ""
       },
+      "bg-dim": {
+        "$value": "#ece7de",
+        "$type": "color",
+        "$description": ""
+      },
       "surface": {
         "$value": "#e6e1d7",
         "$type": "color",
@@ -167,6 +179,16 @@
       },
       "overlay": {
         "$value": "#dcd7cd",
+        "$type": "color",
+        "$description": ""
+      },
+      "border": {
+        "$value": "#ccc6bd",
+        "$type": "color",
+        "$description": ""
+      },
+      "faint": {
+        "$value": "#847f78",
         "$type": "color",
         "$description": ""
       },
@@ -181,22 +203,22 @@
         "$description": ""
       },
       "accent": {
-        "$value": "#9b540e",
+        "$value": "#985108",
         "$type": "color",
         "$description": ""
       },
       "success": {
-        "$value": "#506e35",
+        "$value": "#4e6c34",
         "$type": "color",
         "$description": ""
       },
       "warning": {
-        "$value": "#856313",
+        "$value": "#805e0b",
         "$type": "color",
         "$description": ""
       },
       "error": {
-        "$value": "#a43c33",
+        "$value": "#972f27",
         "$type": "color",
         "$description": ""
       },
@@ -214,6 +236,11 @@
         "$type": "color",
         "$description": ""
       },
+      "bg-dim": {
+        "$value": "#1c2326",
+        "$type": "color",
+        "$description": ""
+      },
       "surface": {
         "$value": "#2c363a",
         "$type": "color",
@@ -224,8 +251,18 @@
         "$type": "color",
         "$description": ""
       },
+      "border": {
+        "$value": "#465256",
+        "$type": "color",
+        "$description": ""
+      },
+      "faint": {
+        "$value": "#798a8a",
+        "$type": "color",
+        "$description": ""
+      },
       "muted": {
-        "$value": "#9aacaa",
+        "$value": "#9caeac",
         "$type": "color",
         "$description": ""
       },
@@ -250,7 +287,7 @@
         "$description": ""
       },
       "error": {
-        "$value": "#e47d6d",
+        "$value": "#e78070",
         "$type": "color",
         "$description": ""
       },

@@ -1,0 +1,36 @@
+/* @site app.slack.com
+ * name: Slack
+ * light: body:not(.sk-client-theme--dark)
+ * dark: body.sk-client-theme--dark
+ * scope: body, .p-client_container
+ */
+@vars {
+  bg-rgb: --sk_primary_background;
+  text-rgb: --sk_primary_foreground --sk_foreground_high;
+  text-strong-rgb: --sk_foreground_max;
+  muted-rgb: --sk_foreground_mid;
+  border-rgb: --sk_foreground_{low,min};
+  accent-rgb: --sk_highlight --sk_highlight_{hover,accent};
+}
+
+:is(.p-workspace__primary_view_contents, .p-view_contents--primary) {
+  background-color: var(--wana-bg) !important;
+  color: var(--wana-text) !important;
+}
+
+:is(.p-workspace__sidebar, .p-tab_rail, .p-top_nav) {
+  background-color: var(--wana-bg-dim) !important;
+  border-color: var(--wana-border) !important;
+}
+
+:is(.c-texty_input_unstyled__container, .p-message_pane_input) {
+  background-color: var(--wana-surface) !important;
+  border-color: var(--wana-faint) !important;
+}
+
+:is(code, pre, .c-mrkdwn__pre, .c-mrkdwn__code) {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+  background-color: var(--wana-bg-dim) !important;
+  border-color: var(--wana-border) !important;
+  color: var(--wana-text) !important;
+}

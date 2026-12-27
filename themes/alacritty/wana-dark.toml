@@ -7,7 +7,7 @@ foreground = "#e5d4b5"
 
 [colors.cursor]
 text = "#232c2f"
-cursor = "#98be84"
+cursor = "#f29e5b"
 
 [colors.selection]
 text = "#e5d4b5"
@@ -15,7 +15,7 @@ background = "#354144"
 
 [colors.normal]
 black   = "#2c363a"
-red     = "#e47d6d"
+red     = "#e78070"
 green   = "#98be84"
 yellow  = "#e8c270"
 blue    = "#80b1da"
@@ -24,8 +24,8 @@ cyan    = "#75c0c0"
 white   = "#e5d4b5"
 
 [colors.bright]
-black   = "#9aacaa"
-red     = "#ff9280"
+black   = "#9caeac"
+red     = "#ff9583"
 green   = "#aed998"
 yellow  = "#ffdb7f"
 blue    = "#94cbf9"

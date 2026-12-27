@@ -1,0 +1,23 @@
+/* @site claude.ai
+ * name: Claude
+ * light: [data-mode="light"]
+ * dark: [data-mode="dark"]
+ */
+@vars {
+  surface-hsl: --bg-000;
+  bg-hsl: --bg-100 --oncolor-100;
+  bg-dim-hsl: --bg-200;
+  overlay-hsl: --bg-300;
+  border-hsl: --bg-{400,500} --border-{100,200,300,400};
+  text-strong-hsl: --text-000;
+  text-hsl: --text-{100,200};
+  muted-hsl: --text-{300,400,500};
+  accent-hsl: --accent-main-{000,100,200} --accent-brand;
+  info-hsl: --accent-secondary-{000,100,200};
+  error-hsl: --danger-{000,100,200};
+}
+
+code,
+pre {
+  font-family: "Fira Code", ui-monospace, monospace !important;
+}

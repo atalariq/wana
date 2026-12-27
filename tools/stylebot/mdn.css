@@ -1,0 +1,29 @@
+/* @site developer.mozilla.org
+ * name: MDN
+ * light: html[data-theme="light"]
+ * dark: html[data-theme="dark"]
+ * auto: html[data-theme="light dark"]
+ */
+@vars {
+  bg: --color-background-page;
+  bg-dim: --color-background-primary;
+  surface: --color-background-secondary;
+  text: --color-text-primary;
+  muted: --color-text-secondary --color-border-secondary;
+  accent: --color-link-normal --color-area-link --color-border-active --color-area-highlight-border;
+  purple: --color-link-visited --color-text-purple;
+  border: --color-border-primary;
+  faint: --color-scrollbar-thumb;
+  accent/12: --color-area-background;
+  blue: --color-text-blue;
+  green: --color-text-green;
+  red: --color-text-red;
+  orange: --color-text-orange;
+  yellow: --color-text-yellow;
+  info-tint: --color-background-blue;
+  success-tint: --color-background-green;
+  error-tint: --color-background-red;
+  orange-tint: --color-background-orange;
+  warning-tint: --color-background-yellow;
+  purple-tint: --color-background-purple;
+}
