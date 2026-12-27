@@ -26,24 +26,28 @@ palette:
   base00: "232c2f"  # bg
   base01: "2c363a"  # surface
   base02: "354144"  # overlay / selection
-  base03: "9aacaa"  # muted / comments
+  base03: "9caeac"  # muted / comments
   base04: "798a8a"  # faint / dark fg (status bars)
   base05: "e5d4b5"  # text
   base06: "e5d4b5"  # light fg
   base07: "ffeecf"  # lightest / bright white
-  base08: "e47d6d"  # red     = error
+  base08: "e78070"  # red     = error
   base09: "f29e5b"  # orange  = accent (spice)
   base0A: "e8c270"  # yellow  = warning
   base0B: "98be84"  # green   = success
   base0C: "75c0c0"  # cyan
   base0D: "80b1da"  # blue    = info
   base0E: "d08dac"  # magenta
-  base0F: "b48769"  # brown
+  base0F: "c19375"  # brown
   base10: "1c2326"  # bgDim / darker bg
   base11: "161c1f"  # darkest bg
-  base12: "ff9280"  # br-red
+  base12: "ff9583"  # br-red
   base13: "ffdb7f"  # br-yellow
   base14: "aed998"  # br-green
   base15: "87dbdb"  # br-cyan
   base16: "94cbf9"  # br-blue
   base17: "efa3c6"  # br-magenta
+# Not part of base24: base0E is owned by magenta and border has no slot.
+extras:
+  border: "465256"
+  purple: "b497cb"

@@ -7,6 +7,9 @@ import json, os, re, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scheme import load
 
+import sync_palette
+from color import contrast, oklch_to_rgb, parse_oklch, rgb_to_hex
+
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SHARED = {  # web role -> base24 slot
     "bg": "base00",
@@ -65,6 +68,58 @@ class TestDrift(unittest.TestCase):
             "D-dark",
             r'prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]+)\}',
         )
+
+
+def css_block(variant):
+    """The explicit [data-theme=...] block: role -> rendered hex."""
+    with open(os.path.join(ROOT, "tokens", "base.css")) as f:
+        css = f.read()
+    block = re.search(rf'\n\[data-theme="{variant}"\] \{{([^}}]+)\}}', css).group(1)
+    return {
+        role: rgb_to_hex(oklch_to_rgb(*parse_oklch(value)))
+        for role, value in re.findall(r"--([\w-]+): (oklch\([^)]*\))", block)
+    }
+
+
+class TestRenderedColor(unittest.TestCase):
+    """What the browser paints, not what the hex comment claims."""
+
+    def test_oklch_renders_to_the_ratified_hex(self):
+        with open(os.path.join(ROOT, "tools", "proposals.json")) as f:
+            proposals = json.load(f)
+        for variant in ("light", "dark"):
+            expected = {
+                k: v for k, v in proposals[f"D-{variant}"].items() if k != "_bgs"
+            }
+            self.assertEqual(css_block(variant), expected, variant)
+
+    def test_hex_comments_match_the_declaration_beside_them(self):
+        with open(os.path.join(ROOT, "tokens", "base.css")) as f:
+            pairs = re.findall(r"(oklch\([^)]*\)); /\* (#[0-9a-f]{6})", f.read())
+        self.assertEqual(len(pairs), 26)
+        for value, hexv in pairs:
+            self.assertEqual(rgb_to_hex(oklch_to_rgb(*parse_oklch(value))), hexv)
+
+    def test_text_and_status_are_aa_on_every_page_ground(self):
+        gaps = set()
+        for variant in ("light", "dark"):
+            colors = css_block(variant)
+            for role in (
+                "text", "muted", "accent", "success", "warning", "error", "info",
+            ):
+                for ground in ("bg", "bg-dim", "surface"):
+                    if contrast(colors[role], colors[ground]) < 4.5:
+                        gaps.add((variant, role, ground))
+        self.assertEqual(gaps, set())
+
+
+class TestCanon(unittest.TestCase):
+    @unittest.skipUnless(
+        os.path.isdir(sync_palette.palette_dir()), "canonical palette not on this machine"
+    )
+    def test_every_copy_matches_the_canon(self):
+        stale = [rel for rel, (old, new) in sync_palette.build().items() if old != new]
+        self.assertEqual(stale, [], "run tools/sync_palette.py")
 
 
 if __name__ == "__main__":

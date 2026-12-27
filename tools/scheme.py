@@ -7,9 +7,7 @@ mapping (tinted-theming) turns those into 16 ANSI colours.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
-import yaml
+from dataclasses import dataclass, field
 
 SLOTS = [f"base{n:02X}" for n in range(24)]  # base00..base17 (hex-cased)
 
@@ -42,6 +40,8 @@ class Scheme:
     name: str
     variant: str  # "light" | "dark"
     palette: dict[str, str]  # slot -> 6-digit hex WITHOUT leading '#'
+    # Wana colours base24 has no slot for: name -> '#rrggbb'
+    extras: dict[str, str] = field(default_factory=dict)
 
     def hex(self, slot: str) -> str:
         return "#" + self.palette[slot].lstrip("#").lower()
@@ -63,10 +63,13 @@ class Scheme:
 
 
 def load(path: str) -> Scheme:
+    import yaml  # here, so tools without PyYAML can still use the slot map
+
     with open(path) as f:
         data = yaml.safe_load(f)
     return Scheme(
         name=data["name"],
         variant=data.get("variant", "dark"),
         palette={k: v for k, v in data["palette"].items()},
+        extras={k: "#" + v for k, v in data.get("extras", {}).items()},
     ).validate()
