@@ -31,7 +31,9 @@ VARIANTS = ("light", "dark")
 HUES = ("red", "orange", "yellow", "green", "cyan", "blue", "purple", "magenta", "brown")
 HEX = r"#[0-9a-f]{6}"
 ROLES = {v: ports.roles(gen._scheme(v)) for v in VARIANTS}
-FILES = gen.build()
+# Hex pairs only: `*-ansi` files are covered by test_terminal_colours_are_aa,
+# and wana.css repeats the two GTK files.
+FILES = {r: t for r, t in gen.build().items() if "-ansi" not in r and r != "themes/gtk/wana.css"}
 
 # Dichromat simulation on linear RGB: Machado et al. 2009, severity 1.0.
 CVD = {
@@ -84,7 +86,12 @@ class TestPalette(unittest.TestCase):
         self.check(("faint",), ("bg", "bg-dim", "surface"), 3)
 
     def test_terminal_colours_are_aa(self):
-        self.check([f"ansi{i}" for i in range(1, 16)], ("bg",), 4.5)
+        """This also covers the `*-ansi` themes, which hold no hex to extract.
+
+        They only pair a terminal colour with the terminal background or with
+        slot 0 (surface), in either direction.
+        """
+        self.check([f"ansi{i}" for i in range(1, 16)], ("bg", "ansi0"), 4.5)
 
     def test_success_and_error_survive_colour_blindness(self):
         for v in VARIANTS:

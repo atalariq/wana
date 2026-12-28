@@ -6,13 +6,16 @@ dark + light variants, generated from the canonical
 
 ![wana.yazi — dark](preview.png)
 
-This repo ships **two** flavors — `wana-dark` and `wana-light` (not `wana`).
+This repo ships **three** flavors — `wana-dark`, `wana-light` and `wana-ansi`
+(not `wana`). `wana-ansi` uses the terminal's own 16 colours, so it follows a
+light/dark switch without a restart.
 
 ## Install
 
 ```sh
 ya pkg add atalariq/wana.yazi:wana-dark
 ya pkg add atalariq/wana.yazi:wana-light
+ya pkg add atalariq/wana.yazi:wana-ansi
 ```
 
 Then in `~/.config/yazi/theme.toml`:
@@ -21,6 +24,14 @@ Then in `~/.config/yazi/theme.toml`:
 [flavor]
 dark  = "wana-dark"
 light = "wana-light"
+```
+
+Or, to use the terminal's colours in both modes:
+
+```toml
+[flavor]
+dark  = "wana-ansi"
+light = "wana-ansi"
 ```
 
 Restart yazi to apply (theme.toml is read at startup).

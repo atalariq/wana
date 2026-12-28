@@ -82,7 +82,7 @@ on      = { fg = "@cyan@" }
 run     = { fg = "@magenta@" }
 desc    = { fg = "@muted@" }
 hovered = { fg = "@bg@", bg = "@accent@", bold = true }
-footer  = { fg = "@bg@", bg = "@text@" }
+footer  = { fg = "@bg@", bg = "@muted@" }
 
 [notify]
 title_info  = { fg = "@blue@" }

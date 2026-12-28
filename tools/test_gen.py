@@ -64,8 +64,8 @@ class TestGen(unittest.TestCase):
     def test_yazi_emits_two_flavors(self):
         files = gen.build()
         yazi = [k for k in files if k.startswith("themes/yazi/")]
-        # 2 variants x (flavor.toml + tmtheme.xml)
-        self.assertEqual(len(yazi), 4, yazi)
+        # 2 variants x (flavor.toml + tmtheme.xml), plus the ansi flavor.toml
+        self.assertEqual(len(yazi), 5, yazi)
 
     def test_every_port_covers_both_variants(self):
         files = gen.build()
@@ -129,6 +129,43 @@ class TestGen(unittest.TestCase):
             "@media (min-width: 1px) { a@b.c }": "@media (min-width: 1px) { a@b.c }",
         }.items():
             self.assertEqual(ports.render(src, schemes, "dark"), want)
+
+    def test_ansi_variant_uses_no_wana_hex(self):
+        files = gen.build()
+        hexes = {
+            c[1:].lower()
+            for v in ("light", "dark")
+            for c in ports.roles(gen._scheme(v)).values()
+        }
+        for template in ports.ANSI_PORTS:
+            rel = "themes/" + template.replace("@variant@", "ansi")
+            with self.subTest(file=rel):
+                text = files[rel].lower()
+                self.assertEqual([h for h in hexes if h in text], [])
+
+    def test_ansi_colour_names(self):
+        files = gen.build()
+        eza = files["themes/eza/wana-ansi.yml"]
+        self.assertIn('directory: { foreground: "Blue"', eza)
+        fish = files["themes/fish/wana-ansi.theme"]
+        self.assertIn("fish_color_command bryellow\n", fish)
+        fzf = files["themes/fzf/wana-ansi.opts"]
+        self.assertTrue(fzf.startswith("--color=16,fg:-1,bg:-1,"), fzf)
+        bat = files["themes/bat/wana-ansi.tmTheme"]
+        self.assertRegex(bat, r"<key>background</key>\s*<string>#00000001</string>")
+
+    def test_ansi_unknown_role_or_form_is_an_error(self):
+        args = ports.ANSI_PORTS["eza/wana-@variant@.yml"]
+        for bad in ("@acent@", "@accent/20@", "@bg+error/18@", "@light.accent@"):
+            with self.subTest(src=bad), self.assertRaises(ValueError):
+                ports.render_ansi(bad, *args)
+
+    def test_gtk_css_holds_both_modes(self):
+        css = gen.build()["themes/gtk/wana.css"]
+        light, dark = css.split("@media (prefers-color-scheme: dark) {")
+        for part, v in ((light, "light"), (dark, "dark")):
+            bg = gen._scheme(v).hex("base00")
+            self.assertIn(f"@define-color window_bg_color {bg};", part)
 
     def test_penpot_is_valid_dtcg(self):
         import json

@@ -82,7 +82,7 @@ on      = { fg = "#266e6e" }
 run     = { fg = "#874465" }
 desc    = { fg = "#625d56" }
 hovered = { fg = "#f4f0e7", bg = "#985108", bold = true }
-footer  = { fg = "#f4f0e7", bg = "#1f1915" }
+footer  = { fg = "#f4f0e7", bg = "#625d56" }
 
 [notify]
 title_info  = { fg = "#316287" }

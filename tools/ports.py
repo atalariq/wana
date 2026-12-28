@@ -5,6 +5,11 @@ Dropping a file in tools/ports/ is all it takes to add an app: no Python, no
 registration. A file whose name contains `@variant@` is rendered twice, once per
 variant; any other file is rendered once and names its variant explicitly.
 
+The templates listed in ANSI_PORTS get a third variant, `ansi`, that names the
+terminal's own colours instead of hex, so it follows the terminal's light and
+dark mode. There only `@role@` works (`:bare` is ignored), `@variant@` is the
+word from ANSI_PORTS, `@Variant@` is ANSI and `@label@` is terminal colours.
+
     @accent@            #f29e5b                 role or hue
     @accent:bare@       f29e5b                  no leading '#'
     @accent:0x@         0xf29e5b
@@ -68,6 +73,54 @@ ROLE_SLOTS = {
 # Wana colours that base24 has no slot for; see `extras` in schemes/*.yaml.
 EXTRAS = ("border", "purple")
 
+# Role -> terminal colour number; None is the terminal's default colour.
+ANSI_SLOTS = {
+    "text": None, "text-strong": 15, "muted": 8, "faint": 8, "border": 8,
+    "surface": 0, "overlay": 0, "bg-dim": 0, "bg-darker": 0,
+    "accent": 11, "orange": 11, "purple": 13, "brown": 3,
+    "red": 1, "green": 2, "yellow": 3, "blue": 4, "magenta": 5, "cyan": 6,
+    "error": 1, "success": 2, "warning": 3, "info": 4,
+    "br-red": 9, "br-green": 10, "br-yellow": 11, "br-blue": 12,
+    "br-magenta": 13, "br-cyan": 14,
+}
+
+# template -> (colour names: default, then 0-15; slot for @bg@; word for @variant@)
+ANSI_PORTS = {
+    "bat/wana-@variant@.tmTheme": (
+        ["#00000001", *(f"#{i:02x}000000" for i in range(16))], None, "ansi",
+    ),
+    "eza/wana-@variant@.yml": (
+        "Default Black Red Green Yellow Blue Magenta Cyan White DarkGray LightRed "
+        "LightGreen LightYellow LightBlue LightMagenta LightCyan LightGray".split(),
+        0, "ansi",
+    ),
+    "fish/wana-@variant@.theme": (
+        "normal black red green yellow blue magenta cyan white brblack brred "
+        "brgreen bryellow brblue brmagenta brcyan brwhite".split(),
+        None, "ansi",
+    ),
+    "fzf/wana-@variant@.opts": (
+        [str(i) for i in range(-1, 16)], None, "16",
+    ),
+    # lazygit has no names for the bright colours.
+    "lazygit/wana-@variant@.yml": (
+        "default black red green yellow blue magenta cyan white default red "
+        "green yellow blue magenta cyan white".split(),
+        0, "ansi",
+    ),
+    "starship/wana-@variant@.toml": (
+        "white black red green yellow blue purple cyan white bright-black "
+        "bright-red bright-green bright-yellow bright-blue bright-purple "
+        "bright-cyan bright-white".split(),
+        0, "ansi",
+    ),
+    "yazi/wana-@variant@.yazi/flavor.toml": (
+        "reset black red green yellow blue magenta cyan gray darkgray lightred "
+        "lightgreen lightyellow lightblue lightmagenta lightcyan white".split(),
+        0, "ansi",
+    ),
+}
+
 TOKEN = re.compile(
     r"@(?:(light|dark|other)\.)?([a-z][a-z0-9-]*)"
     r"(?:\+([a-z][a-z0-9-]*))?(?:/(\d+))?(?::(bare|0x|rgb))?@"
@@ -129,6 +182,22 @@ def render(text: str, schemes: dict[str, Scheme], variant: str | None) -> str:
     return out
 
 
+def render_ansi(text: str, names: list[str], bg: int | None, word: str) -> str:
+    slots = ANSI_SLOTS | {"bg": bg}
+
+    def sub(m: re.Match) -> str:
+        side, name, over, pct, fmt = m.groups()
+        if side or over or pct or fmt not in (None, "bare"):
+            raise ValueError(f"{m[0]}: not available in terminal colours")
+        if name not in slots:
+            raise ValueError(f"{m[0]}: unknown role {name!r}")
+        slot = slots[name]
+        return names[0 if slot is None else slot + 1]
+
+    text = text.replace("@variant@", word).replace("@Variant@", "ANSI")
+    return TOKEN.sub(sub, text.replace("@label@", "terminal colours"))
+
+
 def build(schemes: dict[str, Scheme], root: str = PORTS) -> dict[str, str]:
     """Return {"themes/<app>/<file>": content}."""
     files = {}
@@ -143,6 +212,12 @@ def build(schemes: dict[str, Scheme], root: str = PORTS) -> dict[str, str]:
                 target = rel.replace("@variant@", variant or "")
                 try:
                     files[f"themes/{target}"] = render(text, schemes, variant)
+                except ValueError as err:
+                    raise ValueError(f"tools/ports/{rel}: {err}") from err
+            if rel in ANSI_PORTS:
+                target = rel.replace("@variant@", "ansi")
+                try:
+                    files[f"themes/{target}"] = render_ansi(text, *ANSI_PORTS[rel])
                 except ValueError as err:
                     raise ValueError(f"tools/ports/{rel}: {err}") from err
     return files
