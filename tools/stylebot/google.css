@@ -2,6 +2,19 @@
  * name: Google Search
  * auto: :root
  */
+
+/* Google's own colour variables, grouped by what its rules use them for. They
+   reach AI Mode, menus and dialogs, where class names change too often. */
+@vars {
+  bg: --xhUGwc --V9ysqf --todMNc --d5F9Lb --EpFNW --EoKObe --ZXiaGf;
+  surface: --XKMDxc --MV2sG --YaIeMb --aYn2S --DEeStf --cIehld --lhs-rail-background;
+  overlay: --BRLwE --Zia6nf --Ijc2tf --KIZPne --ZEpPmd --Lm570b;
+  border: --gS5jXb --Yi4Nb --mXZkqc --Aqn7xd --kloG3 --vZe0jb;
+  text: --YLNNHc --bbQxAb --jINu6c --bcxd3b --VeLyLc --y01ou --xPpiM --LMFHUd --CRMNZd --Wmwad --gJjJk --MoaHse;
+  muted: --IXoxUe --amnPwe --uLz37c --pEa0Bc;
+  accent: --JKqx2 --rrJJUc --ngPXTb --TMYS9 --Nsm0ce --lv6yU --izGsqb --Pa8Wlb;
+}
+
 :is(html, body, #cnt, #rcnt, #center_col, #rhs, .sfbg, .yg51vc, #appbar, footer, #fbar) {
   background-color: var(--wana-bg) !important;
   color: var(--wana-text) !important;
