@@ -6,6 +6,7 @@
 /* https://static.linear.app/web/_next/static/css/C-Uwze95.css
  * The public site's "[data-theme=glass]" and "[data-theme=dark]" both
  * declare "color-scheme:dark". Keep nested "[data-theme=light]" independent.
+ * --color-brand-bg stays Linear's own: the site puts plain white text on it.
  */
 @vars {
   bg: --color-bg-{primary,level-0} --header-bg;
@@ -17,10 +18,9 @@
   text-strong: --color-{text,fg}-primary;
   text: --color-{text,fg}-secondary;
   muted: --color-{text,fg}-{tertiary,quaternary};
-  accent: --color-link-primary --color-brand-bg --color-accent;
+  accent: --color-link-primary --color-accent;
   accent-hover: --color-link-hover --color-accent-hover;
   accent-tint: --color-accent-tint;
-  bg: --color-brand-text;
   text: --color-selection-text;
   accent/20: --color-selection-bg;
   accent/10: --color-selection-dim;

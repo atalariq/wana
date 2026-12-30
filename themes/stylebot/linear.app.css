@@ -40,6 +40,7 @@
 /* https://static.linear.app/web/_next/static/css/C-Uwze95.css
  * The public site's "[data-theme=glass]" and "[data-theme=dark]" both
  * declare "color-scheme:dark". Keep nested "[data-theme=light]" independent.
+ * --color-brand-bg stays Linear's own: the site puts plain white text on it.
  */
 [data-theme=light],
 [data-theme=dark], [data-theme=glass] {
@@ -72,12 +73,10 @@
   --color-fg-tertiary: var(--wana-muted) !important;
   --color-fg-quaternary: var(--wana-muted) !important;
   --color-link-primary: var(--wana-accent) !important;
-  --color-brand-bg: var(--wana-accent) !important;
   --color-accent: var(--wana-accent) !important;
   --color-link-hover: var(--wana-accent-hover) !important;
   --color-accent-hover: var(--wana-accent-hover) !important;
   --color-accent-tint: var(--wana-accent-tint) !important;
-  --color-brand-text: var(--wana-bg) !important;
   --color-selection-text: var(--wana-text) !important;
   --color-selection-bg: var(--wana-accent-a20) !important;
   --color-selection-dim: var(--wana-accent-a10) !important;

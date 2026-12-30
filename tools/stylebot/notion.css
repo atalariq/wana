@@ -13,13 +13,13 @@
 @vars {
   bg: --c-bacPri;
   bg-dim: --c-bacSec;
-  surface: --c-bacTer --c-bacEle;
-  overlay: --c-bacInt;
+  surface: --c-bacInt --c-bacEle;
+  overlay: --c-bacTer;
   text: --c-texPri --c-icoPri;
-  muted: --c-{tex,ico}{Sec,Ter};
-  accent: --c-{tex,ico,bor}AccPri --c-blu{Tex,Ico}AccPri;
+  muted: --c-{tex,ico}{Sec,Ter} --c-{tex,ico}AccPri;
+  accent: --c-blu{Tex,Ico,Bor}AccPri;
   border: --c-bor{Pri,Sec};
-  faint: --c-borStr;
+  faint: --c-borStr --c-borAccPri;
   text/12: --ca-borPriTra;
   text/6: --ca-borSecTra --ca-bacIntTra;
   text/20: --ca-borStrTra;

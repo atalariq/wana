@@ -15,7 +15,7 @@
   --wana-text-strong: #0d0805;
 }
 
-:root:not([data-theme]), [data-theme~=dark], [data-theme~=panel], [data-theme~=dialog] {
+:root#html:not([data-theme]), [data-theme~=dark], [data-theme~=panel], [data-theme~=dialog] {
   color-scheme: dark;
   --wana-accent: #f29e5b;
   --wana-accent-hover: #f5ae72;
@@ -33,19 +33,26 @@
  * https://s.ltrbxd.com/static/css/main-C9wFWCZj.css gives ":root" the
  * "[data-theme~=dark]" palette. The other selectors above each declare
  * their own color-scheme and --theme-* properties in the same sheet.
+ * "#html" is the id of the site's own root. Without it the dark default also
+ * reaches the bot check page, which follows the system and turns unreadable.
  */
 @media (forced-colors: none) {
 [data-theme~=light], [data-theme~=menu],
-:root:not([data-theme]), [data-theme~=dark], [data-theme~=panel], [data-theme~=dialog] {
+:root#html:not([data-theme]), [data-theme~=dark], [data-theme~=panel], [data-theme~=dialog] {
   --theme-background-color: var(--wana-bg) !important;
   --theme-background-color-rgb: var(--wana-bg-rgb) !important;
   --theme-surface-color: var(--wana-surface) !important;
   --theme-background-hover-color: var(--wana-surface) !important;
   --theme-surface-hover-color: var(--wana-overlay) !important;
+  --theme-background-active-color: var(--wana-overlay) !important;
   --theme-separator-color: var(--wana-border) !important;
   --theme-separator-secondary-color: var(--wana-border) !important;
   --theme-heading-content-color: var(--wana-text-strong) !important;
   --theme-body-high-contrast-content-color: var(--wana-text-strong) !important;
+  --theme-interactable-hover-content-color: var(--wana-text-strong) !important;
+  --theme-interactable-active-content-color: var(--wana-text-strong) !important;
+  --theme-body-high-contrast-hover-content-color: var(--wana-text-strong) !important;
+  --theme-body-high-contrast-active-content-color: var(--wana-text-strong) !important;
   --theme-body-content-color: var(--wana-text) !important;
   --theme-interactable-content-color: var(--wana-text) !important;
   --theme-metadata-high-contrast-content-color: var(--wana-text) !important;
