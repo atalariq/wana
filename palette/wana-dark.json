@@ -118,6 +118,26 @@
     "punctuation": "muted",
     "macro": "red"
   },
+  "slot_map": {
+    "bg": "base00",
+    "bg_dim": "base10",
+    "blue": "base0D",
+    "brown": "base0F",
+    "cyan": "base0C",
+    "faint": "base04",
+    "green": "base0B",
+    "magenta": "base0E",
+    "muted": "base03",
+    "orange": "base09",
+    "overlay": "base02",
+    "red": "base08",
+    "surface": "base01",
+    "text": "base05",
+    "yellow": "base0A"
+  },
+  "passthrough": {
+    "base11": "161c1f"
+  },
   "foundations": {
     "typography": {
       "sans": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",

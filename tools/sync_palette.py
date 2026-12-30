@@ -8,7 +8,7 @@ is now the only writer of those values:
 
     tokens/base.css        colour declarations in all four blocks
     tools/proposals.json   D-light / D-dark
-    schemes/wana-*.yaml    base24 slots, including the derived brights
+    schemes/wana-*.yaml    base24 slots, from themr's base24 export
     site/index.html        PALETTE rows and the ANSI strip
     README.md              the colour table
     site/app.js            the "Wana" preset
@@ -28,7 +28,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from color import bright_variant, contrast, oklch_to_rgb, rgb_to_hex, wcag_grade
+from color import contrast, oklch_to_rgb, rgb_to_hex, wcag_grade
 from scheme import ANSI16_SLOTS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -55,32 +55,6 @@ FOREGROUNDS = {
     "faint", "muted", "text", "accent", "success", "warning", "error", "info",
 }
 
-SLOTS = {
-    "base00": "bg",
-    "base01": "surface",
-    "base02": "overlay",
-    "base03": "muted",
-    "base04": "faint",
-    "base05": "text",
-    "base06": "text",
-    "base08": "red",
-    "base09": "orange",
-    "base0A": "yellow",
-    "base0B": "green",
-    "base0C": "cyan",
-    "base0D": "blue",
-    "base0E": "magenta",
-    "base0F": "brown",
-    "base10": "bgDim",
-}
-BRIGHTS = {
-    "base12": "red",
-    "base13": "yellow",
-    "base14": "green",
-    "base15": "cyan",
-    "base16": "blue",
-    "base17": "magenta",
-}
 EXTRAS = ("border", "purple")
 
 
@@ -156,17 +130,18 @@ def sync_proposals(text: str, canon: dict) -> str:
     return json.dumps(doc, indent=2) + "\n"
 
 
-def scheme_slots(canon: dict, variant: str) -> dict[str, str]:
-    colors = canon[variant]
-    slots = {slot: to_hex(colors[key]) for slot, key in SLOTS.items()}
-    for slot, key in BRIGHTS.items():
-        slots[slot] = bright_variant(to_hex(colors[key]), variant == "dark")
-    return slots
+def scheme_slots(variant: str) -> dict[str, str]:
+    """base24 slots as themr exports them; the JSON's slot_map decides the order."""
+    with open(os.path.join(palette_dir(), f"wana-{variant}.base24.yaml")) as f:
+        found = re.findall(r'^ *(base[0-9A-F]{2}): "([0-9a-f]{6})"', f.read(), re.M)
+    if len(found) != 24:
+        raise ValueError(f"wana-{variant}.base24.yaml: {len(found)} slots, expected 24")
+    return {slot: "#" + hexv for slot, hexv in found}
 
 
 def sync_scheme(text: str, canon: dict, variant: str) -> str:
     colors = canon[variant]
-    slots = scheme_slots(canon, variant)
+    slots = scheme_slots(variant)
     slots.update({name: to_hex(colors[name]) for name in EXTRAS})
     for slot, hexv in slots.items():
         text, n = re.subn(
@@ -189,13 +164,10 @@ def sync_showcase(text: str, canon: dict) -> str:
     text, n = re.subn(pattern, row, text)
     if n < 10:
         raise ValueError(f"site/index.html: only {n} PALETTE rows matched")
-    slots = scheme_slots(canon, "dark")
+    slots = scheme_slots("dark")
 
     def ansi(m: re.Match) -> str:
-        # base07 is not in the canon; the scheme and this strip keep their own.
-        old = re.findall(r"#[0-9a-f]{6}", m[2])
-        new = (slots.get(s, o) for s, o in zip(ANSI16_SLOTS, old, strict=True))
-        return m[1] + "".join(f'        "{c}",\n' for c in new) + m[3]
+        return m[1] + "".join(f'        "{slots[s]}",\n' for s in ANSI16_SLOTS) + m[3]
 
     text, n = re.subn(r"(const ANSI = \[\n)([^\]]*?)( {6}\];)", ansi, text)
     if n != 1:

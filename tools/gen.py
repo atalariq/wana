@@ -307,26 +307,6 @@ def _role_colors() -> dict[str, dict[str, str]]:
     return {"light": proposals["D-light"], "dark": proposals["D-dark"]}
 
 
-def render_figma() -> tuple[str, str]:
-    """Tokens Studio JSON: a color set per variant plus a shared global set."""
-    roles = _role_colors()
-
-    def color_set(pal: dict) -> dict:
-        return {"color": {r: {"value": pal[r], "type": "color"} for r in ROLES}}
-
-    doc = {
-        "light": color_set(roles["light"]),
-        "dark": color_set(roles["dark"]),
-        "global": {
-            "spacing": {k: {"value": v, "type": "spacing"} for k, v in SPACE.items()},
-            "radius": {"value": "0.25rem", "type": "borderRadius"},
-        },
-        "$themes": [],
-        "$metadata": {"tokenSetOrder": ["global", "light", "dark"]},
-    }
-    return "themes/figma/wana.figma.json", json.dumps(doc, indent=2) + "\n"
-
-
 def render_dtcg() -> tuple[str, str]:
     """W3C DTCG JSON: a color group per variant plus space/radius dimensions."""
     roles = _role_colors()
@@ -371,7 +351,6 @@ def render_gtk_css() -> tuple[str, str]:
 RENDERERS = [
     render_penpot,
     render_nvim_palette,
-    render_figma,
     render_dtcg,
     render_gtk_css,
 ]

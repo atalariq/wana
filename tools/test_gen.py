@@ -101,7 +101,7 @@ class TestGen(unittest.TestCase):
 
     def test_generated_header_present(self):
         # JSON with a fixed schema and one-line option files cannot carry one.
-        bare = re.compile(r"\.opts$|themes/(penpot|noctalia|figma|dtcg|rex-rune|claude-code|pi)/")
+        bare = re.compile(r"\.opts$|themes/(penpot|noctalia|dtcg|rex-rune|claude-code|pi)/")
         for rel, content in gen.build().items():
             if not bare.search(rel):
                 self.assertIn("GENERATED", content[:2000], rel)

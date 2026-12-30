@@ -2,6 +2,19 @@
 
 Newest first. Contrast is WCAG 2 on the rendered hex.
 
+## 2026-12-30 — one base24
+
+The palette moved into this repo (`palette/`), and themr's base24 export is now
+the only one. Before, themr and `tools/sync_palette.py` each filled the slots
+their own way, so two different files were called "Wana Dark".
+
+- The slot order did not change here: `base03` is still `muted`, `base04` still
+  `faint`. The palette's `slot_map` records it.
+- Bright colours (`base12` to `base17`) move by a hair: themr shifts lightness
+  by 0.06, the old script by 0.08 plus some chroma.
+- `base06` is now a step past `text` instead of equal to it.
+- `base11` keeps its hand-picked value through `passthrough`.
+
 ## 2026-12-27 — errors, muted text and punctuation, both modes
 
 Four colours were still hard to read or hard to tell apart.

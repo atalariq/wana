@@ -101,9 +101,8 @@ class TestWanaLightContrast(unittest.TestCase):
             self.assertGreaterEqual(contrast(c, bg), 4.5, f"color{i} {c} fails AA")
 
 
-class TestBrightInvariant(unittest.TestCase):
-    """Each chromatic bright must equal bright_variant(its normal) — the rule
-    the scheme comments claim. Guards against editing a normal but not its bright."""
+class TestBrights(unittest.TestCase):
+    """A bright colour stands off the background more than its normal one."""
 
     PAIRS = [
         ("base08", "base12"),
@@ -114,23 +113,19 @@ class TestBrightInvariant(unittest.TestCase):
         ("base0E", "base17"),
     ]
 
-    def _check(self, fname, fg_is_light):
+    def test_brights_have_more_contrast(self):
         from scheme import load
-        from color import bright_variant
+        from color import contrast
 
-        s = load(os.path.join(os.path.dirname(__file__), "..", "schemes", fname))
-        for normal, bright in self.PAIRS:
-            self.assertEqual(
-                s.hex(bright),
-                bright_variant(s.hex(normal), fg_is_light),
-                f"{fname}:{bright} != bright_variant({normal})",
-            )
-
-    def test_dark(self):
-        self._check("wana-dark.yaml", True)
-
-    def test_light(self):
-        self._check("wana-light.yaml", False)
+        for fname in ("wana-dark.yaml", "wana-light.yaml"):
+            s = load(os.path.join(os.path.dirname(__file__), "..", "schemes", fname))
+            bg = s.hex("base00")
+            for normal, bright in self.PAIRS:
+                self.assertGreater(
+                    contrast(s.hex(bright), bg),
+                    contrast(s.hex(normal), bg),
+                    f"{fname}: {bright} vs {normal}",
+                )
 
 
 if __name__ == "__main__":

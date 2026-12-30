@@ -3,7 +3,7 @@ name: "Wana Light"
 author: "atalariq"
 variant: "light"
 # Sietch Light — warm editorial print paper.
-# Brights (base12-17) = tools/color.py bright_variant(normal, fg_is_light=False).
+# Values are themr's base24 export of palette/wana-light.json.
 # Wana role -> base24 slot. Read by the studio when re-importing a scheme;
 # tools/gen.py ignores it. `purple` is absent: base0E is owned by magenta.
 slot_map:
@@ -13,6 +13,7 @@ slot_map:
   overlay: base02
   text: base05
   muted: base03
+  faint: base04
   red: base08
   orange: base09
   yellow: base0A
@@ -28,7 +29,7 @@ palette:
   base03: "625d56"  # muted / comments
   base04: "847f78"  # faint / dark fg
   base05: "1f1915"  # text
-  base06: "1f1915"  # light fg
+  base06: "16100c"  # light fg
   base07: "0d0805"  # deepest fg
   base08: "972f27"  # red     = error
   base09: "985108"  # orange  = accent (spice)
@@ -40,12 +41,12 @@ palette:
   base0F: "774c32"  # brown
   base10: "ece7de"  # bgDim / darker bg
   base11: "dcd7cd"  # darkest bg
-  base12: "810306"  # br-red
-  base13: "6b4600"  # br-yellow
-  base14: "365615"  # br-green
-  base15: "005858"  # br-cyan
-  base16: "104c73"  # br-blue
-  base17: "722a4f"  # br-magenta
+  base12: "831b16"  # br-red
+  base13: "6e4d00"  # br-yellow
+  base14: "3e5b23"  # br-green
+  base15: "0e5d5d"  # br-cyan
+  base16: "1f5175"  # br-blue
+  base17: "743355"  # br-magenta
 # Not part of base24: base0E is owned by magenta and border has no slot.
 extras:
   border: "ccc6bd"

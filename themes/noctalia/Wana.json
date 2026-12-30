@@ -36,12 +36,12 @@
       },
       "bright": {
         "black": "#9caeac",
-        "red": "#ff9583",
-        "green": "#aed998",
-        "yellow": "#ffdb7f",
-        "blue": "#94cbf9",
-        "magenta": "#efa3c6",
-        "cyan": "#87dbdb",
+        "red": "#fc9382",
+        "green": "#abd297",
+        "yellow": "#fcd583",
+        "blue": "#92c4ee",
+        "magenta": "#e4a0bf",
+        "cyan": "#88d4d3",
         "white": "#ffeecf"
       }
     }
@@ -81,12 +81,12 @@
       },
       "bright": {
         "black": "#625d56",
-        "red": "#810306",
-        "green": "#365615",
-        "yellow": "#6b4600",
-        "blue": "#104c73",
-        "magenta": "#722a4f",
-        "cyan": "#005858",
+        "red": "#831b16",
+        "green": "#3e5b23",
+        "yellow": "#6e4d00",
+        "blue": "#1f5175",
+        "magenta": "#743355",
+        "cyan": "#0e5d5d",
         "white": "#0d0805"
       }
     }

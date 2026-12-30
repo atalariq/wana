@@ -7,7 +7,7 @@ palette/wana-{light,dark}.json is the only place a colour is edited. This
 script never writes those two files. It runs, and stops at the first failure:
 
     1. themr audit      contrast and gamut, before anything is written
-    2. themr export     palette/: base16, DESIGN.md, PROMPT.md
+    2. themr export     palette/: base24, base16, DESIGN.md, PROMPT.md
     3. sync_palette.py  tokens, schemes, site, README
     4. gen.py           themes/
     5. test_*.py        every test in tools/
@@ -29,7 +29,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PALETTE = ROOT / "palette"
 TOOLS = ROOT / "tools"
 MIN_THEMR = (0, 8, 0)
-TARGETS = {"base16": "base16.yaml", "design": "DESIGN.md", "prompt": "PROMPT.md"}
+TARGETS = {
+    "base24": "base24.yaml",
+    "base16": "base16.yaml",
+    "design": "DESIGN.md",
+    "prompt": "PROMPT.md",
+}
 
 
 def find_themr() -> str:

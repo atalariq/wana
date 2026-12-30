@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Consumption contract: Figma + DTCG artifacts, and the YAML slot_map.
+"""Consumption contract: the DTCG artifact and the slot_map.
 
-`themes/figma/wana.figma.json` (Tokens Studio) and `themes/dtcg/wana.tokens.json`
-(W3C DTCG) are the two artifacts external design tools consume. Both are built
-from tools/proposals.json D-light/D-dark, the ratified role source that
+`themes/dtcg/wana.tokens.json` (W3C DTCG) is what external design tools consume;
+Penpot has its own file, checked in test_gen.py. It is built from tools/proposals.json D-light/D-dark, the ratified role source that
 test_drift.py keeps in parity with schemes/*.yaml and tokens/base.css.
 
 `slot_map` in schemes/*.yaml lets the studio re-import the canonical schemes
@@ -39,7 +38,6 @@ ROLES = [
     "info",
 ]
 
-FIGMA = "themes/figma/wana.figma.json"
 DTCG = "themes/dtcg/wana.tokens.json"
 
 # Wana role -> base24 slot. `purple` is absent on purpose: base0E is magenta.
@@ -50,6 +48,7 @@ EXPECTED_SLOT_MAP = {
     "overlay": "base02",
     "text": "base05",
     "muted": "base03",
+    "faint": "base04",
     "red": "base08",
     "orange": "base09",
     "yellow": "base0A",
@@ -74,6 +73,11 @@ class TestSlotMap(unittest.TestCase):
             data = read_scheme(fname)
             self.assertEqual(data.get("slot_map"), EXPECTED_SLOT_MAP, fname)
 
+    def test_the_canon_carries_the_same_map(self):
+        for variant in ("dark", "light"):
+            with open(os.path.join(ROOT, "palette", f"wana-{variant}.json")) as f:
+                self.assertEqual(json.load(f)["slot_map"], EXPECTED_SLOT_MAP, variant)
+
     def test_slot_map_has_no_purple(self):
         for fname in SCHEME_FILES:
             self.assertNotIn("purple", read_scheme(fname).get("slot_map", {}), fname)
@@ -86,36 +90,9 @@ class TestSlotMap(unittest.TestCase):
 
 
 class TestArtifactsAreBuilt(unittest.TestCase):
-    def test_build_emits_figma_and_dtcg(self):
+    def test_build_emits_dtcg(self):
         files = gen.build()
-        self.assertIn(FIGMA, files)
         self.assertIn(DTCG, files)
-
-
-class TestFigmaArtifact(unittest.TestCase):
-    def setUp(self):
-        self.doc = json.loads(gen.build()[FIGMA])
-
-    def test_light_and_dark_sets_carry_every_role(self):
-        for mode in ("light", "dark"):
-            colors = self.doc[mode]["color"]
-            self.assertEqual(sorted(colors), sorted(ROLES), mode)
-            for role, token in colors.items():
-                self.assertEqual(token["type"], "color", f"{mode}.{role}")
-                self.assertRegex(token["value"], r"^#[0-9a-f]{6}$", f"{mode}.{role}")
-
-    def test_global_spacing_and_radius(self):
-        glob = self.doc["global"]
-        self.assertEqual(glob["spacing"]["m"], {"value": "1rem", "type": "spacing"})
-        self.assertEqual(
-            glob["radius"], {"value": "0.25rem", "type": "borderRadius"}
-        )
-
-    def test_theme_metadata(self):
-        self.assertEqual(self.doc["$themes"], [])
-        self.assertEqual(
-            self.doc["$metadata"]["tokenSetOrder"], ["global", "light", "dark"]
-        )
 
 
 class TestDtcgArtifact(unittest.TestCase):
@@ -144,9 +121,7 @@ class TestDtcgArtifact(unittest.TestCase):
 class TestLightWarningValue(unittest.TestCase):
     def test_artifacts_ship_the_gamut_clamped_warning(self):
         files = gen.build()
-        figma = json.loads(files[FIGMA])
         dtcg = json.loads(files[DTCG])
-        self.assertEqual(figma["light"]["color"]["warning"]["value"], "#805e0b")
         self.assertEqual(dtcg["color"]["light"]["warning"]["$value"], "#805e0b")
 
 
