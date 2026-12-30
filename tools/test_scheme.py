@@ -101,6 +101,21 @@ class TestWanaLightContrast(unittest.TestCase):
             self.assertGreaterEqual(contrast(c, bg), 4.5, f"color{i} {c} fails AA")
 
 
+class TestDarkerGround(unittest.TestCase):
+    """base11 is the darkest ground in both modes. It is hand-picked and lives in
+    `passthrough`; themr drops it when `bg` is edited, and its own value for a
+    light palette is white. If this fails, put base11 back in palette/."""
+
+    def test_base11_is_darker_than_the_page(self):
+        from color import hex_to_rgb, rgb_to_oklch
+        from scheme import load
+
+        for fname in ("wana-dark.yaml", "wana-light.yaml"):
+            s = load(os.path.join(os.path.dirname(__file__), "..", "schemes", fname))
+            page, darker = (rgb_to_oklch(hex_to_rgb(s.hex(b)))[0] for b in ("base00", "base11"))
+            self.assertLess(darker, page, fname)
+
+
 class TestBrights(unittest.TestCase):
     """A bright colour stands off the background more than its normal one."""
 
