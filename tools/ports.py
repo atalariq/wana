@@ -14,6 +14,8 @@ word from ANSI_PORTS, `@Variant@` is ANSI and `@label@` is terminal colours.
     @accent:bare@       f29e5b                  no leading '#'
     @accent:0x@         0xf29e5b
     @accent:rgb@        242, 158, 91
+    @accent:unit@       space-separated RGB components from 0 to 1
+    @accent:r@          one such component (:r, :g or :b)
     @accent/20@         rgba(242, 158, 91, 0.2)
     @bg+error/18@       18% error mixed into bg, as an opaque hex
     @light.accent@      a fixed variant, for files that carry both
@@ -123,7 +125,7 @@ ANSI_PORTS = {
 
 TOKEN = re.compile(
     r"@(?:(light|dark|other)\.)?([a-z][a-z0-9-]*)"
-    r"(?:\+([a-z][a-z0-9-]*))?(?:/(\d+))?(?::(bare|0x|rgb))?@"
+    r"(?:\+([a-z][a-z0-9-]*))?(?:/(\d+))?(?::(bare|0x|rgb|unit|[rgb]))?@"
 )
 
 
@@ -171,6 +173,9 @@ def render(text: str, schemes: dict[str, Scheme], variant: str | None) -> str:
             return "0x" + hexv[1:]
         if fmt == "rgb":
             return ", ".join(str(round(c * 255)) for c in color.hex_to_rgb(hexv))
+        if fmt in ("unit", "r", "g", "b"):
+            channels = [f"{c:.8f}" for c in color.hex_to_rgb(hexv)]
+            return " ".join(channels) if fmt == "unit" else channels["rgb".index(fmt)]
         return hexv
 
     if variant:
