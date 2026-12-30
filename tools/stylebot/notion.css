@@ -1,0 +1,26 @@
+/* @site app.notion.com www.notion.so
+ * name: Notion
+ * light: .notion-body:not(.notion-dark-theme), .notion-light-theme
+ * dark: .notion-dark-theme
+ */
+/* https://app.notion.com/ and https://www.notion.so/new add "notion-dark-theme"
+ * to "notion-body" for dark mode. Limit the default to the app body so the
+ * marketing site is untouched. Both hosts serve the same declarations under
+ * ":root,.notion-light-theme" and ".notion-dark-theme" in
+ * https://app.notion.com/_assets/9907-f0cd3b8de9a90ae4.css
+ * https://www.notion.so/_assets/9907-f0cd3b8de9a90ae4.css
+ */
+@vars {
+  bg: --c-bacPri;
+  bg-dim: --c-bacSec;
+  surface: --c-bacTer --c-bacEle;
+  overlay: --c-bacInt;
+  text: --c-texPri --c-icoPri;
+  muted: --c-{tex,ico}{Sec,Ter};
+  accent: --c-{tex,ico,bor}AccPri --c-blu{Tex,Ico}AccPri;
+  border: --c-bor{Pri,Sec};
+  faint: --c-borStr;
+  text/12: --ca-borPriTra;
+  text/6: --ca-borSecTra --ca-bacIntTra;
+  text/20: --ca-borStrTra;
+}

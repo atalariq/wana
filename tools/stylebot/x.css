@@ -1,0 +1,30 @@
+/* @site x.com
+ * name: X
+ * light: [data-theme=light], .light-theme
+ * dark: [data-theme=dark], .dark-theme
+ * auto: :root:not([data-theme], .light-theme, .dark-theme)
+ */
+/* https://x.com/ uses "root.dataset.theme" and "prefers-color-scheme: dark"
+ * when no mode is selected. Exclude explicit classes from the fallback too.
+ * The selectors and --x-* declarations for both modes, including nested
+ * themes, are in https://abs.twimg.com/x-web/x-web/assets/styles-c64dc3139f654.css
+ */
+@vars {
+  bg: --x-bg-primary --x-fg-inverted --x-tooltip-fg;
+  bg-dim: --x-bg-secondary;
+  surface: --x-bg-{tertiary,sheets,modal,inputs} --x-btn-secondary;
+  overlay: --x-bg-quaternary --x-btn-secondary-{hover,pressed};
+  text: --x-fg-primary --x-btn-primary --x-tooltip-bg;
+  muted: --x-fg-{secondary,tertiary};
+  border: --x-border-{normal,divider};
+  faint: --x-border-hover;
+  accent: --x-ring --x-border-active --x-fg-brand --x-btn-brand;
+  accent-hover: --x-btn-brand-{hover,pressed};
+  bg: --x-fg-on-brand;
+  /* Status text needs more contrast than its matching 12% tint gives. */
+  bg-dim: --x-brand-subtle --x-bg-{destructive,success,warning};
+  error: --x-fg-destructive --x-border-destructive;
+  success: --x-fg-success;
+  warning: --x-fg-warning;
+  info-tint: --x-bg-info;
+}

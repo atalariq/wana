@@ -1,0 +1,22 @@
+/* @site gemini.google.com
+ * name: Gemini
+ * light: .theme-host:not(.dark-theme)
+ * dark: .theme-host.dark-theme
+ */
+/* https://gemini.google.com/ inline CSS sets these variables on
+ * ":where(.theme-host)" (light) and ":where(.theme-host):where(.dark-theme)".
+ */
+@vars {
+  bg: --gem-sys-color--surface --gem-sys-color--surface-container-lowest;
+  bg-dim: --gem-sys-color--surface-{dim,container-low,container};
+  surface: --gem-sys-color--surface-{bright,container-high,variant};
+  overlay: --gem-sys-color--surface-container-highest;
+  text: --gem-sys-color--on-surface --gem-sys-color--on-primary-container;
+  muted: --gem-sys-color--on-surface-{variant,low};
+  accent: --gem-sys-color--primary;
+  accent-tint: --gem-sys-color--primary-container;
+  error: --gem-sys-color--error;
+  bg: --gem-sys-color--on-{primary,error};
+  faint: --gem-sys-color--outline;
+  border: --gem-sys-color--outline-{low,variant};
+}

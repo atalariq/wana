@@ -109,7 +109,7 @@ site's own light or dark setting, or the system's where the site has none.
 
 | Checked in a browser, both modes | Compiled, not yet seen on the live site |
 | --- | --- |
-| arXiv, crates.io, docs.rs, GitHub, Hacker News, MDN, NixOS Search, NixOS Wiki, PyPI, Wikipedia | ArchWiki, Brave Search, ChatGPT, Claude, Codeberg, Discord, Freedium, GitLab, Google, Reddit (new and old), Slack, WhatsApp, YouTube |
+| arXiv, crates.io, docs.rs, GitHub, Hacker News, MDN, NixOS Search, NixOS Wiki, PyPI, Wikipedia | ArchWiki, Brave Search, ChatGPT, Claude, Codeberg, Discord, Freedium, Gemini, GitLab, Google, Letterboxd, Linear, LinkedIn, Notion (app.notion.com and www.notion.so), npm, Reddit (new and old), Slack, WhatsApp, X, YouTube |
 
 "Checked" means every visible text on one or two public pages reached 4.5:1
 (3:1 for large text). These results describe the pages at the time of the checks.
