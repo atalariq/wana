@@ -16,9 +16,14 @@
           "accent": "@accent@",
           "response": "@text@"
         },
-        "border": { "default": "@faint@", "focused": "@accent@" },
+        "DarkGray": "@faint@",
         "status": { "success": "@success@", "warning": "@warning@", "error": "@error@" },
-        "ui": { "comment": "@muted@", "symbol": "@brown@", "gradient": ["@orange@", "@yellow@", "@green@"] }
+        "ui": {
+          "focus": "@accent@",
+          "comment": "@muted@",
+          "symbol": "@brown@",
+          "gradient": ["@orange@", "@yellow@", "@green@"]
+        }
       }
     }
   }

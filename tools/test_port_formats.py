@@ -2,12 +2,13 @@
 
 import json
 import plistlib
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
 import gen
 import ports
-from color import rgb_to_hex
+from color import contrast, rgb_to_hex
 
 
 class PortFormats(unittest.TestCase):
@@ -61,6 +62,33 @@ class PortFormats(unittest.TestCase):
             colors = {c.get(draw + "name"): c.get(draw + "color") for c in root}
             self.assertEqual(len(colors), len(root))
             self.assertEqual(colors["Wana Accent"], palette["accent"])
+
+    def test_codex_diff_backgrounds(self):
+        for text, palette in self.variants("codex", ".tmTheme"):
+            rules = plistlib.loads(text.encode())["settings"]
+            scopes = {rule["scope"]: rule["settings"] for rule in rules if "scope" in rule}
+            for scope, role in (("markup.inserted", "success"), ("markup.deleted", "error")):
+                style = scopes[scope]
+                self.assertEqual(style["background"], ports.mix(palette["bg"], palette[role], 0.08))
+                self.assertGreaterEqual(contrast(style["foreground"], style["background"]), 4.5)
+
+    def test_gemini_borders(self):
+        for text, palette in self.variants("gemini-cli", ".jsonc"):
+            themes = json.loads(text.split("\n", 1)[1])["ui"]["customThemes"]
+            (theme,) = themes.values()
+            self.assertEqual(theme["ui"]["focus"], palette["accent"])
+            self.assertEqual(theme["DarkGray"], palette["faint"])
+            self.assertNotIn("border", theme)
+
+    def test_obs_status_colours(self):
+        for text, palette in self.variants("obs", ".ovt"):
+            colors = dict(re.findall(r"--(\w+): (#[0-9a-f]{6});", text))
+            self.assertNotIn("warning", colors)
+            self.assertNotIn("danger", colors)
+            for hue, role in (("yellow", "warning"), ("red", "error")):
+                self.assertEqual(colors[hue + "3"], palette[role])
+                for fg, bg in (("1", "6"), ("2", "5")):
+                    self.assertGreaterEqual(contrast(colors[hue + fg], colors[hue + bg]), 4.5)
 
     def test_settings_fragments(self):
         for path, text in self.files.items():

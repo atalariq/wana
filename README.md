@@ -72,7 +72,7 @@ Choose an app to see its files, or open the [installation guide](docs/ports.md) 
 
 ### Verification
 
-These results cover both flavours of the new ports. A file can load successfully before an app draws its interface.
+These were one-off manual checks on 2026-12-30, covering both flavours of the new ports. The repository contains no app-run scripts or logs for these checks.
 
 | Check | Result |
 | --- | --- |
@@ -81,7 +81,9 @@ These results cover both flavours of the new ports. A file can load successfully
 | Parsed outside the app | Brave / Chrome, CAVA, Codex CLI, Dark Reader, Element, Gemini CLI, giscus, Godot, imv, iTerm2, Jellyfin, LibreOffice, Monkeytype, Prism Launcher, shadcn/ui, Sioyek, Tailwind CSS, Vimium and Yomitan. Headless Chrome started without opening the manifests. Codex stopped at sign-in. These interfaces are unverified. |
 | Upstream format only | PowerShell, Telegram Desktop, Termux, Xresources and Zsh. Telegram’s signed-in interface is unverified. |
 
-No signed-in sessions were tested. App checks cover loading, and do not establish visual quality. The guide keeps the [earlier website checks](docs/ports.md#websites) separate. Other existing ports were regenerated and tested in the repository without a new app run.
+No signed-in sessions were tested. Loading a file does not establish visual quality. The guide lists [earlier website checks](docs/ports.md#websites) separately.
+
+Automated format coverage extends only to files the tests parse. Of the 19 ports in “Parsed outside the app”, [test_gen.py](tools/test_gen.py) and [test_port_formats.py](tools/test_port_formats.py) cover eight. They read JSON for Brave / Chrome and Prism Launcher, JSON fragments for Element and Gemini CLI, plists for Codex CLI and iTerm2, XML for LibreOffice and RGB settings for Sioyek. The tests also check selected OBS variables and [Telegram contrast](tools/test_contrast.py). They do not launch the apps.
 
 ## Add a port
 

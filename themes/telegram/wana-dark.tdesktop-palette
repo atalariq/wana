@@ -19,3 +19,21 @@ activeButtonFgOver: #232c2f;
 activeButtonSecondaryFg: #232c2f;
 activeButtonSecondaryFgOver: #232c2f;
 activeLineFg: #f29e5b;
+
+msgInBg: #232c2f;
+msgInBgSelected: #303f47;
+historyTextInFg: #e5d4b5;
+historyTextInFgSelected: #e5d4b5;
+msgInDateFg: #9caeac;
+msgInDateFgSelected: #9caeac;
+historyLinkInFg: #80b1da;
+historyLinkInFgSelected: #80b1da;
+
+msgOutBg: #343533;
+msgOutBgSelected: #443e36;
+historyTextOutFg: #e5d4b5;
+historyTextOutFgSelected: #e5d4b5;
+msgOutDateFg: #9caeac;
+msgOutDateFgSelected: #9caeac;
+historyLinkOutFg: #80b1da;
+historyLinkOutFgSelected: #80b1da;

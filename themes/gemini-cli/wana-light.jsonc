@@ -16,9 +16,14 @@
           "accent": "#985108",
           "response": "#1f1915"
         },
-        "border": { "default": "#847f78", "focused": "#985108" },
+        "DarkGray": "#847f78",
         "status": { "success": "#4e6c34", "warning": "#805e0b", "error": "#972f27" },
-        "ui": { "comment": "#625d56", "symbol": "#774c32", "gradient": ["#985108", "#805e0b", "#4e6c34"] }
+        "ui": {
+          "focus": "#985108",
+          "comment": "#625d56",
+          "symbol": "#774c32",
+          "gradient": ["#985108", "#805e0b", "#4e6c34"]
+        }
       }
     }
   }

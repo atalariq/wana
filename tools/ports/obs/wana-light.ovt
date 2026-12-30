@@ -28,13 +28,21 @@
     /* Yami uses primary behind normal text in menus and lists. */
     --primary: @light.bg+accent/23@;
     --primary_dark: @light.bg+accent/16@;
-    --primary_darker: @light.bg+accent/11@;
     --primary_light: @light.bg+accent/28@;
     --primary_lighter: @light.accent@;
     --highlight_color: @light.accent@;
     --input_border_focus: @light.accent@;
-    --tab_border_selected: @light.accent@;
     --border_color: @light.border@;
-    --warning: @light.warning@;
-    --danger: @light.error@;
+
+    /* Yami pairs 1 with 6 for alerts and 2 with 5 for volume meters. */
+    --yellow1: @light.warning@;
+    --yellow2: @light.warning@;
+    --yellow3: @light.warning@;
+    --yellow5: @light.bg+warning/10@;
+    --yellow6: @light.bg+warning/8@;
+    --red1: @light.error@;
+    --red2: @light.error@;
+    --red3: @light.error@;
+    --red5: @light.bg+error/10@;
+    --red6: @light.bg+error/8@;
 }

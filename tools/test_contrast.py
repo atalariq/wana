@@ -144,6 +144,27 @@ class TestApps(unittest.TestCase):
                 fgs = {"#" + h.lstrip("#") for h in re.findall(pattern, text, re.M)}
                 self.aa(rel, ((fg, role["bg"]) for fg in fgs if fg != role["bg"]))
 
+    def test_telegram(self):
+        for rel, text, _ in self.each("telegram"):
+            colors = dict(re.findall(rf"^(\w+): ({HEX});$", text, re.M))
+            pairs = [("windowFgActive", "windowBgActive"),
+                     ("windowActiveTextFg", "windowBg")]
+            for state in ("", "Over"):
+                for fg in ("windowFg", "windowSubTextFg", "windowBoldFg"):
+                    pairs.append((fg + state, "windowBg" + state))
+                    pairs.append((fg + state, "windowBgRipple"))
+                for fg in ("activeButtonFg", "activeButtonSecondaryFg"):
+                    pairs.append((fg + state, "activeButtonBg" + state))
+                    pairs.append((fg + state, "activeButtonBgRipple"))
+            for side in ("In", "Out"):
+                for state in ("", "Selected"):
+                    bg = f"msg{side}Bg{state}"
+                    for fg in (f"historyText{side}Fg", f"historyLink{side}Fg", f"msg{side}DateFg"):
+                        pairs.append((fg + state, bg))
+            for fg, bg in pairs:
+                with self.subTest(file=rel, fg=fg, bg=bg):
+                    self.assertGreaterEqual(contrast(colors[fg], colors[bg]), 4.5)
+
     def test_yazi(self):
         for rel, text, role in self.each("yazi"):
             if rel.endswith("flavor.toml"):

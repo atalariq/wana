@@ -19,3 +19,21 @@ activeButtonFgOver: @bg@;
 activeButtonSecondaryFg: @bg@;
 activeButtonSecondaryFgOver: @bg@;
 activeLineFg: @accent@;
+
+msgInBg: @bg@;
+msgInBgSelected: @bg+info/14@;
+historyTextInFg: @text@;
+historyTextInFgSelected: @text@;
+msgInDateFg: @muted@;
+msgInDateFgSelected: @muted@;
+historyLinkInFg: @info@;
+historyLinkInFgSelected: @info@;
+
+msgOutBg: @bg+accent/8@;
+msgOutBgSelected: @bg+accent/16@;
+historyTextOutFg: @text@;
+historyTextOutFgSelected: @text@;
+msgOutDateFg: @muted@;
+msgOutDateFgSelected: @muted@;
+historyLinkOutFg: @info@;
+historyLinkOutFgSelected: @info@;
