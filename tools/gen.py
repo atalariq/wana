@@ -283,7 +283,7 @@ ROLES = [
     "info",
 ]
 
-# Matches tokens/base.css --space-* (see the spacing table in README.md).
+# Matches tokens/base.css --space-* (see the spacing table in docs/tokens.md).
 SPACE = {
     "2xs": "0.25rem",
     "xs": "0.5rem",
