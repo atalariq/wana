@@ -1,0 +1,21 @@
+{
+  "name": "Wana — Sietch Light (GENERATED)",
+  "widgets": "Fusion",
+  "colors": {
+    "Window": "#f4f0e7",
+    "WindowText": "#1f1915",
+    "Base": "#ece7de",
+    "AlternateBase": "#e6e1d7",
+    "Text": "#1f1915",
+    "BrightText": "#972f27",
+    "Button": "#e6e1d7",
+    "ButtonText": "#1f1915",
+    "Highlight": "#985108",
+    "HighlightedText": "#f4f0e7",
+    "Link": "#316287",
+    "ToolTipBase": "#e6e1d7",
+    "ToolTipText": "#1f1915",
+    "fadeAmount": 0.5,
+    "fadeColor": "#f4f0e7"
+  }
+}

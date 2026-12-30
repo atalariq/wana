@@ -1,0 +1,21 @@
+{
+  "name": "Wana — Dune Dark (GENERATED)",
+  "widgets": "Fusion",
+  "colors": {
+    "Window": "#232c2f",
+    "WindowText": "#e5d4b5",
+    "Base": "#1c2326",
+    "AlternateBase": "#2c363a",
+    "Text": "#e5d4b5",
+    "BrightText": "#e78070",
+    "Button": "#2c363a",
+    "ButtonText": "#e5d4b5",
+    "Highlight": "#f29e5b",
+    "HighlightedText": "#232c2f",
+    "Link": "#80b1da",
+    "ToolTipBase": "#2c363a",
+    "ToolTipText": "#e5d4b5",
+    "fadeAmount": 0.5,
+    "fadeColor": "#232c2f"
+  }
+}

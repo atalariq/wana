@@ -1,0 +1,38 @@
+{
+  "name": "Wana — Sietch Light (GENERATED)",
+  "base": "light",
+  "colors": {
+    "bg": "#f4f0e7",
+    "fg": "#1f1915",
+    "accent": "#985108",
+    "border": "#ccc6bd",
+    "userFg": "#316287",
+    "agentFg": "#4e6c34",
+    "addFg": "#4e6c34",
+    "removeFg": "#972f27",
+    "lineNumFg": "#625d56",
+    "toolFg": "#266e6e",
+    "taskFg": "#6a5180",
+    "errorFg": "#972f27",
+    "warningFg": "#805e0b",
+    "linkFg": "#316287",
+    "mutedFg": "#625d56",
+    "dimFg": "#625d56",
+    "hoverBg": "#e6e1d7"
+  },
+  "code": {
+    "keyword": "#985108",
+    "string": "#4e6c34",
+    "comment": "#625d56",
+    "number": "#874465",
+    "type": "#266e6e",
+    "func": "#805e0b",
+    "atom": "#874465",
+    "variable": "#1f1915",
+    "builtin": "#805e0b",
+    "operator": "#774c32",
+    "meta": "#972f27",
+    "property": "#316287",
+    "tag": "#266e6e"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Wana — @label@ (GENERATED)",
+  "widgets": "Fusion",
+  "colors": {
+    "Window": "@bg@",
+    "WindowText": "@text@",
+    "Base": "@bg-dim@",
+    "AlternateBase": "@surface@",
+    "Text": "@text@",
+    "BrightText": "@error@",
+    "Button": "@surface@",
+    "ButtonText": "@text@",
+    "Highlight": "@accent@",
+    "HighlightedText": "@bg@",
+    "Link": "@info@",
+    "ToolTipBase": "@surface@",
+    "ToolTipText": "@text@",
+    "fadeAmount": 0.5,
+    "fadeColor": "@bg@"
+  }
+}

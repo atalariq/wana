@@ -1,0 +1,38 @@
+{
+  "name": "Wana — @label@ (GENERATED)",
+  "base": "@variant@",
+  "colors": {
+    "bg": "@bg@",
+    "fg": "@text@",
+    "accent": "@accent@",
+    "border": "@border@",
+    "userFg": "@blue@",
+    "agentFg": "@green@",
+    "addFg": "@success@",
+    "removeFg": "@error@",
+    "lineNumFg": "@muted@",
+    "toolFg": "@cyan@",
+    "taskFg": "@purple@",
+    "errorFg": "@error@",
+    "warningFg": "@warning@",
+    "linkFg": "@info@",
+    "mutedFg": "@muted@",
+    "dimFg": "@muted@",
+    "hoverBg": "@surface@"
+  },
+  "code": {
+    "keyword": "@orange@",
+    "string": "@green@",
+    "comment": "@muted@",
+    "number": "@magenta@",
+    "type": "@cyan@",
+    "func": "@yellow@",
+    "atom": "@magenta@",
+    "variable": "@text@",
+    "builtin": "@yellow@",
+    "operator": "@brown@",
+    "meta": "@red@",
+    "property": "@blue@",
+    "tag": "@cyan@"
+  }
+}

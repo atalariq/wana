@@ -1,0 +1,38 @@
+{
+  "name": "Wana — Dune Dark (GENERATED)",
+  "base": "dark",
+  "colors": {
+    "bg": "#232c2f",
+    "fg": "#e5d4b5",
+    "accent": "#f29e5b",
+    "border": "#465256",
+    "userFg": "#80b1da",
+    "agentFg": "#98be84",
+    "addFg": "#98be84",
+    "removeFg": "#e78070",
+    "lineNumFg": "#9caeac",
+    "toolFg": "#75c0c0",
+    "taskFg": "#b497cb",
+    "errorFg": "#e78070",
+    "warningFg": "#e8c270",
+    "linkFg": "#80b1da",
+    "mutedFg": "#9caeac",
+    "dimFg": "#9caeac",
+    "hoverBg": "#2c363a"
+  },
+  "code": {
+    "keyword": "#f29e5b",
+    "string": "#98be84",
+    "comment": "#9caeac",
+    "number": "#d08dac",
+    "type": "#75c0c0",
+    "func": "#e8c270",
+    "atom": "#d08dac",
+    "variable": "#e5d4b5",
+    "builtin": "#e8c270",
+    "operator": "#c19375",
+    "meta": "#e78070",
+    "property": "#80b1da",
+    "tag": "#75c0c0"
+  }
+}
