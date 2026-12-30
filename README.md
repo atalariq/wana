@@ -139,13 +139,17 @@ Without `data-theme`, OS preference is honored automatically via `@media (prefer
 
 ## Authoring colors
 
-OKLCH is the canonical format, and `wana-light.json` / `wana-dark.json` in the maintainer's private `fn` repo are the only place to edit it. Every copy in this repo is written by a script:
+OKLCH is the canonical format, and `palette/wana-light.json` / `palette/wana-dark.json` are the only place to edit it. Every other copy in this repo is written by a script:
 
-```bash
-python3 ~/Repos/fn/wana/sync.py --strict  # audit, exports, logos
-python3 tools/sync_palette.py             # tokens, schemes, site, README
-python3 tools/gen.py                      # app themes
-```
+1. Import the JSON into [themr studio](https://themr.atalariq.dev), edit, and export it as native JSON.
+2. Save it over the file in `palette/`.
+3. Run the sync, then review the diff and commit:
+
+   ```bash
+   nix develop -c python3 tools/sync.py  # audit, exports, tokens, themes, tests
+   ```
+
+`sync.py` needs `themr` 0.8.0 or newer and publishes nothing. `tools/release.sh` pushes this repo, `wana.nvim` and `wana.yazi`.
 
 `tools/sync_palette.py --check` fails if any copy is stale. Palette changes are logged in `docs/palette-changes.md`.
 
@@ -162,6 +166,26 @@ python3 tools/color.py fit <C> <H> <bg> <target> <light|dark>
 ```
 
 See `research/accessibility.md` and `research/color-theory.md` for methodology.
+
+### Syntax roles
+
+| Role | Hue |
+| --- | --- |
+| keyword | orange |
+| macro | red |
+| string | green |
+| function, method | yellow |
+| type, class | cyan |
+| namespace | purple |
+| number, constant | magenta |
+| property | blue |
+| operator | brown |
+| comment, punctuation | muted |
+| variable, parameter | text |
+
+### Broadcast accent
+
+`oklch(0.78 0.15 58)` (`#fe9d4a`) is a stronger orange for video overlays, thumbnails and social posts, where compression dulls colour. Never use it in an interface or an editor.
 
 ---
 

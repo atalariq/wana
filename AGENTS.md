@@ -30,7 +30,7 @@ The ratified token file is `tokens/base.css` — **Wana (Light / Dark)**, the pa
 Colors: Sietch Light (`#f4f0e7`) + Dune Dark (`#232c2f`), spice-orange accent hue 57–58 (`#985108` / `#f29e5b`), yellow warning (`#805e0b` / `#e8c270`).
 Text and status colours are WCAG AA on `--bg`, `--bg-dim` and `--surface`; `--faint` is for lines and icons, never text (`tools/test_contrast.py`). Verify with: `python3 tools/color.py contrast <fg> <bg>`
 
-Never edit a colour value in this repo by hand. The canon is `~/Repos/fn/wana/wana-{light,dark}.json`; after changing it run `python3 tools/sync_palette.py && python3 tools/gen.py`.
+Never edit a colour value in this repo by hand. The canon is `palette/wana-{light,dark}.json`; after changing it run `nix develop -c python3 tools/sync.py`. Publishing is separate, `tools/release.sh`, and only the owner decides when.
 
 The playground (`site/index.html`) imports `tokens/base.css` as its source of truth.
 
@@ -50,10 +50,13 @@ components/
   wana.css                 # six components, tokens only (no raw colours)
   icons/                   # SVG sources of the icons inlined in wana.css
 examples/                  # openable from file://; the visual check for components
+palette/
+  wana-{light,dark}.json   # THE CANON: OKLCH, edited in themr studio; the other files here are exports
 schemes/
-  wana-light.yaml          # canonical base24 palette (light)
-  wana-dark.yaml           # canonical base24 palette (dark)
+  wana-{light,dark}.yaml   # GENERATED: base24 for tools/gen.py
 tools/
+  sync.py                  # audit, export, sync_palette, gen, tests
+  release.sh               # push, publish the ports, list who must update
   sync_palette.py          # canonical JSON -> tokens, schemes, proposals, site
   gen.py                   # schemes -> themes/ (--check fails on stale or leftover files)
   ports.py, ports/<app>/   # app templates with @role@ placeholders

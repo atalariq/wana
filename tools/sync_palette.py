@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Propagate the canonical OKLCH palette into every hand-kept copy in this repo.
 
-The canon is wana-{light,dark}.json, owner-authored outside this repo. Its
+The canon is palette/wana-{light,dark}.json, edited by the owner. Its
 values used to be copied by hand into five files, and the oklch() declarations
 in tokens/base.css drifted away from the hex comments beside them. This script
 is now the only writer of those values:
@@ -16,7 +16,8 @@ is now the only writer of those values:
     python3 tools/sync_palette.py           # write, then run tools/gen.py
     python3 tools/sync_palette.py --check   # exit 1 if any copy is stale
 
-Set WANA_PALETTE_DIR if the canon is not in ~/Repos/fn/wana.
+Set WANA_PALETTE_DIR to read the canon from another folder.
+To do everything in one go, run tools/sync.py.
 """
 
 from __future__ import annotations
@@ -84,7 +85,7 @@ EXTRAS = ("border", "purple")
 
 
 def palette_dir() -> str:
-    return os.path.expanduser(os.environ.get("WANA_PALETTE_DIR", "~/Repos/fn/wana"))
+    return os.environ.get("WANA_PALETTE_DIR") or os.path.join(ROOT, "palette")
 
 
 def load_canon(variant: str) -> dict[str, tuple[float, float, float]]:

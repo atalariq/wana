@@ -114,9 +114,6 @@ class TestRenderedColor(unittest.TestCase):
 
 
 class TestCanon(unittest.TestCase):
-    @unittest.skipUnless(
-        os.path.isdir(sync_palette.palette_dir()), "canonical palette not on this machine"
-    )
     def test_every_copy_matches_the_canon(self):
         stale = [rel for rel, (old, new) in sync_palette.build().items() if old != new]
         self.assertEqual(stale, [], "run tools/sync_palette.py")

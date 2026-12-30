@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════
    Wana — base tokens
    Palette: Wana — Sietch Light / Dune Dark
-   Canonical source: ~/Repos/fn/wana/wana-{light,dark}.json
+   Canonical source: palette/wana-{light,dark}.json in atalariq/wana
 
    Authoring model: OKLCH is canonical (perceptual lightness lets us
    re-light the accent per mode by arithmetic). Hex kept as a comment
