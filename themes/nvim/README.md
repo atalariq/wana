@@ -4,7 +4,7 @@
 ![variants](https://img.shields.io/badge/variants-dark%20%2B%20light-7abb87)
 ![license](https://img.shields.io/badge/license-MIT-80b7f0)
 
-A warm, bookish Gruvbox-leaning Neovim colorscheme with dark + light variants.
+A warm, bookish Dune Dark & Sietch Light Neovim colorscheme.
 The palette is generated from the canonical [Wana](https://github.com/atalariq/wana)
 base24 schemes; highlights are hand-authored.
 
@@ -14,22 +14,21 @@ base24 schemes; highlights are hand-authored.
 
 | variant   | bg                                                | red                                               | orange                                            | yellow                                            | green                                             | cyan                                              | blue                                              | magenta                                           | fg                                                |
 | --------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
-| **dark**  | ![](https://placehold.co/40x22/282828/282828.png) | ![](https://placehold.co/40x22/fe8b89/fe8b89.png) | ![](https://placehold.co/40x22/eeb562/eeb562.png) | ![](https://placehold.co/40x22/fabd2f/fabd2f.png) | ![](https://placehold.co/40x22/7abb87/7abb87.png) | ![](https://placehold.co/40x22/8ec07c/8ec07c.png) | ![](https://placehold.co/40x22/80b7f0/80b7f0.png) | ![](https://placehold.co/40x22/d3869b/d3869b.png) | ![](https://placehold.co/40x22/ebdbb2/ebdbb2.png) |
-| **light** | ![](https://placehold.co/40x22/fffcf0/fffcf0.png) | ![](https://placehold.co/40x22/bc4039/bc4039.png) | ![](https://placehold.co/40x22/9a5f00/9a5f00.png) | ![](https://placehold.co/40x22/956c00/956c00.png) | ![](https://placehold.co/40x22/2d6e3f/2d6e3f.png) | ![](https://placehold.co/40x22/218078/218078.png) | ![](https://placehold.co/40x22/1c6aae/1c6aae.png) | ![](https://placehold.co/40x22/a02f6f/a02f6f.png) | ![](https://placehold.co/40x22/100f0f/100f0f.png) |
+| **dark**  | ![](https://placehold.co/40x22/232c2f/232c2f.png) | ![](https://placehold.co/40x22/e78070/e78070.png) | ![](https://placehold.co/40x22/f29e5b/f29e5b.png) | ![](https://placehold.co/40x22/e8c270/e8c270.png) | ![](https://placehold.co/40x22/98be84/98be84.png) | ![](https://placehold.co/40x22/75c0c0/75c0c0.png) | ![](https://placehold.co/40x22/80b1da/80b1da.png) | ![](https://placehold.co/40x22/d08dac/d08dac.png) | ![](https://placehold.co/40x22/e5d4b5/e5d4b5.png) |
+| **light** | ![](https://placehold.co/40x22/f4f0e7/f4f0e7.png) | ![](https://placehold.co/40x22/972f27/972f27.png) | ![](https://placehold.co/40x22/985108/985108.png) | ![](https://placehold.co/40x22/805e0b/805e0b.png) | ![](https://placehold.co/40x22/4e6c34/4e6c34.png) | ![](https://placehold.co/40x22/266e6e/266e6e.png) | ![](https://placehold.co/40x22/316287/316287.png) | ![](https://placehold.co/40x22/874465/874465.png) | ![](https://placehold.co/40x22/1f1915/1f1915.png) |
 
 ## Install (lazy.nvim)
 
 ```lua
 { "atalariq/wana.nvim", priority = 1000, config = function()
-  vim.o.background = "dark" -- or "light"
+  vim.g.wana_transparent = true -- optional: let terminal background show through
   vim.cmd.colorscheme("wana")
 end }
 ```
 
-## Variants
+## Variants & Transparency
 
-`set background=dark` / `set background=light` selects the variant, then
-`:colorscheme wana`.
+`set background=dark` / `set background=light` (or leave `'background'` unset to follow the terminal) selects the variant, then `:colorscheme wana`. Set `vim.g.wana_transparent = true` before `:colorscheme wana` to drop the editor canvas background while keeping floats, menus, and the statusline opaque.
 
 ## lualine
 

@@ -14,6 +14,13 @@ function M.load()
   vim.g.colors_name = "wana"
 
   local groups = require("wana.highlights")(p)
+  if vim.g.wana_transparent then
+    for _, spec in pairs(groups) do
+      if spec.bg == p.bg then
+        spec.bg = nil
+      end
+    end
+  end
   for group, spec in pairs(groups) do
     vim.api.nvim_set_hl(0, group, spec)
   end
