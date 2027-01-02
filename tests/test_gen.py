@@ -98,7 +98,7 @@ class TestGen(unittest.TestCase):
             "@accent/20@": "rgba(242, 158, 91, 0.2)",
             "@light.accent@": "#985108",
             "@other.accent@": "#985108",
-            "@variant@ @Variant@ @label@": "dark Dark Dune Dark",
+            "@variant@ @Variant@ @label@": "dark Dark Wana Dark",
             "@bg+text/0@": "#232c2f",
             "@media (min-width: 1px) { a@b.c }": "@media (min-width: 1px) { a@b.c }",
         }.items():

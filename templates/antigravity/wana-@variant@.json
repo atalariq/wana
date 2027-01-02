@@ -1,5 +1,5 @@
 {
-  "name": "Wana — @label@ (GENERATED)",
+  "name": "@label@ (GENERATED)",
   "base": "@variant@",
   "colors": {
     "bg": "@bg@",

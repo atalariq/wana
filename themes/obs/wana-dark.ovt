@@ -1,5 +1,5 @@
 @OBSThemeMeta {
-    name: 'Wana Dune Dark';
+    name: 'Wana Dark';
     id: 'dev.atalariq.Wana.dark';
     extends: 'com.obsproject.Yami';
     author: 'atalariq';

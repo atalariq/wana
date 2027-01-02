@@ -1,5 +1,5 @@
 @OBSThemeMeta {
-    name: 'Wana Sietch Light';
+    name: 'Wana Light';
     id: 'dev.atalariq.Wana.light';
     extends: 'com.obsproject.Yami';
     author: 'atalariq';

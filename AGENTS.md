@@ -1,6 +1,6 @@
 # Wana — Agent Guide
 
-Wana is atalariq's personal design system (*Sietch Light* `#f4f0e7` & *Dune Dark* `#232c2f`, spice-orange accent `#985108` / `#f29e5b`, broadcast asset accent `#fe9d4a`).
+Wana is atalariq's personal design system (*Wana Light* `#f4f0e7` & *Wana Dark* `#232c2f`, warm-orange accent `#985108` / `#f29e5b`, broadcast asset accent `#fe9d4a`).
 
 ## Single Source of Truth
 

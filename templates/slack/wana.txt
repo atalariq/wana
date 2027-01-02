@@ -2,22 +2,22 @@
 # Slack Custom Theme — Wana Design System
 #
 # Paste either string into Slack -> Preferences -> Themes -> Create a custom theme.
-# Slack in the browser: themes/stylebot/app.slack.com.css.
+# Slack in the browser: atalariq/wana-userstyles (themes/app.slack.com.css).
 
-# Wana Dark (Dune Dark) — modern 4-token Slack theme:
+# Wana Dark — modern 4-token Slack theme:
 # System navigation: @dark.bg-dim@
 # Selected items:    @dark.accent@
 # Presence/online:   @dark.green@
 # Notifications:     @dark.red@
 
-# Wana Dark (Dune Dark) — classic 10-column import string:
+# Wana Dark — classic 10-column import string:
 @dark.bg-dim@,@dark.surface@,@dark.accent@,@dark.bg@,@dark.overlay@,@dark.text@,@dark.green@,@dark.red@,@dark.bg@,@dark.text@
 
-# Wana Light (Sietch Light) — modern 4-token Slack theme:
+# Wana Light — modern 4-token Slack theme:
 # System navigation: @light.bg-dim@
 # Selected items:    @light.accent@
 # Presence/online:   @light.green@
 # Notifications:     @light.red@
 
-# Wana Light (Sietch Light) — classic 10-column import string:
+# Wana Light — classic 10-column import string:
 @light.bg-dim@,@light.surface@,@light.accent@,@light.bg@,@light.overlay@,@light.text@,@light.green@,@light.red@,@light.bg@,@light.text@

@@ -20,7 +20,7 @@ dark mode.
     @light.accent@      a fixed variant, for files that carry both
     @other.accent@      the opposite variant
     @ansi0@ .. @ansi15@ terminal colours
-    @variant@ @Variant@ @label@   dark, Dark, Dune Dark
+    @variant@ @Variant@ @label@   dark, Dark, Wana Dark
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ import color
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(ROOT, "templates")
-LABELS = {"dark": "Dune Dark", "light": "Sietch Light"}
+LABELS = {"dark": "Wana Dark", "light": "Wana Light"}
 OTHER = {"dark": "light", "light": "dark"}
 
 # Role -> terminal colour number; None is the terminal's default colour.
@@ -157,7 +157,7 @@ def render_ansi(text: str, names: list[str], bg: int | None, word: str) -> str:
         return names[0 if slot is None else slot + 1]
 
     text = text.replace("@variant@", word).replace("@Variant@", "ANSI")
-    return TOKEN.sub(sub, text.replace("@label@", "terminal colours"))
+    return TOKEN.sub(sub, text.replace("@label@", "Wana ANSI"))
 
 
 def build(schemes: dict[str, Scheme], root: str = TEMPLATES) -> dict[str, str]:

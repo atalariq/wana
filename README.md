@@ -1,7 +1,7 @@
 <h1 align="center">Wana</h1>
 
 <p align="center">
-  A warm, readable design system — <strong>Sietch Light</strong> and <strong>Dune Dark</strong> — authored once in OKLCH and synced across web tokens, Penpot foundations, and 44 app themes.
+  A warm, readable design system — <strong>Wana Light</strong> and <strong>Wana Dark</strong> — authored once in OKLCH and synced across web tokens, Penpot foundations, and 44 app themes.
 </p>
 
 <p align="center">
@@ -13,22 +13,22 @@
   <a href="docs/ports.md">Install Guide</a>
 </p>
 
-![Side-by-side preview of Wana in Sietch Light and Dune Dark](assets/preview.png)
+![Side-by-side preview of Wana in Wana Light and Wana Dark](assets/preview.png)
 
 ## Flavours
 
 | Flavour | Character | Accent |
 | --- | --- | --- |
-| **Sietch Light** | Warm editorial print paper (`#f4f0e7`) & dark ink (`#1f1915`) | Spice orange (`#985108`) |
-| **Dune Dark** | Cool teal-grey shadows (`#232c2f`) & warm sand text (`#e5d4b5`) | Spice orange (`#f29e5b`) |
+| **Wana Light** | Warm editorial print paper (`#f4f0e7`) & dark ink (`#1f1915`) | Warm orange (`#985108`) |
+| **Wana Dark** | Cool teal-grey shadows (`#232c2f`) & warm sand text (`#e5d4b5`) | Warm orange (`#f29e5b`) |
 
 Every body text, muted text, and status colour meets **WCAG AA (≥ 4.5:1)** on `--bg`, `--bg-dim`, and `--surface`, and `success`/`error` remain distinguishable under red-green colour blindness.
 
 <details>
 <summary>Compare all 13 semantic roles</summary>
 
-| Token       | Sietch Light | Dune Dark  | Role                             |
-| ----------- | ------------ | ---------- | -------------------------------- |
+| Token       | Wana Light | Wana Dark  | Role                             |
+| ----------- | ---------- | ---------- | -------------------------------- |
 | `--bg`      | `#f4f0e7` | `#232c2f` | Page background                  |
 | `--bg-dim`  | `#ece7de` | `#1c2326` | Recessed areas, code blocks      |
 | `--surface` | `#e6e1d7` | `#2c363a` | Cards, panels, inputs            |
@@ -37,7 +37,7 @@ Every body text, muted text, and status colour meets **WCAG AA (≥ 4.5:1)** on 
 | `--faint`   | `#847f78` | `#798a8a` | Lines & icons only (≥ 3:1)       |
 | `--muted`   | `#625d56` | `#9caeac` | Secondary text, metadata (AA)    |
 | `--text`    | `#1f1915` | `#e5d4b5` | Body text (AAA)                  |
-| `--accent`  | `#985108` | `#f29e5b` | Spice orange — links, focus, CTA |
+| `--accent`  | `#985108` | `#f29e5b` | Warm orange — links, focus, CTA  |
 | `--success` | `#4e6c34` | `#98be84` | Positive feedback                |
 | `--warning` | `#805e0b` | `#e8c270` | Caution                          |
 | `--error`   | `#972f27` | `#e78070` | Destructive, invalid             |
@@ -117,4 +117,10 @@ nix develop -c python3 scripts/sync.py
 ## Credits
 
 Wana is atalariq's personal design system for Journey, Portfolio, Research, and desktop tooling.
-Layout inspired by [Catppuccin](https://github.com/catppuccin/catppuccin); Kvantum SVG artwork recoloured from Base16Kvantum by Bluskript (based on [Catppuccin for Kvantum](https://github.com/catppuccin/kvantum)).
+
+Heavily inspired by:
+- [Gruvbox](https://github.com/morhetz/gruvbox) — warm, earthy contrast and comfortable long-session readability
+- [Everforest](https://github.com/sainnhe/everforest) — soft slate-teal dark surfaces and gentle organic hues
+- [Flexoki](https://stephango.com/flexoki) — ink-on-paper light mode tone and editorial colour discipline
+
+Repository layout inspired by [Catppuccin](https://github.com/catppuccin/catppuccin); Kvantum SVG artwork recoloured from Base16Kvantum by Bluskript (based on [Catppuccin for Kvantum](https://github.com/catppuccin/kvantum)).

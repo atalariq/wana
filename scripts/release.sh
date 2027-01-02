@@ -29,7 +29,7 @@ Published. Downstream consumers pull from canon/ or tokens/:
   wana.nvim        sync lua/wana/palette.lua from canon/palette-{light,dark}.json
   wana.yazi        sync flavor.toml/tmtheme.xml from canon/palette-{light,dark}.json
   Penpot           import tokens/penpot.tokens.json into "Wana - Design System"
-  .dotfiles        scripts/sync-wana.py, modules/palette/schemes.nix
+  .dotfiles        scripts/sync-wana.py
   fn-assets        logo/recolor.py (palette + broadcast accent #fe9d4a)
   dev-journey      src/styles/tokens-base.css (copy of tokens/base.css)
   themr-studio     built-in Wana presets

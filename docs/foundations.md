@@ -2,8 +2,8 @@
 
 [Wana](../README.md) generates every CSS, DTCG, Penpot, and app token from three canonical files in [`canon/`](../canon/):
 
-- [`canon/palette-light.json`](../canon/palette-light.json) — *Sietch Light* (OKLCH, edited in [themr studio](https://themr.atalariq.dev))
-- [`canon/palette-dark.json`](../canon/palette-dark.json) — *Dune Dark* (OKLCH, edited in [themr studio](https://themr.atalariq.dev))
+- [`canon/palette-light.json`](../canon/palette-light.json) — *Wana Light* (OKLCH, edited in [themr studio](https://themr.atalariq.dev))
+- [`canon/palette-dark.json`](../canon/palette-dark.json) — *Wana Dark* (OKLCH, edited in [themr studio](https://themr.atalariq.dev))
 - [`canon/foundations.json`](../canon/foundations.json) — typography, spacing, border radius, border width, motion, and broadcast brand accent
 
 ---
@@ -80,14 +80,14 @@ Major third scale (`1.25×`) from `16px` base.
 | **Spacing (4px base)** | `--space-2xs` (`0.25rem` / 4px), `xs` (8px), `s` (12px), `m` (16px), `l` (24px), `xl` (40px), `2xl` (64px) |
 | **Radius** | `--radius: 0.25rem` (4px); Penpot/DTCG also export `md` (8px) and `full` (9999px) |
 | **Border width** | `hairline` (`1px`), `focus` (`2px`) |
-| **Elevation & focus** | `--shadow` (2-layer), `--ring` (`2px` `--bg` gap + `2px` solid `--accent`). In Penpot, `shadow.default` and `shadow.focus` live in `Color/Light` and `Color/Dark` so dark mode uses dark elevation (`#161c1f`) and Dune Dark focus colours. |
+| **Elevation & focus** | `--shadow` (2-layer), `--ring` (`2px` `--bg` gap + `2px` solid `--accent`). In Penpot, `shadow.default` and `shadow.focus` live in `Color/Light` and `Color/Dark` so dark mode uses dark elevation (`#161c1f`) and Wana Dark focus colours. |
 | **Motion** | `--duration-fast: 0.15s`, `--duration-base: 0.25s`, `--easing: ease` (`[0.25, 0.1, 0.25, 1]`). Collapses to `0s` under `prefers-reduced-motion: reduce`. |
 
 ---
 
 ## Theming & Authoring
 
-- **Web theming:** Light is default; `prefers-color-scheme: dark` activates Dune Dark automatically unless `<html data-theme="light">` or `<html data-theme="dark">` is set.
+- **Web theming:** Light is default; `prefers-color-scheme: dark` activates Wana Dark automatically unless `<html data-theme="light">` or `<html data-theme="dark">` is set.
 - **Updating colours:** Edit `canon/palette-{light,dark}.json` via [themr studio](https://themr.atalariq.dev), save over `canon/`, and run:
   ```bash
   nix develop -c python3 scripts/sync.py
