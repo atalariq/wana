@@ -1,0 +1,87 @@
+{
+  "schema": "wana.foundations/1",
+  "name": "Wana Foundations",
+  "brand": {
+    "broadcast": {
+      "l": 0.78,
+      "c": 0.15,
+      "h": 58.0,
+      "description": "Stronger spice orange for video overlays, thumbnails, and social assets. Never use in UI or editors."
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "css": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "penpot": "Inter"
+      },
+      "serif": {
+        "css": "Georgia, \"Iowan Old Style\", \"Palatino Linotype\", serif",
+        "penpot": "Georgia"
+      },
+      "mono": {
+        "css": "\"Fira Code\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+        "penpot": "Fira Code"
+      }
+    },
+    "scaleBasePx": 16,
+    "fontSize": {
+      "step--1": { "rem": 0.8, "px": 12.8 },
+      "step-0": { "rem": 1, "px": 16 },
+      "step-1": { "rem": 1.25, "px": 20 },
+      "step-2": { "rem": 1.563, "px": 25 },
+      "step-3": { "rem": 1.953, "px": 31.25 }
+    },
+    "fontWeight": {
+      "regular": 400,
+      "medium": 500,
+      "bold": 700
+    },
+    "lineHeight": {
+      "heading": 1.2,
+      "body": 1.6,
+      "loose": 1.8
+    },
+    "measure": {
+      "css": "65ch",
+      "px": 680
+    },
+    "styles": {
+      "heading-1": { "fontFamily": "sans", "fontSize": "step-3", "fontWeight": "bold", "lineHeight": "heading" },
+      "heading-2": { "fontFamily": "sans", "fontSize": "step-2", "fontWeight": "bold", "lineHeight": "heading" },
+      "heading-3": { "fontFamily": "sans", "fontSize": "step-1", "fontWeight": "medium", "lineHeight": "heading" },
+      "body": { "fontFamily": "sans", "fontSize": "step-0", "fontWeight": "regular", "lineHeight": "body" },
+      "body-serif": { "fontFamily": "serif", "fontSize": "step-0", "fontWeight": "regular", "lineHeight": "body" },
+      "small": { "fontFamily": "sans", "fontSize": "step--1", "fontWeight": "regular", "lineHeight": "body" },
+      "code": { "fontFamily": "mono", "fontSize": "step--1", "fontWeight": "regular", "lineHeight": "body" }
+    }
+  },
+  "spacing": {
+    "2xs": { "rem": 0.25, "px": 4 },
+    "xs": { "rem": 0.5, "px": 8 },
+    "s": { "rem": 0.75, "px": 12 },
+    "m": { "rem": 1, "px": 16 },
+    "l": { "rem": 1.5, "px": 24 },
+    "xl": { "rem": 2.5, "px": 40 },
+    "2xl": { "rem": 4, "px": 64 }
+  },
+  "borderRadius": {
+    "base": { "rem": 0.25, "px": 4 },
+    "md": { "rem": 0.5, "px": 8 },
+    "full": { "css": "9999px", "px": 9999 }
+  },
+  "borderWidth": {
+    "hairline": { "px": 1 },
+    "focus": { "px": 2 }
+  },
+  "motion": {
+    "duration": {
+      "fast": "0.15s",
+      "base": "0.25s"
+    },
+    "easing": {
+      "css": "ease",
+      "cubicBezier": [0.25, 0.1, 0.25, 1]
+    }
+  }
+}
